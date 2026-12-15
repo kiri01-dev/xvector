@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>xVector Labs – Decks</title>
-<meta name="description" content="Three decks from xVector Labs: Introduction, Vision and Technology.">
+<title>xVector Labs</title>
+<meta name="description" content="xVector builds apps that move your KPIs, in your environment. Introduction, vision and technology.">
 <meta name="robots" content="noindex">
 <meta property="og:type" content="website">
-<meta property="og:title" content="xVector Labs – Decks">
-<meta property="og:description" content="The agentic enterprise, built one app at a time. Introduction, Vision and Technology decks.">
+<meta property="og:title" content="xVector Labs">
+<meta property="og:description" content="The agentic enterprise, built one app at a time.">
 <meta property="og:image" content="https://kiri01-dev.github.io/xvector/assets/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%230A2A43'/%3E%3Ctext x='32' y='41' text-anchor='middle' font-family='Arial' font-weight='700' font-size='26' fill='%23fff'%3ExV%3C/text%3E%3C/svg%3E">
@@ -36,7 +36,7 @@ a{color:inherit}
 /* hero */
 .hero{padding:88px 0 56px}
 .hero h1{margin:0;font-size:64px;line-height:1.05;font-weight:600;letter-spacing:-0.035em;max-width:880px;text-wrap:balance}
-.hero p{margin:22px 0 0;font-size:22px;line-height:1.4;color:var(--mist);max-width:640px}
+.hero p{margin:22px 0 0;font-size:22px;line-height:1.4;color:var(--mist);max-width:640px;text-wrap:pretty}
 
 /* the three doors: a white card with the slide framed inside it, so the card edge always shows */
 .doors{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;padding:0 0 88px}
@@ -50,11 +50,9 @@ a{color:inherit}
 .badge{position:absolute;right:12px;top:12px;z-index:1;padding:5px 11px;border-radius:999px;background:var(--amber);color:var(--navy);
        font-size:14px;line-height:1;font-weight:600}
 .body{display:flex;flex-direction:column;flex:1;padding:20px 14px 10px}
-.for{margin:0;font-size:15px;line-height:1.3;font-weight:600;color:var(--blue)}
-.name{margin:8px 0 0;font-size:30px;line-height:1.1;font-weight:600;letter-spacing:-0.02em}
-.what{margin:10px 0 0;font-size:17px;line-height:1.45;color:var(--ink-2)}
-.foot{display:flex;align-items:center;justify-content:space-between;margin-top:auto;padding-top:22px}
-.meta{font-size:15px;color:var(--ink-3)}
+.name{margin:4px 0 0;font-size:30px;line-height:1.1;font-weight:600;letter-spacing:-0.02em}
+.what{margin:10px 0 0;font-size:17px;line-height:1.45;color:var(--ink-2);text-wrap:balance}
+.foot{display:flex;align-items:center;margin-top:auto;padding-top:22px}
 .open{display:inline-flex;align-items:center;gap:8px;font-size:16px;font-weight:600;color:var(--blue)}
 .open svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 .door:hover .open,.door:focus-visible .open{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:2px}
@@ -97,22 +95,20 @@ a{color:inherit}
 <main class="page">
   <section class="hero">
     <h1>The agentic enterprise, built one app at a time</h1>
-    <p>Three decks. Start with the one that answers your question.</p>
+    <p>xVector builds apps that move your KPIs, in your environment. Each new app starts from what the last one learned.</p>
   </section>
 
-  <!-- One card per deck. To publish the final Technology deck: put its export in technology/index.html,
-       remove the Draft badge and the data-status attribute, and update the slide count. -->
-  <nav class="doors" aria-label="Decks">
+  <!-- One card per deck. To publish the final Technology deck, put its export in technology/index.html. -->
+  <nav class="doors" aria-label="Contents">
 
     <a class="door" data-deck="introduction" href="introduction/">
       <div class="shot">
         <img src="assets/thumbs/introduction-1.webp" alt="" width="960" height="540">
       </div>
       <div class="body">
-        <p class="for">For business leaders</p>
         <h2 class="name">Introduction</h2>
-        <p class="what">Outcome-specific apps that move your KPIs, shown on two worked examples.</p>
-        <div class="foot"><span class="meta">13 slides</span><span class="open">Open deck <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
+        <p class="what">How xVector apps move your KPIs, shown in two worked examples.</p>
+        <div class="foot"><span class="open">View <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
       </div>
     </a>
 
@@ -121,23 +117,20 @@ a{color:inherit}
         <img src="assets/thumbs/vision-1.webp" alt="" width="960" height="540">
       </div>
       <div class="body">
-        <p class="for">For investors and partners</p>
         <h2 class="name">Vision</h2>
-        <p class="what">Each app starts where the last one ended, so value compounds.</p>
-        <div class="foot"><span class="meta">4 slides</span><span class="open">Open deck <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
+        <p class="what">How value compounds from one app to a transformed enterprise.</p>
+        <div class="foot"><span class="open">View <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
       </div>
     </a>
 
-    <a class="door" data-deck="technology" href="technology/" data-status="draft">
+    <a class="door" data-deck="technology" href="technology/">
       <div class="shot">
         <img src="assets/thumbs/technology-1.webp" alt="" width="960" height="540">
-        <span class="badge">Draft</span>
       </div>
       <div class="body">
-        <p class="for">For CTOs and CDOs</p>
         <h2 class="name">Technology</h2>
-        <p class="what">How the xVector harness works, and seven questions to ask any vendor.</p>
-        <div class="foot"><span class="meta">24 slides</span><span class="open">Open deck <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
+        <p class="what">The platform, governance and cost, and seven questions to ask any vendor.</p>
+        <div class="foot"><span class="open">View <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
       </div>
     </a>
 
@@ -145,7 +138,7 @@ a{color:inherit}
 </main>
 
 <footer class="bottom">
-  <div class="page"><span>xVector Labs · Decks updated December 2026</span><a href="https://xvectorlabs.com">xvectorlabs.com</a></div>
+  <div class="page"><span>© 2026 xVector Labs</span><a href="https://xvectorlabs.com">xvectorlabs.com</a></div>
 </footer>
 
 <script>

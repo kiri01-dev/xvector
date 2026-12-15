@@ -140,7 +140,7 @@ VIEWER_JS = """
 """
 
 BAR_HTML = """<div class="bar" id="bar">
-  <a class="home" href="{home}" title="All decks"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg>All decks</a>
+  <a class="home" href="{home}" title="Home"><svg viewBox="0 0 24 24"><path d="M3.5 11 12 4l8.5 7"/><path d="M6 9.5V20h4.5v-5.5h3V20H18V9.5"/></svg>Home</a>
   <button class="nav" id="prev" title="Previous (&#8592;)" aria-label="Previous slide"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button>
   <span class="count nav" id="count" aria-live="polite">1 / {n}</span>
   <button class="nav" id="next" title="Next (&#8594;)" aria-label="Next slide"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button>
@@ -265,7 +265,7 @@ def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("project", type=Path, help="the deck's project/ folder")
     ap.add_argument("out", type=Path, help="HTML file to write")
-    ap.add_argument("--home", default="../", help="link for the 'All decks' button (default ../)")
+    ap.add_argument("--home", default="../", help="link for the Home button (default ../)")
     ap.add_argument("--title", help="page title (default: the deck's title)")
     args = ap.parse_args()
 
