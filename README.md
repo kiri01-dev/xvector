@@ -13,9 +13,9 @@ The old address, `kiri01-dev.github.io/xv-sales-decks/`, is a separate repo that
 | Path | What |
 |---|---|
 | `index.html` | Landing page: three cards (Introduction, Technology, Vision) |
-| `introduction/` | Introduction deck, a hand-kept copy of the claude.ai deck "xVector Introduction" (version 1797354326-e805, 15 Dec 2026); apply each slide edit to both |
-| `vision/` | Vision deck, exported from the Slides deck "xVector vision: the agentic enterprise, built bottom-up" (version 1797354318-782f, 15 Dec 2026) |
-| `technology/` | Technology deck, exported from the Slides deck "Enabling an agentic enterprise" (version 1797354833-f50f, 15 Dec 2026) |
+| `introduction/` | Introduction deck, a hand-kept copy of the claude.ai deck "xVector Introduction" (version 1797356170-5f0f, 15 Dec 2026); apply each slide edit to both |
+| `vision/` | Vision deck, exported from the Slides deck "xVector vision: the agentic enterprise, built bottom-up" (version 1797356285-4000, 15 Dec 2026) |
+| `technology/` | Technology deck, exported from the Slides deck "Enabling an agentic enterprise" (version 1797356281-2e96, 15 Dec 2026) |
 | `assets/thumbs/` | Card covers, one per deck (960x540 WebP) |
 | `assets/og.jpg` | The landing page's link-preview image (1200x630): the hero line and the three card covers. Made from `tools/og.html` |
 | `assets/og-introduction.jpg`, `og-technology.jpg`, `og-vision.jpg` | Each deck's link-preview image (1200x630): its cover, centred on navy |
