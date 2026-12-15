@@ -16,7 +16,7 @@ The old address, `kiri01-dev.github.io/xv-sales-decks/`, is a separate repo that
 | `introduction/` | Introduction deck (from the claude.ai deck "xVector Sales Deck v2.0") |
 | `vision/` | Vision deck, exported from the Slides deck "xVector vision: the agentic enterprise, built bottom-up" |
 | `technology/` | Technology deck, draft (v1 export from 14 Dec 2026) |
-| `assets/thumbs/` | Card thumbnails, three slides per deck (960x540 WebP) |
+| `assets/thumbs/` | Card covers, one per deck (960x540 WebP) |
 | `assets/og.jpg` | Link-preview image (1200x630) |
 | `archive/introduction-2026-07.html` | The July version of the introduction deck |
 | `v2.html` | Redirects to `introduction/` |
@@ -32,6 +32,6 @@ Edit, then commit and push to `main`. GitHub Pages rebuilds from the root of tha
   `python tools/export_slides.py <path-to-project> vision/index.html --title "xVector Labs – Vision"`.
   It warns about anything it cannot draw outside claude.ai (uploaded pictures, `<x-icon>` and other Slides-only shapes) and leaves speaker notes out.
 - **Publish the final Technology deck:** put its export in `technology/index.html`, then in `index.html` remove the `Draft` badge and `data-status="draft"`, and update the slide count. The current Slides version uses `<x-icon>`, which the exporter does not draw yet.
-- **Thumbnails:** if a deck's first slides change, recapture `assets/thumbs/<deck>-1..3.webp` and `assets/og.jpg`.
+- **Thumbnails:** if a deck's first slides change, recapture `assets/thumbs/<deck>-1.webp` and `assets/og.jpg`.
 
 All pages carry `noindex`, so search engines skip them, but anyone with a link can open them.

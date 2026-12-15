@@ -41,18 +41,12 @@ a{color:inherit}
 /* the three doors: a white card with the slide framed inside it, so the card edge always shows */
 .doors{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;padding:0 0 88px}
 .door{display:flex;flex-direction:column;background:#fff;color:var(--navy);border-radius:18px;padding:12px;text-decoration:none;
-      box-shadow:0 12px 32px rgba(0,0,0,.28);transition:transform .25s ease,box-shadow .25s ease;outline:none}
-.door:hover,.door:focus-visible{transform:translateY(-6px);box-shadow:0 20px 44px rgba(0,0,0,.4)}
-.door:focus-visible,.door.picked{box-shadow:0 0 0 3px var(--navy),0 0 0 6px var(--sky),0 20px 44px rgba(0,0,0,.4)}
+      box-shadow:0 12px 32px rgba(0,0,0,.28);transition:box-shadow .15s ease;outline:none}
+.door:hover{box-shadow:0 0 0 3px var(--sky),0 12px 32px rgba(0,0,0,.28)}
+.door:focus-visible,.door.picked{box-shadow:0 0 0 3px var(--navy),0 0 0 6px var(--sky),0 12px 32px rgba(0,0,0,.28)}
 .shot{position:relative;aspect-ratio:16/9;border-radius:10px;overflow:hidden;background:#E9EEF3}
-.shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .45s ease}
-.shot img.on{opacity:1}
+.shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .shot::after{content:"";position:absolute;inset:0;border-radius:10px;box-shadow:inset 0 0 0 1px rgba(10,42,67,.14);pointer-events:none}
-.dots{position:absolute;right:12px;bottom:12px;display:flex;gap:6px;padding:5px 7px;border-radius:999px;background:rgba(255,255,255,.9);
-      opacity:0;transition:opacity .25s}
-.dots i{width:7px;height:7px;border-radius:50%;background:rgba(10,42,67,.25)}
-.dots i.on{background:var(--blue)}
-.door:hover .dots,.door:focus-visible .dots{opacity:1}
 .badge{position:absolute;right:12px;top:12px;z-index:1;padding:5px 11px;border-radius:999px;background:var(--amber);color:var(--navy);
        font-size:14px;line-height:1;font-weight:600}
 .body{display:flex;flex-direction:column;flex:1;padding:20px 14px 10px}
@@ -62,8 +56,8 @@ a{color:inherit}
 .foot{display:flex;align-items:center;justify-content:space-between;margin-top:auto;padding-top:22px}
 .meta{font-size:15px;color:var(--ink-3)}
 .open{display:inline-flex;align-items:center;gap:8px;font-size:16px;font-weight:600;color:var(--blue)}
-.open svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;transition:transform .25s ease}
-.door:hover .open svg,.door:focus-visible .open svg{transform:translateX(4px)}
+.open svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.door:hover .open,.door:focus-visible .open{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:2px}
 
 /* footer */
 .bottom{margin-top:auto;border-top:1px solid rgba(201,211,220,.18)}
@@ -89,8 +83,7 @@ a{color:inherit}
   .bottom .page{flex-direction:column;gap:6px}
 }
 @media (prefers-reduced-motion:reduce){
-  .door,.shot img,.open svg,.dots{transition:none}
-  .door:hover,.door:focus-visible{transform:none}
+  .door{transition:none}
 }
 </style>
 </head>
@@ -113,10 +106,7 @@ a{color:inherit}
 
     <a class="door" data-deck="introduction" href="introduction/">
       <div class="shot">
-        <img class="on" src="assets/thumbs/introduction-1.webp" alt="" width="960" height="540">
-        <img src="assets/thumbs/introduction-2.webp" alt="" width="960" height="540" loading="lazy">
-        <img src="assets/thumbs/introduction-3.webp" alt="" width="960" height="540" loading="lazy">
-        <span class="dots" aria-hidden="true"><i class="on"></i><i></i><i></i></span>
+        <img src="assets/thumbs/introduction-1.webp" alt="" width="960" height="540">
       </div>
       <div class="body">
         <p class="for">For business leaders</p>
@@ -128,10 +118,7 @@ a{color:inherit}
 
     <a class="door" data-deck="vision" href="vision/">
       <div class="shot">
-        <img class="on" src="assets/thumbs/vision-1.webp" alt="" width="960" height="540">
-        <img src="assets/thumbs/vision-2.webp" alt="" width="960" height="540" loading="lazy">
-        <img src="assets/thumbs/vision-3.webp" alt="" width="960" height="540" loading="lazy">
-        <span class="dots" aria-hidden="true"><i class="on"></i><i></i><i></i></span>
+        <img src="assets/thumbs/vision-1.webp" alt="" width="960" height="540">
       </div>
       <div class="body">
         <p class="for">For investors and partners</p>
@@ -143,10 +130,7 @@ a{color:inherit}
 
     <a class="door" data-deck="technology" href="technology/" data-status="draft">
       <div class="shot">
-        <img class="on" src="assets/thumbs/technology-1.webp" alt="" width="960" height="540">
-        <img src="assets/thumbs/technology-2.webp" alt="" width="960" height="540" loading="lazy">
-        <img src="assets/thumbs/technology-3.webp" alt="" width="960" height="540" loading="lazy">
-        <span class="dots" aria-hidden="true"><i class="on"></i><i></i><i></i></span>
+        <img src="assets/thumbs/technology-1.webp" alt="" width="960" height="540">
         <span class="badge">Draft</span>
       </div>
       <div class="body">
@@ -166,23 +150,6 @@ a{color:inherit}
 
 <script>
 (function(){
-  var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  [].forEach.call(document.querySelectorAll('.door'), function(door){
-    var imgs = door.querySelectorAll('.shot img'), dots = door.querySelectorAll('.dots i'), k = 0, timer = null;
-    function show(n){
-      k = n;
-      [].forEach.call(imgs, function(im, j){ im.classList.toggle('on', j === k); });
-      [].forEach.call(dots, function(d, j){ d.classList.toggle('on', j === k); });
-    }
-    function start(){
-      if (still || timer || imgs.length < 2) return;
-      show((k + 1) % imgs.length);
-      timer = setInterval(function(){ show((k + 1) % imgs.length); }, 1300);
-    }
-    function stop(){ clearInterval(timer); timer = null; show(0); }
-    door.addEventListener('mouseenter', start); door.addEventListener('mouseleave', stop);
-    door.addEventListener('focus', start); door.addEventListener('blur', stop);
-  });
   // #introduction, #vision or #technology in the link highlights that deck
   function pick(){
     var id = location.hash.slice(1), hit = null;
