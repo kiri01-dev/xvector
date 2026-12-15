@@ -21,6 +21,7 @@ The old address, `kiri01-dev.github.io/xv-sales-decks/`, is a separate repo that
 | `archive/introduction-2026-07.html` | The July version of the introduction deck |
 | `v2.html` | Redirects to `introduction/` |
 | `tools/export_slides.py` | Turns a Slides deck's `project/` files into a standalone page |
+| `tools/stamp_assets.py` | Adds a fingerprint to each image link in `index.html` so changed images show at once |
 
 Links like `.../#introduction` open the gateway with that card highlighted. Each deck has a Home button that goes back to the landing page.
 
@@ -35,5 +36,6 @@ Edit, then commit and push to `main`. GitHub Pages rebuilds from the root of tha
   `python tools/export_slides.py "../../1_Technology (IT) Decks/Enabling an agentic enterprise - source" technology/index.html --title "xVector Labs – Technology"`.
 - **Customer-facing copy:** the landing page is shown to customers, so it names no audiences, slide counts, drafts or the word "sales".
 - **Thumbnails:** if a deck's first slides change, recapture `assets/thumbs/<deck>-1.webp` and `assets/og.jpg`.
+- **After any change in `assets/`:** run `python tools/stamp_assets.py`. It adds a fingerprint of each image to its link in `index.html`, so browsers fetch a changed cover at once instead of showing their saved copy for up to 10 minutes.
 
 All pages carry `noindex`, so search engines skip them, but anyone with a link can open them.
