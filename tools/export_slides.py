@@ -6,7 +6,7 @@ Input is the deck's `project/` folder as saved from the artifact:
 Usage:
     python tools/export_slides.py <project-dir> <out.html> [--home ../] [--title "..."]
 
-The page has the same viewer as the Sales and Technology pages: arrow keys,
+The page has the same viewer as the Introduction and Technology pages: arrow keys,
 click or swipe to move, "All slides" list view (default on phones held upright),
 full screen, #N deep links, and print to PDF at 1920x1080. Speaker notes are left out.
 """

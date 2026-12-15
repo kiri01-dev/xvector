@@ -1,26 +1,28 @@
-# xV Decks
+# xVector decks
 
 The xVector Labs decks, hosted on GitHub Pages: a gateway page with one card per deck.
 
-**Live URL:** https://kiri01-dev.github.io/xv-sales-decks/
+**Live URL:** https://kiri01-dev.github.io/xvector/
 
-**Repo:** https://github.com/kiri01-dev/xv-sales-decks
+**Repo:** https://github.com/kiri01-dev/xvector
+
+The old address, `kiri01-dev.github.io/xv-sales-decks/`, is a separate repo that only forwards to this site, so links sent before the rename keep working.
 
 ## What is where
 
 | Path | What |
 |---|---|
-| `index.html` | Gateway: three cards (Vision, Sales, Technology) |
+| `index.html` | Gateway: three cards (Introduction, Vision, Technology) |
+| `introduction/` | Introduction deck (from the claude.ai deck "xVector Sales Deck v2.0") |
 | `vision/` | Vision deck, exported from the Slides deck "xVector vision: the agentic enterprise, built bottom-up" |
-| `sales/` | Sales deck v2 |
 | `technology/` | Technology deck, draft (v1 export from 14 Dec 2026) |
 | `assets/thumbs/` | Card thumbnails, three slides per deck (960x540 WebP) |
 | `assets/og.jpg` | Link-preview image (1200x630) |
-| `sales-v1.html` | The July sales deck that used to sit at the root |
-| `v2.html` | Redirects to `sales/`, so old links keep working |
+| `archive/introduction-2026-07.html` | The July version of the introduction deck |
+| `v2.html` | Redirects to `introduction/` |
 | `tools/export_slides.py` | Turns a Slides deck's `project/` files into a standalone page |
 
-Links like `.../#sales` open the gateway with that card highlighted. Each deck has an "All decks" button that goes back to the gateway.
+Links like `.../#introduction` open the gateway with that card highlighted. Each deck has an "All decks" button that goes back to the gateway.
 
 ## Updating
 

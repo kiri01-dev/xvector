@@ -4,19 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>xVector Labs – Decks</title>
-<meta name="description" content="Three decks from xVector Labs: Vision, Sales and Technology.">
+<meta name="description" content="Three decks from xVector Labs: Introduction, Vision and Technology.">
 <meta name="robots" content="noindex">
 <meta property="og:type" content="website">
 <meta property="og:title" content="xVector Labs – Decks">
-<meta property="og:description" content="The agentic enterprise, built one app at a time. Vision, Sales and Technology decks.">
-<meta property="og:image" content="https://kiri01-dev.github.io/xv-sales-decks/assets/og.jpg">
+<meta property="og:description" content="The agentic enterprise, built one app at a time. Introduction, Vision and Technology decks.">
+<meta property="og:image" content="https://kiri01-dev.github.io/xvector/assets/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%230A2A43'/%3E%3Ctext x='32' y='41' text-anchor='middle' font-family='Arial' font-weight='700' font-size='26' fill='%23fff'%3ExV%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400..700&display=swap">
 <style>
-:root{--navy:#0A2A43;--navy-2:#123A59;--blue:#1E7FB8;--sky:#8FD0F0;--ink-2:#3C4E5C;--ink-3:#5B6B78;--mist:#C9D3DC;--line:#DCE3EA;--amber:#F2B544}
+:root{--navy:#0A2A43;--blue:#1E7FB8;--sky:#8FD0F0;--ink-2:#3C4E5C;--ink-3:#5B6B78;--mist:#C9D3DC;--line:#DCE3EA;--amber:#F2B544}
 *{box-sizing:border-box}
 html{background:var(--navy)}
 body{margin:0;min-height:100vh;background:var(--navy);color:#fff;font-family:'Instrument Sans',-apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif;
@@ -38,23 +38,24 @@ a{color:inherit}
 .hero h1{margin:0;font-size:64px;line-height:1.05;font-weight:600;letter-spacing:-0.035em;max-width:880px;text-wrap:balance}
 .hero p{margin:22px 0 0;font-size:22px;line-height:1.4;color:var(--mist);max-width:640px}
 
-/* the three doors */
+/* the three doors: a white card with the slide framed inside it, so the card edge always shows */
 .doors{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;padding:0 0 88px}
-.door{display:flex;flex-direction:column;background:#fff;color:var(--navy);border-radius:16px;overflow:hidden;text-decoration:none;
-      box-shadow:0 1px 0 rgba(255,255,255,.06),0 10px 30px rgba(0,0,0,.22);transition:transform .25s ease,box-shadow .25s ease;outline:none}
-.door:hover,.door:focus-visible{transform:translateY(-6px);box-shadow:0 18px 44px rgba(0,0,0,.36)}
-.door:focus-visible{box-shadow:0 0 0 3px var(--navy),0 0 0 6px var(--sky),0 18px 44px rgba(0,0,0,.36)}
-.door.picked{box-shadow:0 0 0 3px var(--navy),0 0 0 6px var(--sky),0 18px 44px rgba(0,0,0,.36)}
-.shot{position:relative;aspect-ratio:16/9;background:#E9EEF3;border-bottom:1px solid var(--line)}
+.door{display:flex;flex-direction:column;background:#fff;color:var(--navy);border-radius:18px;padding:12px;text-decoration:none;
+      box-shadow:0 12px 32px rgba(0,0,0,.28);transition:transform .25s ease,box-shadow .25s ease;outline:none}
+.door:hover,.door:focus-visible{transform:translateY(-6px);box-shadow:0 20px 44px rgba(0,0,0,.4)}
+.door:focus-visible,.door.picked{box-shadow:0 0 0 3px var(--navy),0 0 0 6px var(--sky),0 20px 44px rgba(0,0,0,.4)}
+.shot{position:relative;aspect-ratio:16/9;border-radius:10px;overflow:hidden;background:#E9EEF3}
 .shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .45s ease}
 .shot img.on{opacity:1}
-.dots{position:absolute;right:12px;bottom:12px;display:flex;gap:6px;opacity:0;transition:opacity .25s}
-.dots i{width:7px;height:7px;border-radius:50%;background:rgba(10,42,67,.28)}
+.shot::after{content:"";position:absolute;inset:0;border-radius:10px;box-shadow:inset 0 0 0 1px rgba(10,42,67,.14);pointer-events:none}
+.dots{position:absolute;right:12px;bottom:12px;display:flex;gap:6px;padding:5px 7px;border-radius:999px;background:rgba(255,255,255,.9);
+      opacity:0;transition:opacity .25s}
+.dots i{width:7px;height:7px;border-radius:50%;background:rgba(10,42,67,.25)}
 .dots i.on{background:var(--blue)}
 .door:hover .dots,.door:focus-visible .dots{opacity:1}
-.badge{position:absolute;right:14px;top:14px;padding:5px 11px;border-radius:999px;background:var(--amber);color:var(--navy);
+.badge{position:absolute;right:12px;top:12px;z-index:1;padding:5px 11px;border-radius:999px;background:var(--amber);color:var(--navy);
        font-size:14px;line-height:1;font-weight:600}
-.body{display:flex;flex-direction:column;flex:1;padding:24px 26px 24px}
+.body{display:flex;flex-direction:column;flex:1;padding:20px 14px 10px}
 .for{margin:0;font-size:15px;line-height:1.3;font-weight:600;color:var(--blue)}
 .name{margin:8px 0 0;font-size:30px;line-height:1.1;font-weight:600;letter-spacing:-0.02em}
 .what{margin:10px 0 0;font-size:17px;line-height:1.45;color:var(--ink-2)}
@@ -73,7 +74,8 @@ a{color:inherit}
 @media (max-width:1060px){
   .hero h1{font-size:52px}
   .doors{gap:20px}
-  .body{padding:20px 20px 20px}
+  .door{padding:10px}
+  .body{padding:18px 10px 8px}
   .name{font-size:26px}
 }
 @media (max-width:860px){
@@ -109,6 +111,21 @@ a{color:inherit}
        remove the Draft badge and the data-status attribute, and update the slide count. -->
   <nav class="doors" aria-label="Decks">
 
+    <a class="door" data-deck="introduction" href="introduction/">
+      <div class="shot">
+        <img class="on" src="assets/thumbs/introduction-1.webp" alt="" width="960" height="540">
+        <img src="assets/thumbs/introduction-2.webp" alt="" width="960" height="540" loading="lazy">
+        <img src="assets/thumbs/introduction-3.webp" alt="" width="960" height="540" loading="lazy">
+        <span class="dots" aria-hidden="true"><i class="on"></i><i></i><i></i></span>
+      </div>
+      <div class="body">
+        <p class="for">For business leaders</p>
+        <h2 class="name">Introduction</h2>
+        <p class="what">Outcome-specific apps that move your KPIs, shown on two worked examples.</p>
+        <div class="foot"><span class="meta">13 slides</span><span class="open">Open deck <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
+      </div>
+    </a>
+
     <a class="door" data-deck="vision" href="vision/">
       <div class="shot">
         <img class="on" src="assets/thumbs/vision-1.webp" alt="" width="960" height="540">
@@ -121,21 +138,6 @@ a{color:inherit}
         <h2 class="name">Vision</h2>
         <p class="what">Each app starts where the last one ended, so value compounds.</p>
         <div class="foot"><span class="meta">4 slides</span><span class="open">Open deck <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
-      </div>
-    </a>
-
-    <a class="door" data-deck="sales" href="sales/">
-      <div class="shot">
-        <img class="on" src="assets/thumbs/sales-1.webp" alt="" width="960" height="540">
-        <img src="assets/thumbs/sales-2.webp" alt="" width="960" height="540" loading="lazy">
-        <img src="assets/thumbs/sales-3.webp" alt="" width="960" height="540" loading="lazy">
-        <span class="dots" aria-hidden="true"><i class="on"></i><i></i><i></i></span>
-      </div>
-      <div class="body">
-        <p class="for">For business leaders</p>
-        <h2 class="name">Sales</h2>
-        <p class="what">Outcome-specific apps that move your KPIs, shown on two worked examples.</p>
-        <div class="foot"><span class="meta">13 slides</span><span class="open">Open deck <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
       </div>
     </a>
 
@@ -181,7 +183,7 @@ a{color:inherit}
     door.addEventListener('mouseenter', start); door.addEventListener('mouseleave', stop);
     door.addEventListener('focus', start); door.addEventListener('blur', stop);
   });
-  // #vision, #sales or #technology in the link highlights that deck
+  // #introduction, #vision or #technology in the link highlights that deck
   function pick(){
     var id = location.hash.slice(1), hit = null;
     [].forEach.call(document.querySelectorAll('.door'), function(d){
