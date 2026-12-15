@@ -24,24 +24,27 @@ The old address, `kiri01-dev.github.io/xv-sales-decks/`, is a separate repo that
 | `tools/export_slides.py` | Turns a Slides deck's `project/` files into a standalone page |
 | `tools/stamp_assets.py` | Adds a fingerprint to each image link in `index.html` and the deck pages so changed images show at once |
 | `tools/og.html` | The layout of `assets/og.jpg` |
+| `tools/export_decks.py` | Re-exports the Technology and Vision pages from their source folders (or a working copy), then stamps |
+| `tools/refresh_images.py` | Rebuilds the card covers and all four link-preview images from the deck pages with headless Chrome, then stamps |
+| `tools/make_pdfs.py` | Prints deck pages to PDF in their deck folders, moving the old PDF to `archive/` |
+| `tools/check_pdf.py` | Prints a PDF's page count and sizes and draws its pages to a PNG |
+| `tools/intro_edit.py` | Applies the same edits to both copies of the Introduction (claude.ai file and site page) |
+| `tools/cover_art.py` | Draws the three cover pictures and the landing-page curve |
+| `tools/decks.py` | Shared settings for the scripts: where each deck's page, source and PDF live |
 | `_config.yml` | Tells GitHub Pages not to serve this README or `tools/` |
 
 Links like `.../#introduction` open the gateway with that card highlighted. Each deck has a Home button that goes back to the landing page.
 
 ## Updating
 
-Edit, then commit and push to `main`. GitHub Pages rebuilds from the root of that branch.
+Edit, then commit and push to `main`. GitHub Pages rebuilds from the root of that branch. The full routine for Claude, step by step, is in `0_DECKS/CLAUDE.md`. Run these from the repo folder:
 
-- **Re-export a Slides deck:** save the deck's `project/deck.json`, `project/deck.css` and `project/slides/*.html`, then run
-  `python tools/export_slides.py <path-to-project> <deck>/index.html --title ... --description ... --image ... --url ...`.
-  `--description`, `--image` and `--url` add the meta description and the og and twitter tags that link previews use.
-  It swaps each `<x-icon>` for one of xVector's own line icons (claude.ai's icon font must not be copied onto a public site), warns about anything else it cannot draw outside claude.ai (uploaded pictures, `<x-shape>` and other Slides-only shapes) and leaves speaker notes out. It also renames slide ids to `slide-1`, `slide-2`… and drops CSS comments, so no working names reach the public page. A new icon name needs a drawing added to `ICONS` in the script.
-- **Update the Technology deck:** its Slides source in `0_DECKS/1_Technology (IT) Decks/Enabling an agentic enterprise - source` refreshes each time Claude publishes the deck. Then run
-  `python tools/export_slides.py "../../1_Technology (IT) Decks/Enabling an agentic enterprise - source" technology/index.html --title "xVector Labs – Technology" --description "Your data, the platform, governance and cost, and jobs that learn." --image "https://kiri01-dev.github.io/xvector/assets/og-technology.jpg" --url "https://kiri01-dev.github.io/xvector/technology/"`.
-- **Update the Vision deck:** save the Slides source to `0_DECKS/1_Investor Decks/xVector Vision Deck - source`, then run
-  `python tools/export_slides.py "../../1_Investor Decks/xVector Vision Deck - source" vision/index.html --title "xVector Labs – Vision" --description "How value compounds from one app to an agentic enterprise." --image "https://kiri01-dev.github.io/xvector/assets/og-vision.jpg" --url "https://kiri01-dev.github.io/xvector/vision/"`.
+- **Re-export Technology and Vision:** `python tools/export_decks.py` (both, from their `- source` folders) or `python tools/export_decks.py vision --src vision=<project dir>`. The Technology source folder refreshes each time Claude publishes the deck; copy Vision's `deck.json`, `deck.css` and `slides/` into its source folder after publishing.
+  The exporter (`tools/export_slides.py`) swaps each `<x-icon>` for one of xVector's own line icons (claude.ai's icon font must not be copied onto a public site), warns about anything else it cannot draw outside claude.ai, leaves speaker notes out, renames slide ids to `slide-1`, `slide-2`… and drops CSS comments, so no working names reach the public page. A new icon name needs a drawing added to `ICONS`.
+- **Edit the Introduction:** it is a hand-kept copy of its claude.ai deck. Apply each edit to both with `python tools/intro_edit.py edits.json --dc <working copy of the .dc.html> --write`.
+- **A cover changed:** `python tools/refresh_images.py`. It screenshots slide 1 of each deck and `tools/og.html`, writes `assets/thumbs/<deck>-1.webp` (960x540), `assets/og-<deck>.jpg` (cover at 1120x630 on 1200x630 navy) and `assets/og.jpg`, then stamps. Needs Chrome and Pillow.
+- **PDFs:** `python tools/make_pdfs.py introduction vision --archive "version <old id>"`. The Technology PDF comes from the deck-sync hook when the deck is published. Check a PDF with `uv run --no-project --with pypdfium2 --with pillow python tools/check_pdf.py <pdf> <out.png>`.
+- **After any change in `assets/`:** run `python tools/stamp_assets.py` (the scripts above already do). It adds a fingerprint of each image to its link in `index.html` and the deck pages, so browsers fetch a changed cover at once instead of showing their saved copy for up to 10 minutes.
 - **Customer-facing copy:** the landing page is shown to customers, so it names no audiences, slide counts or drafts, and the first deck is called "Introduction".
-- **Thumbnails and link previews:** if a deck's cover changes, recapture `assets/thumbs/<deck>-1.webp` (slide 1 at 960x540, WebP) and `assets/og-<deck>.jpg` (slide 1 at 1120x630, centred on a 1200x630 navy #0A2A43 background). Then open `tools/og.html` at 1200x630 and save a screenshot as `assets/og.jpg`.
-- **After any change in `assets/`, and after each re-export:** run `python tools/stamp_assets.py`. It adds a fingerprint of each image to its link in `index.html` and the deck pages, so browsers fetch a changed cover at once instead of showing their saved copy for up to 10 minutes.
 
 All pages carry `noindex`, so search engines skip them, but anyone with a link can open them.
