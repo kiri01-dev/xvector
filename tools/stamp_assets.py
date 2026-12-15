@@ -1,11 +1,11 @@
-"""Stamp each asset link in index.html with a fingerprint of the file it points to.
+"""Stamp each asset link in the site's pages with a fingerprint of the file it points to.
 
 GitHub Pages lets browsers reuse a file for up to 10 minutes. When a card cover or the
 link-preview image changes but keeps its name, visitors keep seeing the old one. This
 script adds `?v=<first 10 hex of the file's sha256>` to every `assets/...` link in
-index.html, so a changed file gets a new link and browsers fetch it fresh.
+index.html and the deck pages, so a changed file gets a new link and browsers fetch it fresh.
 
-Usage (from the repo root, after changing anything in assets/):
+Usage (from the repo root, after changing anything in assets/ or re-exporting a deck):
     python tools/stamp_assets.py
 """
 
@@ -17,7 +17,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-PAGE = ROOT / "index.html"
+PAGES = [ROOT / p for p in ("index.html", "introduction/index.html", "technology/index.html", "vision/index.html")]
 # assets/<path> inside a src="" or content="" attribute, with or without a stamp already
 LINK_RE = re.compile(r'((?:src|content)="(?:https://kiri01-dev\.github\.io/xvector/)?)(assets/[A-Za-z0-9_./-]+?)(\?v=[0-9a-f]+)?(")')
 
@@ -29,8 +29,8 @@ def fingerprint(rel: str) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()[:10]
 
 
-def main() -> int:
-    page = PAGE.read_text(encoding="utf-8")
+def stamp(page_path: Path) -> int:
+    page = page_path.read_text(encoding="utf-8")
     missing: list[str] = []
     changed: list[str] = []
 
@@ -47,12 +47,16 @@ def main() -> int:
 
     new = LINK_RE.sub(repl, page)
     if missing:
-        print("error: index.html links to files that do not exist: " + ", ".join(missing), file=sys.stderr)
+        print(f"error: {page_path.relative_to(ROOT)} links to files that do not exist: " + ", ".join(missing), file=sys.stderr)
         return 1
     if new != page:
-        PAGE.write_text(new, encoding="utf-8")
-    print(f"stamped {len(LINK_RE.findall(new))} links; changed: {', '.join(changed) or 'none'}")
+        page_path.write_text(new, encoding="utf-8")
+    print(f"{page_path.relative_to(ROOT)}: stamped {len(LINK_RE.findall(new))} links; changed: {', '.join(changed) or 'none'}")
     return 0
+
+
+def main() -> int:
+    return max(stamp(p) for p in PAGES if p.is_file())
 
 
 if __name__ == "__main__":

@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<!-- Link-preview image for the landing page. Open at 1200x630 and save a screenshot as assets/og.jpg. -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400..700&display=swap">
+<style>
+:root{--navy:#0A2A43}
+*{box-sizing:border-box}
+html,body{margin:0;width:1200px;height:630px;overflow:hidden;background:var(--navy);color:#fff;font-family:'Instrument Sans',sans-serif;-webkit-font-smoothing:antialiased}
+.brand{position:absolute;left:64px;top:56px;display:flex;align-items:center;gap:12px}
+.logo{width:40px;height:40px;border-radius:50%;background:#fff;color:var(--navy);display:flex;align-items:center;justify-content:center;font-size:17px;font-weight:600;letter-spacing:-0.03em}
+.bname{font-size:20px;font-weight:600}
+h1{position:absolute;left:64px;top:134px;margin:0;font-size:58px;line-height:1.05;font-weight:600;letter-spacing:-0.035em}
+.doors{position:absolute;left:64px;right:64px;top:342px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.door{height:240px;background:#fff;color:var(--navy);border-radius:16px;padding:7px;box-shadow:0 10px 26px rgba(0,0,0,.28)}
+.shot{position:relative;aspect-ratio:16/9;border-radius:9px;overflow:hidden}
+.shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.shot::after{content:"";position:absolute;inset:0;border-radius:9px;box-shadow:inset 0 0 0 1px rgba(10,42,67,.14)}
+.name{margin:12px 0 0 7px;font-size:23px;line-height:1.1;font-weight:500;letter-spacing:-0.02em}
+</style></head><body>
+<div class="brand"><span class="logo">xV</span><span class="bname">xVector Labs</span></div>
+<h1>The agentic enterprise,<br>built one app at a time</h1>
+<div class="doors">
+  <div class="door"><div class="shot"><img src="../assets/thumbs/introduction-1.webp"></div><p class="name">Introduction</p></div>
+  <div class="door"><div class="shot"><img src="../assets/thumbs/technology-1.webp"></div><p class="name">Technology</p></div>
+  <div class="door"><div class="shot"><img src="../assets/thumbs/vision-1.webp"></div><p class="name">Vision</p></div>
+</div>
+</body></html>

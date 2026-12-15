@@ -5,6 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>xVector Labs – Technology</title>
 <meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%230A2A43'/%3E%3Ctext x='32' y='41' text-anchor='middle' font-family='Arial' font-weight='700' font-size='26' fill='%23fff'%3ExV%3C/text%3E%3C/svg%3E">
+<meta name="description" content="Your data, the platform, governance and cost, and jobs that learn.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="xVector Labs – Technology">
+<meta property="og:description" content="Your data, the platform, governance and cost, and jobs that learn.">
+<meta property="og:url" content="https://kiri01-dev.github.io/xvector/technology/">
+<meta property="og:image" content="https://kiri01-dev.github.io/xvector/assets/og-technology.jpg?v=22bcb7d98e">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400..700&amp;display=swap">
@@ -39,6 +47,8 @@ body.xv-list .xv-wrap{position:relative;visibility:visible;opacity:1;flex:none}
      font-variant-numeric:tabular-nums;z-index:10;user-select:none;transition:opacity .25s}
 .xv-bar.xv-idle{opacity:0;pointer-events:none}
 .xv-bar:focus-within{opacity:1;pointer-events:auto}
+.xv-bar{white-space:nowrap;width:max-content}
+.xv-deck{touch-action:pan-y pinch-zoom}
 .xv-bar button,.xv-bar a{appearance:none;border:0;background:transparent;color:inherit;font:inherit;height:32px;min-width:32px;padding:0 10px;
      border-radius:999px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;text-decoration:none;box-sizing:border-box}
 .xv-bar button:hover,.xv-bar a:hover{background:rgba(255,255,255,.14);color:#fff}
@@ -46,6 +56,10 @@ body.xv-list .xv-wrap{position:relative;visibility:visible;opacity:1;flex:none}
 .xv-bar svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 body.xv-list .xv-bar .xv-nav{display:none}
 
+@media (max-height:500px){
+  .xv-bar{bottom:6px;padding:2px}
+  .xv-bar button,.xv-bar a{height:24px;min-width:24px;padding:0 8px}
+}
 /* print or save as PDF: one slide per page at full size */
 @page{size:1920px 1080px;margin:0}
 @media print{
@@ -56,6 +70,9 @@ body.xv-list .xv-bar .xv-nav{display:none}
         box-shadow:none;break-after:page;page-break-after:always;break-inside:avoid}
   .xv-wrap:last-child{break-after:auto;page-break-after:auto}
   .xv-box{transform:none!important}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  body.xv-list{background:none}
+  body.xv-list .xv-deck{display:block;padding:0;gap:0}
 }
 
 /* deck styles, as in the Slides deck */
@@ -168,19 +185,13 @@ section.cv { padding: 128px 128px 160px; justify-content: center; }
 
 
 
-
 .uh-fill { justify-content: flex-start; padding-top: 80px; }
-.uh-grid { width: 1664px; display: grid; grid-template-columns: 104px repeat(8, 1fr); grid-template-rows: auto 148px 148px 92px; gap: 16px 14px; }
-.uh-h { font-size: 24px; line-height: 1.2; font-weight: 600; color: #5B6B78; margin: 0; padding-top: 8px; border-top: 4px solid #DCE3EA; }
-.uh-h.gv { color: #0A2A43; border-top-color: #0A2A43; }
+.uh-grid { width: 1664px; display: grid; grid-template-columns: 104px repeat(8, 1fr); grid-template-rows: 164px 164px 100px; gap: 16px 14px; }
 .uh-rl { font-size: 24px; line-height: 1.2; font-weight: 600; color: #5B6B78; margin: 0; align-self: center; }
-.bx { display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 10px; padding: 26px 12px 0; box-sizing: border-box; border-radius: 10px; background: #FFFFFF; border: 2px solid #C9D3DC; }
+.bx { display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 10px; padding: 32px 12px 0; box-sizing: border-box; border-radius: 10px; background: #FFFFFF; border: 2px solid #C9D3DC; }
 .bx.st { background: #F4F7FA; border-color: #DCE3EA; }
-.bx.n { background: #0A2A43; border-color: #0A2A43; }
 .bx-t { font-size: 24px; line-height: 1.2; font-weight: 500; color: #0A2A43; text-align: center; margin: 0; }
-.n .bx-t { color: #FFFFFF; }
 .bx-i { flex: none; width: 32px; height: 32px; color: #1E7FB8; }
-.n .bx-i { color: #8FD0F0; }
 .uh-mg .bx-i { color: #FFFFFF; }
 .uh-mg { grid-column: span 8; display: flex; align-items: center; justify-content: center; gap: 16px; border-radius: 10px; background: #1E7FB8; }
 .uh-mt { font-size: 32px; line-height: 1.2; font-weight: 600; color: #FFFFFF; margin: 0; }
@@ -228,6 +239,9 @@ section.cv { padding: 128px 128px 160px; justify-content: center; }
 .qt-fill { justify-content: flex-start; padding-top: 80px; }
 .qt4 { font-size: 24px; line-height: 1.3; }
 .qt4 td { padding-top: 16px; padding-bottom: 16px; }
+.qt { border-collapse: collapse; border: 0; box-shadow: none; }
+.qt th, .qt td { border: 0; border-bottom: 1px solid #DCE3EA; padding: 16px 24px 16px 0; text-align: left; vertical-align: top; background: none; }
+.qt th { padding-top: 0; padding-bottom: 12px; font-weight: 600; }
 
 
 section.bl { justify-content: center; }
@@ -274,12 +288,14 @@ section.adv { justify-content: space-between; }
 .ls-arrow { flex: 1; display: flex; align-items: center; }
 .ls-line { flex: 1; height: 4px; border-radius: 2px; background: linear-gradient(90deg, #0A2A43, #1E7FB8); }
 .ls-cards { margin-top: 28px; }
-.ls-c { min-height: 400px; justify-content: space-between; }
+.ls-c { min-height: 360px; justify-content: space-between; }
 .ls-c .t { margin-top: 6px; }
 .ls-list { font-size: 24px; line-height: 1.55; font-weight: 500; color: #0A2A43; margin: 14px 0 0 0; }
 .ls-stmt { font-size: 30px; line-height: 1.3; font-weight: 600; color: #0A2A43; margin: 28px 0 0 0; }
 
 
+.hc-fill { justify-content: flex-start; padding-top: 80px; }
+.ls-fill { justify-content: flex-start; padding-top: 80px; }
 .hc-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; }
 .hc-c { min-height: 170px; }
 .qb { margin-top: 44px; padding-left: 28px; border-left: 6px solid #1E7FB8; display: flex; flex-direction: column; gap: 10px; }
@@ -309,7 +325,9 @@ section.th { justify-content: center; }
 
 .om-l { margin-top: 40px; }
 .om-tiers { display: flex; flex-direction: column; gap: 12px; margin-top: 14px; }
-.om-t { height: 64px; box-sizing: border-box; border-radius: 10px; padding: 0 30px; display: grid; grid-template-columns: 120px 320px 1fr; align-items: center; }
+.om-t { height: 64px; box-sizing: border-box; border-radius: 10px; padding: 0 30px; display: grid; grid-template-columns: 120px 320px 1fr auto; align-items: center; }
+.om-tx { font-size: 24px; line-height: 1.2; font-weight: 500; color: #FFFFFF; margin: 0; padding: 6px 16px; border-radius: 8px; background: rgba(255,255,255,0.16); }
+.om-ex { font-size: 24px; line-height: 1.3; color: #3C4E5C; margin: 24px 0 0 0; }
 .om-t.om-t1 { width: 60%; background: #DCEEFA; }
 .om-t.om-t2 { width: 80%; background: #8FD0F0; }
 .om-t.om-t3 { width: 100%; background: #1E7FB8; }
@@ -365,26 +383,9 @@ section.th { justify-content: center; }
 .bk-m { font-size: 24px; line-height: 1.25; color: #3C4E5C; margin: 0; }
 .n .bk-n { color: #FFFFFF; }
 .n .bk-m { color: #C9D3DC; }
-.ov-h { position: relative; width: 1664px; flex: none; }
-.ov-panel { background: #0A2A43; border-radius: 14px; }
-.ov-lt { box-sizing: border-box; margin: 0; font-size: 30px; line-height: 36px; font-weight: 600; color: #0A2A43; white-space: nowrap; }
-.ov-ls { box-sizing: border-box; margin: 0; font-size: 24px; line-height: 29px; color: #5B6B78; white-space: nowrap; }
-.ov-cur { box-sizing: border-box; margin: 0; width: 600px; text-align: center; font-size: 24px; line-height: 29px; font-weight: 600; color: #0A2A43; }
-.ov-dm { box-sizing: border-box; margin: 0; width: 24px; height: 24px; background: #0A2A43; transform: rotate(45deg); }
-.ov-st { box-sizing: border-box; margin: 0; width: 340px; text-align: center; font-size: 24px; line-height: 29px; font-weight: 500; color: #0A2A43; white-space: nowrap; }
-.ov-app { box-sizing: border-box; margin: 0; background: #1E7FB8; border-radius: 12px; display: flex; align-items: center; justify-content: center; gap: 14px; color: #FFFFFF; }
-.ov-xv { flex: none; width: 48px; height: 48px; border-radius: 50%; background: #FFFFFF; color: #1E7FB8; font-size: 24px; font-weight: 600; letter-spacing: -0.03em; display: flex; align-items: center; justify-content: center; margin: 0; }
-.ov-at { font-size: 30px; line-height: 36px; font-weight: 600; white-space: nowrap; margin: 0; }
-.ov-cap { box-sizing: border-box; margin: 0; font-size: 24px; line-height: 29px; color: #3C4E5C; white-space: nowrap; }
-.ov-pl { box-sizing: border-box; margin: 0; width: 360px; display: flex; flex-direction: column; justify-content: center; gap: 4px; }
-.ov-lt2 { font-size: 30px; line-height: 36px; font-weight: 600; color: #FFFFFF; margin: 0; }
-.ov-ls2 { font-size: 24px; line-height: 29px; color: #C9D3DC; margin: 0; }
-.ov-gl { box-sizing: border-box; margin: 0; font-size: 24px; line-height: 29px; font-weight: 600; color: #FFFFFF; white-space: nowrap; }
-.ov-ch { box-sizing: border-box; margin: 0; background: #1B4A6E; color: #FFFFFF; border-radius: 6px; font-size: 24px; font-weight: 500; display: flex; align-items: center; justify-content: center; white-space: nowrap; }
-.ov-sc { box-sizing: border-box; margin: 0; background: #F4F7FA; border: 1.5px solid #C9D3DC; border-radius: 6px; color: #0A2A43; font-size: 24px; font-weight: 600; display: flex; align-items: center; justify-content: center; white-space: nowrap; }
 .ts { display: flex; gap: 12px; margin: 0 0 16px 0; }
 .ts-i { flex: 1; font-size: 24px; line-height: 1.2; font-weight: 500; color: #3C4E5C; margin: 0; padding-top: 6px; border-top: 6px solid #DCE3EA; }
-.ts-i.on { color: #D9661F; font-weight: 700; border-top-color: #E8792B; }
+.ts-i.on { color: #1E7FB8; font-weight: 700; border-top-color: #1E7FB8; }
 .yd-env { width: 1664px; box-sizing: border-box; border: 2px dashed #B6C3CF; border-radius: 16px; padding: 32px 40px 40px; display: flex; flex-direction: column; gap: 32px; }
 .yd-hd { display: flex; align-items: baseline; gap: 24px; }
 .yd-el { font-size: 36px; line-height: 1.2; font-weight: 600; color: #0A2A43; margin: 0; white-space: nowrap; }
@@ -422,72 +423,69 @@ section.th { justify-content: center; }
 </head>
 <body>
 <main class="xv-deck" aria-roledescription="carousel" aria-label="xVector Labs – Technology">
-<div class="xv-wrap" data-i="0" aria-roledescription="slide" aria-label="1 of 19: Inside the xVector Harness"><div class="xv-box">
+<div class="xv-wrap" data-i="0" aria-roledescription="slide" aria-label="1 of 19: Inside the xVector harness"><div class="xv-box">
 <section id="slide-1" class="dk cv" data-transition="fade">
 <div class="brand"><div class="logo"><p class="logo-t">xV</p></div><p class="bname">xVector Labs</p></div>
-<h1 class="cv-h">Inside the xVector Harness</h1>
-<p class="cv-sub">How every line of business builds agents IT can trust</p>
+<p class="cv-k">Technology</p>
+<h1 class="cv-h">Inside the xVector harness</h1>
+<p class="cv-sub">Agents built with your business, governed by IT</p>
 <p class="cv-url">xvectorlabs.com</p>
 
 </section>
 </div></div>
-<div class="xv-wrap" data-i="1" aria-roledescription="slide" aria-label="2 of 19: xVector builds, runs and improves agentic apps."><div class="xv-box">
+<div class="xv-wrap" data-i="1" aria-roledescription="slide" aria-label="2 of 19: xVector builds agentic apps with your team."><div class="xv-box">
 <section id="slide-2" data-transition="fade">
 <p class="k">Overview</p>
-<h2 class="h">xVector builds, runs and improves agentic apps.</h2>
-<p class="sub">An outcome-driven harness.</p>
-<div class="ov-h" style="height:225px; margin-top:35px">
-<svg aria-label="APEX steps from discovery to build lead to your app, live, and a loop curates ongoing updates. The steps map to platform blocks; the app is governed." width="1664" height="225" viewBox="0 0 1664 225" style="position:absolute; left:0; top:0"><defs><marker id="ovAN" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#0A2A43"/></marker><marker id="ovAB" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#1E7FB8"/></marker></defs><path d="M264 104 H1334" fill="none" stroke="#0A2A43" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#ovAN)"/><path d="M1496 60 V46 Q1496 30 1480 30 H867 Q852 30 852 46 V85" fill="none" stroke="#1E7FB8" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#ovAB)"/><path d="M568 165 V181" fill="none" stroke="#1E7FB8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M852 165 V181" fill="none" stroke="#1E7FB8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M1092 165 V181" fill="none" stroke="#1E7FB8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M1284 165 V181" fill="none" stroke="#1E7FB8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M568 181 H1284" fill="none" stroke="#1E7FB8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M926 181 V222" fill="none" stroke="#1E7FB8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#ovAB)"/><path d="M1496 151 V222" fill="none" stroke="#1E7FB8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-start="url(#ovAB)" marker-end="url(#ovAB)"/></svg>
-<p class="ov-lt" style="position:absolute; left:24px; top:42px">xVector APEX</p>
-<p class="ov-ls" style="position:absolute; left:24px; top:80px">Configuration layer</p>
-<p class="ov-cur" style="position:absolute; left:874px; top:50px; width:600px">Curate ongoing updates</p>
-<div class="ov-dm" style="position:absolute; left:1162px; top:18px"></div>
-<div class="ov-dm" style="position:absolute; left:293px; top:92px"></div>
-<p class="ov-st" style="position:absolute; left:135px; top:128px; width:340px">Discovery</p>
-<div class="ov-dm" style="position:absolute; left:556px; top:92px"></div>
-<p class="ov-st" style="position:absolute; left:398px; top:128px; width:340px">Strategy and use-case review</p>
-<div class="ov-dm" style="position:absolute; left:840px; top:92px"></div>
-<p class="ov-st" style="position:absolute; left:682px; top:128px; width:340px">Requirements</p>
-<div class="ov-dm" style="position:absolute; left:1080px; top:92px"></div>
-<p class="ov-st" style="position:absolute; left:922px; top:128px; width:340px">Implementation spec</p>
-<div class="ov-dm" style="position:absolute; left:1272px; top:92px"></div>
-<p class="ov-st" style="position:absolute; left:1114px; top:128px; width:340px">Build</p>
-<div class="ov-app" style="position:absolute; left:1346px; top:60px; width:294px; height:88px"><p class="ov-xv">xV</p><p class="ov-at">Your app, live</p></div>
-<p class="ov-cap" style="position:absolute; left:940px; top:189px">Mapped to platform blocks</p>
-<p class="ov-cap" style="position:absolute; left:1510px; top:189px">Governed</p>
+<h2 class="h">xVector builds agentic apps with your team.</h2>
+<p class="sub">xVector APEX and the platform together form the harness that runs and improves them.</p>
+<div style="position:relative; width:1664px; height:588px; flex:none; margin-top:32px">
+<div style="position:absolute; left:0; top:230px; width:1664px; height:264px; background:#0A2A43; border-radius:14px"></div>
+<svg aria-hidden="true" width="1664" height="588" viewBox="0 0 1664 588" style="position:absolute; left:0; top:0"><defs><marker id="tpmN" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#0A2A43"/></marker><marker id="tpmB" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#1E7FB8"/></marker></defs><path d="M264 116 H1334" fill="none" stroke="#0A2A43" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#tpmN)"/><path d="M1493 72 V65 Q1493 53 1481 53 H864 Q852 53 852 65 V94" fill="none" stroke="#1E7FB8" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#tpmB)"/><path d="M568 177 V191" fill="none" stroke="#1E7FB8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M852 177 V191" fill="none" stroke="#1E7FB8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M1092 177 V191" fill="none" stroke="#1E7FB8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M1284 177 V191" fill="none" stroke="#1E7FB8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M568 191 H1284" fill="none" stroke="#1E7FB8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M926 191 V226" fill="none" stroke="#1E7FB8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#tpmB)"/><path d="M1493 166 V226" fill="none" stroke="#1E7FB8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-start="url(#tpmB)" marker-end="url(#tpmB)"/><path d="M340 288 V280 H1092 V288" fill="none" stroke="#8FD0F0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M1128 288 V280 H1640 V288" fill="none" stroke="#8FD0F0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M340 434 V426 H1640 V434" fill="none" stroke="#8FD0F0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M926 500 V536" fill="none" stroke="#1E7FB8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-start="url(#tpmB)" marker-end="url(#tpmB)"/><path d="M340 546 V540 H1640 V546" fill="none" stroke="#1E7FB8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<div style="position:absolute; left:872px; top:0px; width:600px; text-align:center; font-size:24px; line-height:29px; font-weight:600; color:#0A2A43; white-space:nowrap">Curate ongoing updates</div>
+<div style="position:absolute; left:1160px; top:41px; width:24px; height:24px; background:#0A2A43; transform:rotate(45deg)"></div>
+<div style="position:absolute; left:24px; top:52px; font-size:30px; line-height:36px; font-weight:600; color:#0A2A43; white-space:nowrap">xVector APEX</div>
+<div style="position:absolute; left:24px; top:92px; font-size:24px; line-height:29px; font-weight:400; color:#5B6B78; white-space:nowrap">Configuration layer</div>
+<div style="position:absolute; left:293px; top:104px; width:24px; height:24px; background:#0A2A43; transform:rotate(45deg)"></div>
+<div style="position:absolute; left:135px; top:140px; width:340px; text-align:center; font-size:24px; line-height:29px; font-weight:500; color:#0A2A43; white-space:nowrap">Discovery</div>
+<div style="position:absolute; left:556px; top:104px; width:24px; height:24px; background:#0A2A43; transform:rotate(45deg)"></div>
+<div style="position:absolute; left:398px; top:140px; width:340px; text-align:center; font-size:24px; line-height:29px; font-weight:500; color:#0A2A43; white-space:nowrap">Strategy and use-case review</div>
+<div style="position:absolute; left:840px; top:104px; width:24px; height:24px; background:#0A2A43; transform:rotate(45deg)"></div>
+<div style="position:absolute; left:682px; top:140px; width:340px; text-align:center; font-size:24px; line-height:29px; font-weight:500; color:#0A2A43; white-space:nowrap">Requirements</div>
+<div style="position:absolute; left:1080px; top:104px; width:24px; height:24px; background:#0A2A43; transform:rotate(45deg)"></div>
+<div style="position:absolute; left:922px; top:140px; width:340px; text-align:center; font-size:24px; line-height:29px; font-weight:500; color:#0A2A43; white-space:nowrap">Implementation spec</div>
+<div style="position:absolute; left:1272px; top:104px; width:24px; height:24px; background:#0A2A43; transform:rotate(45deg)"></div>
+<div style="position:absolute; left:1114px; top:140px; width:340px; text-align:center; font-size:24px; line-height:29px; font-weight:500; color:#0A2A43; white-space:nowrap">Build</div>
+<div style="position:absolute; left:1346px; top:72px; width:294px; height:88px; box-sizing:border-box; background:#1E7FB8; border-radius:12px; display:flex; align-items:center; justify-content:center; gap:14px; color:#FFFFFF"><div style="flex:none; width:48px; height:48px; border-radius:50%; background:#FFFFFF; color:#1E7FB8; font-size:24px; font-weight:600; letter-spacing:-0.03em; display:flex; align-items:center; justify-content:center">xV</div><div style="font-size:30px; line-height:36px; font-weight:600; white-space:nowrap">Your app, live</div></div>
+<div style="position:absolute; left:940px; top:196px; font-size:24px; line-height:29px; font-weight:400; color:#3C4E5C; white-space:nowrap">Mapped to platform blocks</div>
+<div style="position:absolute; left:1507px; top:196px; font-size:24px; line-height:29px; font-weight:400; color:#3C4E5C; white-space:nowrap">Governed</div>
+<div style="position:absolute; left:24px; top:230px; width:316px; height:264px; display:flex; flex-direction:column; justify-content:center; gap:4px"><div style="font-size:30px; line-height:36px; font-weight:600; color:#FFFFFF; white-space:nowrap">xVector platform</div><div style="font-size:24px; line-height:29px; color:#C9D3DC">Runtime layer,<br>in your environment</div></div>
+<div style="position:absolute; left:340px; top:246px; font-size:24px; line-height:29px; font-weight:600; color:#FFFFFF; white-space:nowrap">Building blocks</div>
+<div style="position:absolute; left:1128px; top:246px; font-size:24px; line-height:29px; font-weight:600; color:#FFFFFF; white-space:nowrap">Governs every app</div>
+<div style="position:absolute; left:340px; top:292px; width:244px; height:40px; box-sizing:border-box; background:#1B4A6E; color:#FFFFFF; font-weight:500; border-radius:6px; font-size:24px; line-height:29px; display:flex; align-items:center; justify-content:center; white-space:nowrap">Data sources</div>
+<div style="position:absolute; left:594px; top:292px; width:244px; height:40px; box-sizing:border-box; background:#1B4A6E; color:#FFFFFF; font-weight:500; border-radius:6px; font-size:24px; line-height:29px; display:flex; align-items:center; justify-content:center; white-space:nowrap">Datasets</div>
+<div style="position:absolute; left:848px; top:292px; width:244px; height:40px; box-sizing:border-box; background:#1B4A6E; color:#FFFFFF; font-weight:500; border-radius:6px; font-size:24px; line-height:29px; display:flex; align-items:center; justify-content:center; white-space:nowrap">Models</div>
+<div style="position:absolute; left:340px; top:338px; width:244px; height:40px; box-sizing:border-box; background:#1B4A6E; color:#FFFFFF; font-weight:500; border-radius:6px; font-size:24px; line-height:29px; display:flex; align-items:center; justify-content:center; white-space:nowrap">AI agents</div>
+<div style="position:absolute; left:594px; top:338px; width:244px; height:40px; box-sizing:border-box; background:#1B4A6E; color:#FFFFFF; font-weight:500; border-radius:6px; font-size:24px; line-height:29px; display:flex; align-items:center; justify-content:center; white-space:nowrap">Reports</div>
+<div style="position:absolute; left:848px; top:338px; width:244px; height:40px; box-sizing:border-box; background:#1B4A6E; color:#FFFFFF; font-weight:500; border-radius:6px; font-size:24px; line-height:29px; display:flex; align-items:center; justify-content:center; white-space:nowrap">Output destinations</div>
+<div style="position:absolute; left:1128px; top:292px; width:140px; height:86px; box-sizing:border-box; background:#1B4A6E; color:#FFFFFF; font-weight:500; border-radius:6px; font-size:24px; line-height:29px; display:flex; align-items:center; justify-content:center; white-space:nowrap">MetaGraph</div>
+<div style="position:absolute; left:1278px; top:292px; width:176px; height:40px; box-sizing:border-box; background:#1B4A6E; color:#FFFFFF; font-weight:500; border-radius:6px; font-size:24px; line-height:29px; display:flex; align-items:center; justify-content:center; white-space:nowrap">Observability</div>
+<div style="position:absolute; left:1464px; top:292px; width:176px; height:40px; box-sizing:border-box; background:#1B4A6E; color:#FFFFFF; font-weight:500; border-radius:6px; font-size:24px; line-height:29px; display:flex; align-items:center; justify-content:center; white-space:nowrap">Versioning</div>
+<div style="position:absolute; left:1278px; top:338px; width:176px; height:40px; box-sizing:border-box; background:#1B4A6E; color:#FFFFFF; font-weight:500; border-radius:6px; font-size:24px; line-height:29px; display:flex; align-items:center; justify-content:center; white-space:nowrap">Orchestration</div>
+<div style="position:absolute; left:1464px; top:338px; width:176px; height:40px; box-sizing:border-box; background:#1B4A6E; color:#FFFFFF; font-weight:500; border-radius:6px; font-size:24px; line-height:29px; display:flex; align-items:center; justify-content:center; white-space:nowrap">Governance</div>
+<div style="position:absolute; left:340px; top:392px; font-size:24px; line-height:29px; font-weight:600; color:#FFFFFF; white-space:nowrap">Runs every app</div>
+<div style="position:absolute; left:340px; top:438px; width:425px; height:40px; box-sizing:border-box; background:#1B4A6E; color:#FFFFFF; font-weight:500; border-radius:6px; font-size:24px; line-height:29px; display:flex; align-items:center; justify-content:center; white-space:nowrap">Drivers</div>
+<div style="position:absolute; left:777px; top:438px; width:425px; height:40px; box-sizing:border-box; background:#1B4A6E; color:#FFFFFF; font-weight:500; border-radius:6px; font-size:24px; line-height:29px; display:flex; align-items:center; justify-content:center; white-space:nowrap">Storage</div>
+<div style="position:absolute; left:1214px; top:438px; width:426px; height:40px; box-sizing:border-box; background:#1B4A6E; color:#FFFFFF; font-weight:500; border-radius:6px; font-size:24px; line-height:29px; display:flex; align-items:center; justify-content:center; white-space:nowrap">Scalable compute</div>
+<div style="position:absolute; left:940px; top:502px; font-size:24px; line-height:29px; font-weight:400; color:#3C4E5C; white-space:nowrap">Read and write-back</div>
+<div style="position:absolute; left:24px; top:550px; font-size:30px; line-height:36px; font-weight:600; color:#0A2A43; white-space:nowrap">Your systems</div>
+<div style="position:absolute; left:340px; top:548px; width:207px; height:40px; box-sizing:border-box; background:#F4F7FA; border:1.5px solid #C9D3DC; color:#0A2A43; font-weight:600; border-radius:6px; font-size:24px; line-height:29px; display:flex; align-items:center; justify-content:center; white-space:nowrap">ERP</div>
+<div style="position:absolute; left:559px; top:548px; width:207px; height:40px; box-sizing:border-box; background:#F4F7FA; border:1.5px solid #C9D3DC; color:#0A2A43; font-weight:600; border-radius:6px; font-size:24px; line-height:29px; display:flex; align-items:center; justify-content:center; white-space:nowrap">CRM</div>
+<div style="position:absolute; left:777px; top:548px; width:207px; height:40px; box-sizing:border-box; background:#F4F7FA; border:1.5px solid #C9D3DC; color:#0A2A43; font-weight:600; border-radius:6px; font-size:24px; line-height:29px; display:flex; align-items:center; justify-content:center; white-space:nowrap">Data warehouse</div>
+<div style="position:absolute; left:996px; top:548px; width:207px; height:40px; box-sizing:border-box; background:#F4F7FA; border:1.5px solid #C9D3DC; color:#0A2A43; font-weight:600; border-radius:6px; font-size:24px; line-height:29px; display:flex; align-items:center; justify-content:center; white-space:nowrap">EMR/EHR</div>
+<div style="position:absolute; left:1214px; top:548px; width:207px; height:40px; box-sizing:border-box; background:#F4F7FA; border:1.5px solid #C9D3DC; color:#0A2A43; font-weight:600; border-radius:6px; font-size:24px; line-height:29px; display:flex; align-items:center; justify-content:center; white-space:nowrap">Planning</div>
+<div style="position:absolute; left:1433px; top:548px; width:207px; height:40px; box-sizing:border-box; background:#F4F7FA; border:1.5px solid #C9D3DC; color:#0A2A43; font-weight:600; border-radius:6px; font-size:24px; line-height:29px; display:flex; align-items:center; justify-content:center; white-space:nowrap">Flat files</div>
 </div>
-<div class="ov-h ov-panel" style="height:231px">
-<svg aria-label="Brackets group the building blocks and what governs them." width="1664" height="231" viewBox="0 0 1664 231" style="position:absolute; left:0; top:0"><defs><marker id="ovBN" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#0A2A43"/></marker><marker id="ovBB" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#1E7FB8"/></marker></defs><path d="M340 59 V51 H1092 V59" fill="none" stroke="#8FD0F0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M1128 59 V51 H1640 V59" fill="none" stroke="#8FD0F0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-<div class="ov-pl" style="position:absolute; left:24px; top:0px; width:360px; height:231px"><p class="ov-lt2">xVector platform</p><p class="ov-ls2">Runtime layer,<br>in your environment</p></div>
-<p class="ov-gl" style="position:absolute; left:340px; top:18px">Building blocks</p>
-<p class="ov-gl" style="position:absolute; left:1128px; top:18px">Governs it</p>
-<p class="ov-ch" style="position:absolute; left:340px; top:65px; width:244px; height:42px">Data sources</p>
-<p class="ov-ch" style="position:absolute; left:594px; top:65px; width:244px; height:42px">Datasets</p>
-<p class="ov-ch" style="position:absolute; left:848px; top:65px; width:244px; height:42px">Models</p>
-<p class="ov-ch" style="position:absolute; left:340px; top:113px; width:244px; height:42px">AI agents</p>
-<p class="ov-ch" style="position:absolute; left:594px; top:113px; width:244px; height:42px">Reports</p>
-<p class="ov-ch" style="position:absolute; left:848px; top:113px; width:244px; height:42px">Output destinations</p>
-<p class="ov-ch" style="position:absolute; left:1128px; top:65px; width:140px; height:90px">MetaGraph</p>
-<p class="ov-ch" style="position:absolute; left:1278px; top:65px; width:176px; height:42px">Observability</p>
-<p class="ov-ch" style="position:absolute; left:1464px; top:65px; width:176px; height:42px">Versioning</p>
-<p class="ov-ch" style="position:absolute; left:1278px; top:113px; width:176px; height:42px">Orchestration</p>
-<p class="ov-ch" style="position:absolute; left:1464px; top:113px; width:176px; height:42px">Governance</p>
-<p class="ov-gl" style="position:absolute; left:340px; top:174px">Runs every app</p>
-<p class="ov-ch" style="position:absolute; left:594px; top:167px; width:342px; height:42px">Drivers</p>
-<p class="ov-ch" style="position:absolute; left:946px; top:167px; width:342px; height:42px">Storage</p>
-<p class="ov-ch" style="position:absolute; left:1298px; top:167px; width:342px; height:42px">Scalable compute</p>
-</div>
-<div class="ov-h" style="height:106px">
-<svg aria-label="The platform reads from and writes back to your systems." width="1664" height="106" viewBox="0 0 1664 106" style="position:absolute; left:0; top:0"><defs><marker id="ovCN" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#0A2A43"/></marker><marker id="ovCB" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#1E7FB8"/></marker></defs><path d="M340 52 V44 H1640 V52" fill="none" stroke="#1E7FB8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M926 3 V41" fill="none" stroke="#1E7FB8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-start="url(#ovCB)" marker-end="url(#ovCB)"/></svg>
-<p class="ov-cap" style="position:absolute; left:940px; top:8px">Read and write-back</p>
-<p class="ov-lt" style="position:absolute; left:24px; top:64px">Your systems</p>
-<p class="ov-sc" style="position:absolute; left:340px; top:58px; width:206px; height:48px">ERP</p>
-<p class="ov-sc" style="position:absolute; left:558px; top:58px; width:206px; height:48px">CRM</p>
-<p class="ov-sc" style="position:absolute; left:776px; top:58px; width:206px; height:48px">Data warehouse</p>
-<p class="ov-sc" style="position:absolute; left:994px; top:58px; width:206px; height:48px">EMR/EHR</p>
-<p class="ov-sc" style="position:absolute; left:1212px; top:58px; width:206px; height:48px">Planning</p>
-<p class="ov-sc" style="position:absolute; left:1430px; top:58px; width:206px; height:48px">Flat files</p>
-</div>
+<p class="src">APEX: Agentic Process Exploration</p>
 <p class="pn"></p>
 
 </section>
@@ -512,7 +510,7 @@ section.th { justify-content: center; }
 <div class="ts"><p class="ts-i on">Your data</p><p class="ts-i">Agent native</p><p class="ts-i">Architecture</p><p class="ts-i">Governance and cost</p><p class="ts-i">Jobs that learn</p></div>
 <h2 class="h">Your data, your way, in your environment.</h2>
 <div class="fill yd-fill"><div class="yd-env">
-<div class="yd-hd"><p class="yd-el">Your environment</p><p class="yd-es">On-premises or in your private cloud, inside your security boundary</p></div>
+<div class="yd-hd"><p class="yd-el">Your environment</p><p class="yd-es">Inside your security boundary</p></div>
 <div class="yd-body">
 <div class="yd-col"><p class="yd-lb">Open table formats</p><div class="yd-data"><svg class="yd-di" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5.5" rx="8" ry="3"/><path d="M4 5.5v13c0 1.7 3.6 3 8 3s8-1.3 8-3v-13"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg><p class="yd-dt">Your data</p><p class="yd-dd">Apache Iceberg and Delta Lake tables</p></div></div>
 <div class="yd-col"><div class="yd-sp"></div><svg aria-label="Lines connect your data to models, connectors and compute engines, each plugged in through a driver." width="160" height="328" viewBox="0 0 160 328"><path d="M0 164 H80 M80 50 V278 M80 50 H160 M80 164 H160 M80 278 H160" fill="none" stroke="#1E7FB8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
@@ -530,7 +528,7 @@ section.th { justify-content: center; }
 <p class="sub" data-fit="shrink">Start with us, and refactor your systems on your own schedule.</p>
 <div class="fill an-fill"><div class="an-grid">
 <p class="an-rl">Agents need</p><div class="an-band ag"><p class="an-w">Access</p><p class="an-w">Accuracy</p><p class="an-w">Audit</p><p class="an-w">Action</p></div>
-<p class="an-rl">xVector provides</p><div class="an-band xv"><div class="an-c"><p class="an-cn">Connectors</p><p class="an-d">Read every system you run, batch or streaming.</p></div><div class="an-c"><p class="an-cn">Governed domains</p><p class="an-d">Master data and identity resolution across systems.</p></div><div class="an-c"><p class="an-cn">MetaGraph</p><p class="an-d">Lineage, an audit log and versioned open tables.</p></div><div class="an-c"><p class="an-cn">Write-back</p><p class="an-d">Gated by approval tiers, traced end to end.</p></div></div>
+<p class="an-rl">xVector provides</p><div class="an-band xv"><div class="an-c"><p class="an-cn">Connectors</p><p class="an-d">Read the systems you run, batch or streaming.</p></div><div class="an-c"><p class="an-cn">Governed domains</p><p class="an-d">Master data and identity resolution across systems.</p></div><div class="an-c"><p class="an-cn">Lineage and audit</p><p class="an-d">MetaGraph lineage, an audit log and versioned open tables.</p></div><div class="an-c"><p class="an-cn">Write-back</p><p class="an-d">Through a connector built for each app, gated by approval tiers.</p></div></div>
 </div></div>
 <p class="pn"></p>
 
@@ -541,9 +539,8 @@ section.th { justify-content: center; }
 <div class="ts"><p class="ts-i">Your data</p><p class="ts-i">Agent native</p><p class="ts-i on">Architecture</p><p class="ts-i">Governance and cost</p><p class="ts-i">Jobs that learn</p></div>
 <h2 class="h">One platform from source systems to agents.</h2>
 <div class="fill uh-fill"><div class="uh-grid">
-<div></div><p class="uh-h" style="grid-column: span 5">Building blocks</p><p class="uh-h gv" style="grid-column: span 3">Governs it</p>
-<p class="uh-rl">Services</p><div class="bx"><svg class="bx-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3A4 4 0 0 0 13 5.3l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg><p class="bx-t">Connector</p></div><div class="bx"><svg class="bx-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 3.5a5 5 0 0 0-4.3 7.2L3.8 17.1a2.2 2.2 0 0 0 3.1 3.1l6.4-6.4a5 5 0 0 0 7.2-4.3l-3 1.5-2.5-1-1-2.5z"/></svg><p class="bx-t">Data manipulation</p></div><div class="bx"><svg class="bx-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4v16h16"/><path d="M8.5 16v-5"/><path d="M13 16V8"/><path d="M17.5 16v-3"/></svg><p class="bx-t">Visualization</p></div><div class="bx"><svg class="bx-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 18h5"/><path d="M10.5 21h3"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.3 1 2.1h5c0-.8.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg><p class="bx-t">Model management</p></div><div class="bx"><svg class="bx-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19.3 10.5 21.5 10.8 21.5 13.2 19.3 13.5 18.2 16.1 19.6 17.9 17.9 19.6 16.1 18.2 13.5 19.3 13.2 21.5 10.8 21.5 10.5 19.3 7.9 18.2 6.1 19.6 4.4 17.9 5.8 16.1 4.7 13.5 2.5 13.2 2.5 10.8 4.7 10.5 5.8 7.9 4.4 6.1 6.1 4.4 7.9 5.8 10.5 4.7 10.8 2.5 13.2 2.5 13.5 4.7 16.1 5.8 17.9 4.4 19.6 6.1 18.2 7.9Z"/><circle cx="12" cy="12" r="3"/></svg><p class="bx-t">Orchestration</p></div><div class="bx n"><svg class="bx-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg><p class="bx-t">Observability</p></div><div class="bx n" style="grid-column: span 2"><svg class="bx-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 19.5 6v6c0 4.3-3.2 8.1-7.5 9-4.3-.9-7.5-4.7-7.5-9V6z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg><p class="bx-t">Curation: evals,<br>attributes, graph</p></div>
-<p class="uh-rl">Stores</p><div class="bx st" style="grid-column: span 3"><svg class="bx-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5.5" rx="8" ry="3"/><path d="M4 5.5v13c0 1.7 3.6 3 8 3s8-1.3 8-3v-13"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg><p class="bx-t">Open table (ACID) storage</p></div><div class="bx st"><svg class="bx-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5.5" rx="8" ry="3"/><path d="M4 5.5v13c0 1.7 3.6 3 8 3s8-1.3 8-3v-13"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg><p class="bx-t">Embeddings</p></div><div class="bx st"><svg class="bx-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5.5" rx="8" ry="3"/><path d="M4 5.5v13c0 1.7 3.6 3 8 3s8-1.3 8-3v-13"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg><p class="bx-t">Knowledge graph</p></div><div class="bx st n"><svg class="bx-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5.5" rx="8" ry="3"/><path d="M4 5.5v13c0 1.7 3.6 3 8 3s8-1.3 8-3v-13"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg><p class="bx-t">Observability</p></div><div class="bx st n"><svg class="bx-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5.5" rx="8" ry="3"/><path d="M4 5.5v13c0 1.7 3.6 3 8 3s8-1.3 8-3v-13"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg><p class="bx-t">Audit log</p></div><div class="bx st n"><svg class="bx-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5.5" rx="8" ry="3"/><path d="M4 5.5v13c0 1.7 3.6 3 8 3s8-1.3 8-3v-13"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg><p class="bx-t">User</p></div>
+<p class="uh-rl">Services</p><div class="bx"><svg class="bx-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3A4 4 0 0 0 13 5.3l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg><p class="bx-t">Connector</p></div><div class="bx"><svg class="bx-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 3.5a5 5 0 0 0-4.3 7.2L3.8 17.1a2.2 2.2 0 0 0 3.1 3.1l6.4-6.4a5 5 0 0 0 7.2-4.3l-3 1.5-2.5-1-1-2.5z"/></svg><p class="bx-t">Data manipulation</p></div><div class="bx"><svg class="bx-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4v16h16"/><path d="M8.5 16v-5"/><path d="M13 16V8"/><path d="M17.5 16v-3"/></svg><p class="bx-t">Visualization</p></div><div class="bx"><svg class="bx-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 18h5"/><path d="M10.5 21h3"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.3 1 2.1h5c0-.8.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg><p class="bx-t">Model management</p></div><div class="bx"><svg class="bx-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19.3 10.5 21.5 10.8 21.5 13.2 19.3 13.5 18.2 16.1 19.6 17.9 17.9 19.6 16.1 18.2 13.5 19.3 13.2 21.5 10.8 21.5 10.5 19.3 7.9 18.2 6.1 19.6 4.4 17.9 5.8 16.1 4.7 13.5 2.5 13.2 2.5 10.8 4.7 10.5 5.8 7.9 4.4 6.1 6.1 4.4 7.9 5.8 10.5 4.7 10.8 2.5 13.2 2.5 13.5 4.7 16.1 5.8 17.9 4.4 19.6 6.1 18.2 7.9Z"/><circle cx="12" cy="12" r="3"/></svg><p class="bx-t">Orchestration</p></div><div class="bx"><svg class="bx-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg><p class="bx-t">Observability</p></div><div class="bx" style="grid-column: span 2"><svg class="bx-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 19.5 6v6c0 4.3-3.2 8.1-7.5 9-4.3-.9-7.5-4.7-7.5-9V6z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg><p class="bx-t">Curation: evals,<br>attributes, graph</p></div>
+<p class="uh-rl">Stores</p><div class="bx st" style="grid-column: span 3"><svg class="bx-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5.5" rx="8" ry="3"/><path d="M4 5.5v13c0 1.7 3.6 3 8 3s8-1.3 8-3v-13"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg><p class="bx-t">Open table (ACID) storage</p></div><div class="bx st"><svg class="bx-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5.5" rx="8" ry="3"/><path d="M4 5.5v13c0 1.7 3.6 3 8 3s8-1.3 8-3v-13"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg><p class="bx-t">Embeddings</p></div><div class="bx st"><svg class="bx-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5.5" rx="8" ry="3"/><path d="M4 5.5v13c0 1.7 3.6 3 8 3s8-1.3 8-3v-13"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg><p class="bx-t">Knowledge graph</p></div><div class="bx st"><svg class="bx-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5.5" rx="8" ry="3"/><path d="M4 5.5v13c0 1.7 3.6 3 8 3s8-1.3 8-3v-13"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg><p class="bx-t">Observability</p></div><div class="bx st"><svg class="bx-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5.5" rx="8" ry="3"/><path d="M4 5.5v13c0 1.7 3.6 3 8 3s8-1.3 8-3v-13"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg><p class="bx-t">Audit log</p></div><div class="bx st"><svg class="bx-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5.5" rx="8" ry="3"/><path d="M4 5.5v13c0 1.7 3.6 3 8 3s8-1.3 8-3v-13"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg><p class="bx-t">User</p></div>
 <div></div><div class="uh-mg"><svg class="bx-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5.5" rx="8" ry="3"/><path d="M4 5.5v13c0 1.7 3.6 3 8 3s8-1.3 8-3v-13"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg><p class="uh-mt">MetaGraph</p><p class="uh-md">Lineage and dependencies across every dataset, model, agent and report</p></div>
 </div></div>
 <p class="pn"></p>
@@ -563,7 +560,7 @@ section.th { justify-content: center; }
 </div>
 <svg aria-label="Source systems feed the governed domains through connectors; apps and agents read the domains through the knowledge graph; write-back returns from apps and agents to the source systems." style="position:absolute; left:0; top:0" width="1664" height="533" viewBox="0 0 1664 533"><path d="M300 81 H316 M300 139 H316 M300 197 H316 M300 255 H316 M300 313 H316 M300 371 H316 M300 429 H316 M316 81 V429 M316 255 H570 M940 255 H1204 M1204 139 V371 M1204 139 H1210 M1204 197 H1210 M1204 255 H1210 M1204 313 H1210 M1204 371 H1210 M1442 395 V490 H150 V463" fill="none" stroke="#9AABBA" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><polygon points="570,248 580,255 570,262" fill="#9AABBA"/><polygon points="1210,132 1220,139 1210,146" fill="#9AABBA"/><polygon points="1210,190 1220,197 1210,204" fill="#9AABBA"/><polygon points="1210,248 1220,255 1210,262" fill="#9AABBA"/><polygon points="1210,306 1220,313 1210,320" fill="#9AABBA"/><polygon points="1210,364 1220,371 1210,378" fill="#9AABBA"/><polygon points="143,463 150,453 157,463" fill="#9AABBA"/></svg>
 <p class="de-zl nm" style="left:328px; top:212px">Connectors</p><p class="de-zl" style="left:328px; top:268px">Batch and streaming</p>
-<p class="de-zl nm" style="left:952px; top:212px">Knowledge graph</p><p class="de-zl" style="left:952px; top:268px">The shared model</p>
+<p class="de-zl nm" style="left:952px; top:212px">Knowledge graph</p><p class="de-zl" style="left:952px; top:268px">Your business<br>world model</p>
 <p class="de-wl"><span style="color:#0A2A43"><b>Write-back</b></span>: gated by approval tiers, traced end to end</p>
 </div></div>
 <p class="src">The systems, domains and apps shown are an example data estate.</p>
@@ -619,7 +616,7 @@ section.th { justify-content: center; }
 <div class="g3 gv-g">
 <div class="c gv-c"><svg class="gv-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20v-.5A5.5 5.5 0 0 1 8 14h2a5.5 5.5 0 0 1 5.5 5.5v.5"/><path d="M15.5 4.7a3.5 3.5 0 0 1 0 6.6"/><path d="M18 14.2a5.5 5.5 0 0 1 3.5 5.1v.7"/></svg><p class="t">Access</p><p class="p">Agents use each user’s permissions from your catalog.</p></div>
 <div class="c gv-c"><svg class="gv-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7.5a4 4 0 0 1 8 0V11"/></svg><p class="t">Sensitive data</p><p class="p">PII is detected and masked before it reaches any model.</p></div>
-<div class="c gv-c"><svg class="gv-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 11 12 4l8.5 7"/><path d="M6 9.5V20h12V9.5"/><path d="M10 20v-5.5h4V20"/></svg><p class="t">Residency</p><p class="p">Data and compute stay on-premises or in your private cloud.</p></div>
+<div class="c gv-c"><svg class="gv-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 11 12 4l8.5 7"/><path d="M6 9.5V20h12V9.5"/><path d="M10 20v-5.5h4V20"/></svg><p class="t">Residency</p><p class="p">Data and compute stay in your environment.</p></div>
 <div class="c gv-c"><svg class="gv-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><p class="t">Lineage</p><p class="p"><span class="gv-n">MetaGraph</span> traces every output to its sources, queries and model calls.</p></div>
 <div class="c gv-c"><svg class="gv-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg><p class="t">Quality</p><p class="p"><span class="gv-n">Observability</span> profiles every dataset and alerts on bad data.</p></div>
 <div class="c gv-c"><svg class="gv-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.5C10 5 7 4.5 3 4.5v14c4 0 7 .5 9 2 2-1.5 5-2 9-2v-14c-4 0-7 .5-9 2z"/><path d="M12 6.5v14"/></svg><p class="t">Audit and versioning</p><p class="p">The <span class="gv-n">audit log</span> records every action. Published datasets never change.</p></div>
@@ -629,21 +626,22 @@ section.th { justify-content: center; }
 
 </section>
 </div></div>
-<div class="xv-wrap" data-i="9" aria-roledescription="slide" aria-label="10 of 19: Business divisions build. IT governs."><div class="xv-box">
+<div class="xv-wrap" data-i="9" aria-roledescription="slide" aria-label="10 of 19: Business divisions build with xVector. IT governs."><div class="xv-box">
 <section id="slide-10" data-transition="fade">
 <div class="ts"><p class="ts-i">Your data</p><p class="ts-i">Agent native</p><p class="ts-i">Architecture</p><p class="ts-i on">Governance and cost</p><p class="ts-i">Jobs that learn</p></div>
-<h2 class="h">Business divisions build. IT governs.</h2>
+<h2 class="h">Business divisions build with xVector. IT governs.</h2>
 <div class="fill om-fill">
 <div class="g2 om-g">
 <div class="c"><p class="t2">Business divisions</p><p class="t">Own the outcomes</p><p class="p"><span class="om-k">Jobs:</span> define each job and how its success is measured.</p><p class="p"><span class="om-k">Releases:</span> experiment in drafts and publish when results hold.</p></div>
-<div class="c"><p class="t2">IT (and Data/Digital Teams)</p><p class="t">Own the harness and the approvals</p><p class="p"><span class="om-k">Harness:</span> models, policies, cost budgets and the golden test sets every agent is measured against.</p><p class="p"><span class="om-k">Approvals:</span> data access, approval tiers and the audit trail.</p></div>
+<div class="c"><p class="t2">IT, data and digital teams</p><p class="t">Own the guardrails and the approvals</p><p class="p"><span class="om-k">Guardrails:</span> models, policies, cost budgets and the golden test sets every agent is measured against.</p><p class="p"><span class="om-k">Approvals:</span> data access, approval tiers and the audit trail.</p></div>
 </div>
 <p class="lbl om-l">Approval tiers, set by IT</p>
 <div class="om-tiers">
 <div class="om-t om-t1"><p class="om-tl">Tier 1</p><p class="om-tn">Recommend</p><p class="om-td">Reads data and drafts. A person acts.</p></div>
 <div class="om-t om-t2"><p class="om-tl">Tier 2</p><p class="om-tn">Act with approval</p><p class="om-td">Acts after a named person approves.</p></div>
-<div class="om-t om-t3"><p class="om-tl">Tier 3</p><p class="om-tn">Act within limits</p><p class="om-td">Acts inside set limits, reviewed after.</p></div>
+<div class="om-t om-t3"><p class="om-tl">Tier 3</p><p class="om-tn">Act within limits</p><p class="om-td">Acts inside set limits, reviewed after.</p><p class="om-tx">Granted as evidence builds</p></div>
 </div>
+<p class="om-ex"><span class="om-k">Tier 2 example:</span> the agent drafts a supply decision brief, and a planner approves it before anything changes.</p>
 </div>
 <p class="pn"></p>
 
@@ -668,10 +666,10 @@ section.th { justify-content: center; }
 
 </section>
 </div></div>
-<div class="xv-wrap" data-i="11" aria-roledescription="slide" aria-label="12 of 19: xVector runs every agent as a job that learns."><div class="xv-box">
+<div class="xv-wrap" data-i="11" aria-roledescription="slide" aria-label="12 of 19: Every job runs in a loop that learns."><div class="xv-box">
 <section id="slide-12" data-transition="fade">
 <div class="ts"><p class="ts-i">Your data</p><p class="ts-i">Agent native</p><p class="ts-i">Architecture</p><p class="ts-i">Governance and cost</p><p class="ts-i on">Jobs that learn</p></div>
-<h2 class="h">xVector runs every agent as a job that learns.</h2>
+<h2 class="h">Every job runs in a loop that learns.</h2>
 <div class="fill ap-fill"><div class="ap-panel">
 <svg aria-label="Four steps in a row, define, orchestrate, observe and curate, joined by arrows. A loop runs from curate back to define." width="1664" height="477" viewBox="0 0 1664 477" style="position:absolute; left:0; top:0"><defs><marker id="apA" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#8FD0F0"/></marker></defs><path d="M396 206 H438" fill="none" stroke="#8FD0F0" stroke-width="3.5" marker-end="url(#apA)"/><path d="M810 206 H852" fill="none" stroke="#8FD0F0" stroke-width="3.5" marker-end="url(#apA)"/><path d="M1224 206 H1266" fill="none" stroke="#8FD0F0" stroke-width="3.5" marker-end="url(#apA)"/><path d="M1453 389 V411 Q1453 427 1437 427 H227 Q211 427 211 411 V395" fill="none" stroke="#8FD0F0" stroke-width="3.5" stroke-linecap="round" marker-end="url(#apA)"/></svg>
 <div class="ap-card" style="left:32px"><div><p class="ap-n">01</p><p class="ap-t">Define</p><p class="ap-d">Set the outcome, data and guardrails in business terms.</p></div></div>
@@ -684,31 +682,31 @@ section.th { justify-content: center; }
 
 </section>
 </div></div>
-<div class="xv-wrap" data-i="12" aria-roledescription="slide" aria-label="13 of 19: One job, end to end: revenue variance in Finance."><div class="xv-box">
+<div class="xv-wrap" data-i="12" aria-roledescription="slide" aria-label="13 of 19: One job, end to end: Revenue Insights."><div class="xv-box">
 <section id="slide-13" data-transition="fade">
 <div class="ts"><p class="ts-i">Your data</p><p class="ts-i">Agent native</p><p class="ts-i">Architecture</p><p class="ts-i">Governance and cost</p><p class="ts-i on">Jobs that learn</p></div>
-<h2 class="h">One job, end to end: revenue variance in Finance.</h2>
+<h2 class="h">One job, end to end: Revenue Insights.</h2>
 <div class="fill ex-fill"><div class="ex-panel">
 <svg aria-label="Four steps in a row, define, orchestrate, observe and curate, joined by arrows. A loop runs from curate back to define for next month’s run." width="1664" height="490" viewBox="0 0 1664 490" style="position:absolute; left:0; top:0"><defs><marker id="exA" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#9AABBA"/></marker></defs><g fill="none" stroke="#9AABBA" stroke-width="3" stroke-linecap="round" marker-end="url(#exA)"><path d="M386 200 H420"/><path d="M814 200 H848"/><path d="M1242 200 H1276"/><path d="M1474 402 V440 Q1474 456 1458 456 H206 Q190 456 190 440 V410"/></g></svg>
-<div class="ex-card" style="left:0px"><div><p class="ex-k">1. Define</p><p class="ex-t">Analyst sets the job</p><p class="ex-p">Explain revenue variance over 2% by region. Deliver a reviewed table and a summary memo.</p></div></div>
-<div class="ex-card" style="left:428px"><div><p class="ex-k">2. Orchestrate</p><p class="ex-t">Agents do the work</p><p class="ex-p">Pull ledger and CRM data with the analyst’s permissions, analyze it and draft a memo.</p></div></div>
-<div class="ex-card" style="left:856px"><div><p class="ex-k">3. Observe</p><p class="ex-t">Every figure is traced</p><p class="ex-p">The controller reviews a table where the <span class="ex-n">MetaGraph</span> links each figure to its source query.</p></div></div>
-<div class="ex-card hl" style="left:1284px"><div><p class="ex-k">4. Curate</p><p class="ex-t">Corrections stick</p><p class="ex-p">The controller’s corrections become rules and test cases.</p></div></div>
+<div class="ex-card" style="left:0px"><div><p class="ex-k">01 Define</p><p class="ex-t">Analyst sets the job</p><p class="ex-p">Explain each change in a practice’s collections, cause by cause, at every month end.</p></div></div>
+<div class="ex-card" style="left:428px"><div><p class="ex-k">02 Orchestrate</p><p class="ex-t">Agents do the work</p><p class="ex-p">Pull the claims with the analyst’s permissions, size each cause and draft an answer for the practice.</p></div></div>
+<div class="ex-card" style="left:856px"><div><p class="ex-k">03 Observe</p><p class="ex-t">Every figure is traced</p><p class="ex-p">The account manager reviews a table where the <span class="ex-n">MetaGraph</span> links each figure to its source query.</p></div></div>
+<div class="ex-card hl" style="left:1284px"><div><p class="ex-k">04 Curate</p><p class="ex-t">Corrections stick</p><p class="ex-p">The account manager’s corrections become rules and test cases.</p></div></div>
 <p class="ex-loop">Next month’s run starts from them</p>
 </div></div>
-<p class="src">Illustrative example.</p>
+<p class="src">Revenue Insights is an xVector demo app, modeled on a revenue cycle management firm.</p>
 <p class="pn"></p>
 
 </section>
 </div></div>
-<div class="xv-wrap" data-i="13" aria-roledescription="slide" aria-label="14 of 19: Agents that learn, on the data and systems you already own."><div class="xv-box">
+<div class="xv-wrap" data-i="13" aria-roledescription="slide" aria-label="14 of 19: Jobs that learn, on the data and systems you already own."><div class="xv-box">
 <section id="slide-14" class="dk bl" data-transition="fade">
 <p class="k">The bottom line</p>
-<h2 class="bl-h">Agents that learn, on the data and systems you already own.</h2>
+<h2 class="bl-h">Jobs that learn, on the data and systems you already own.</h2>
 <p class="bl-s">Cheaper experiments let the business try more ideas and reach outcomes faster.</p>
 <div class="bl-rc">
 <div class="bl-r"><p class="bl-rt">Your data</p><p class="bl-rd">Open table formats, in your environment</p></div>
-<div class="bl-r"><p class="bl-rt">Agent native</p><p class="bl-rd">Read from and write back to the systems you run</p></div>
+<div class="bl-r"><p class="bl-rt">Agent native</p><p class="bl-rd">Read from your systems; write back through a connector built for each app</p></div>
 <div class="bl-r"><p class="bl-rt">Architecture</p><p class="bl-rd">Services, stores and governed domains every agent reuses</p></div>
 <div class="bl-r"><p class="bl-rt">Governance and cost</p><p class="bl-rd">Agents inherit your rules, and each run costs less</p></div>
 <div class="bl-r"><p class="bl-rt">Jobs that learn</p><p class="bl-rd">Every run makes the next version of the job better</p></div>
@@ -734,27 +732,27 @@ section.th { justify-content: center; }
 </div></div>
 <div class="xv-wrap" data-i="15" aria-roledescription="slide" aria-label="16 of 19: Agent projects fail on risk, value and cost."><div class="xv-box">
 <section id="slide-16" data-transition="fade">
-<p class="k">The problem</p>
+<p class="k">Why agent projects fail</p>
 <h2 class="h">Agent projects fail on risk, value and cost.</h2>
 <div class="fill wf-fill"><div class="wf-grid">
 <div class="wf-card"><p class="lbl">Gartner forecast</p><p class="pb-big wf-big">40%+</p><p class="pb-cap">of agentic AI projects will be canceled by the end of 2027.</p></div>
 <div>
 <p class="lbl wf-l">The harness decides the result</p>
 <div class="row wf-row"><p class="wf-n">~60%</p><p class="wf-c">End-to-end reliability of a 10-step workflow when each step is 95% reliable. Errors compound.</p></div>
-<div class="row wf-row"><p class="wf-n">&gt;2×</p><p class="wf-c">Difference in cost per task between two harnesses running the same model at the same quality, on Databricks’ own codebase.</p></div>
-<div class="row wf-row last"><p class="wf-n">+14–35</p><p class="wf-c">Points gained on ServiceNow’s EnterpriseOps-Gym when agents were given a plan.</p></div>
+<div class="row wf-row"><p class="wf-n">&gt;2×</p><p class="wf-c">Cost per task varied more than 2× between two harnesses running the same model at the same quality, on Databricks’ own codebase.</p></div>
+<div class="row wf-row last"><p class="wf-n">+14–35</p><p class="wf-c">Percentage points gained on ServiceNow’s EnterpriseOps-Gym when agents were given a plan.</p></div>
 </div>
 </div></div>
-<p class="src">Sources: Gartner press release, June 2025; 0.95^10 ≈ 0.60; Databricks and ServiceNow results as cited in Cognizant, “Beyond the agent harness”, Sep 2026.</p>
+<p class="src">Sources: Gartner, press release, Jun 2025; Cognizant, “Beyond the agent harness,” Sep 2026, citing Databricks and ServiceNow.<br>Reliability: 0.95¹⁰ ≈ 0.60.</p>
 <p class="pl">A2</p>
 
 </section>
 </div></div>
 <div class="xv-wrap" data-i="16" aria-roledescription="slide" aria-label="17 of 19: A harness is everything between the model and the work."><div class="xv-box">
 <section id="slide-17" data-transition="fade">
-<p class="k">What you are actually buying</p>
+<p class="k">What a harness includes</p>
 <h2 class="h">A harness is everything between<br>the model and the work.</h2>
-<div class="fill">
+<div class="fill hc-fill">
 <div class="hc-grid">
 <div class="c hc-c"><p class="t m">Instructions and skills</p><p class="p">What the agent knows how to do, loaded on demand</p></div>
 <div class="c hc-c"><p class="t m">Tools</p><p class="p">The systems, APIs and data it is allowed to call</p></div>
@@ -765,7 +763,7 @@ section.th { justify-content: center; }
 <div class="c hc-c"><p class="t m">Evaluation</p><p class="p">How you know it worked, on your own tasks</p></div>
 <div class="c hc-c"><p class="t m">Telemetry</p><p class="p">What happened, step by step, when it didn’t</p></div>
 </div>
-<div class="qb"><p class="qb-t">“A harness you cannot measure is a harness you cannot safely improve.”</p><p class="qb-s">Thoughtworks, “The harness is a product”, Nov 2026</p></div>
+<div class="qb"><p class="qb-t">“A harness you cannot measure is a harness you cannot safely improve.”</p><p class="qb-s">Thoughtworks, “The harness is a product,” Nov 2026</p></div>
 </div>
 <p class="pl">A3</p>
 
@@ -775,23 +773,23 @@ section.th { justify-content: center; }
 <section id="slide-18" data-transition="fade">
 <p class="k">The landscape, December 2026</p>
 <h2 class="h">Options range from code-first SDKs to fully managed platforms.</h2>
-<div class="fill">
+<div class="fill ls-fill">
 <div class="ls-spec"><p class="ls-end">More control</p><div class="ls-arrow"><svg aria-label="a spectrum running both ways" width="16" height="24" viewBox="0 0 16 24" style="flex:none; margin-right:-14px"><path d="M14 3 L3 12 L14 21" fill="none" stroke="#0A2A43" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg><div class="ls-line"></div><svg aria-label="" width="16" height="24" viewBox="0 0 16 24" style="flex:none; margin-left:-14px"><path d="M2 3 L13 12 L2 21" fill="none" stroke="#1E7FB8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></div><p class="ls-end b">Faster to production</p></div>
 <div class="g3 ls-cards">
 <div class="c ls-c"><div><p class="t2">Build it yourself</p><p class="t">SDKs</p><p class="ls-list">Claude Agent SDK<br>OpenAI Agents SDK<br>LangGraph<br>Google ADK</p></div><p class="p">Full control. You own state, retries, deployment and operations.</p></div>
-<div class="c ls-c"><div><p class="t2">Plumbing included</p><p class="t">Open harnesses</p><p class="ls-list">LangChain deepagents<br>OpenHands<br>TrueFoundry TrueForge</p></div><p class="p">Mostly model-agnostic, but you still run it.</p></div>
+<div class="c ls-c"><div><p class="t2">Plumbing included</p><p class="t">Open harnesses</p><p class="ls-list">LangChain Deep Agents<br>OpenHands<br>TrueFoundry TrueForge</p></div><p class="p">Mostly model-agnostic, but you still run it.</p></div>
 <div class="c ls-c"><div><p class="t2">Run for you</p><p class="t">Managed platforms</p><p class="ls-list">Claude Managed Agents<br>Amazon Bedrock AgentCore<br>Microsoft Foundry<br>Gemini Enterprise Agent Platform</p></div><p class="p">Fastest to deploy. Most tied to one vendor’s cloud or model.</p></div>
 </div>
 <p class="ls-stmt">Every option trades control, speed to production and portability against each other.</p>
 </div>
-<p class="src">Sources: DEV Community, “The agent stack in 2026”, Apr 2026; TrueFoundry harness comparison, Nov 2026; The New Stack, 2026.</p>
+<p class="src">Sources: DEV Community, “The agent stack in 2026,” Apr 2026;<br>TrueFoundry, “Best agent harness in 2026,” Sep 2026; The New Stack, 2026.</p>
 <p class="pl">A4</p>
 
 </section>
 </div></div>
 <div class="xv-wrap" data-i="18" aria-roledescription="slide" aria-label="19 of 19: Seven questions to ask any vendor, including us."><div class="xv-box">
 <section id="slide-19" data-transition="fade">
-<p class="k">How to evaluate a harness</p>
+<p class="k">Judging a harness</p>
 <h2 class="h">Seven questions to ask any vendor, including us.</h2>
 <div class="fill qt-fill">
 <table class="qt qt4">
@@ -800,8 +798,8 @@ section.th { justify-content: center; }
 <tr><td style="font-weight:600">Learning</td><td>How does each run make the next version better?</td><td style="color:#B23B2E">Manual prompt tuning</td><td style="color:#3C4E5C">Corrections become rules and tests</td></tr>
 <tr><td style="font-weight:600">Verifiable</td><td>What artifact does a reviewer actually check?</td><td style="color:#B23B2E">Only a chat transcript</td><td style="color:#3C4E5C">Tables with each figure linked to its query</td></tr>
 <tr><td style="font-weight:600">Governable</td><td>Can we trace any output to its data and model calls?</td><td style="color:#B23B2E">Logs held by the vendor</td><td style="color:#3C4E5C">MetaGraph lineage and the audit log</td></tr>
-<tr><td style="font-weight:600">Portable</td><td>Can it run in our environment with any model?</td><td style="color:#B23B2E">One model, or SaaS only</td><td style="color:#3C4E5C">On-premises or private cloud, plug-in models</td></tr>
-<tr><td style="font-weight:600">Durable</td><td>What happens when a three-hour job fails at step 40?</td><td style="color:#B23B2E">It restarts from zero</td><td style="color:#3C4E5C">Step results persist in open tables</td></tr>
+<tr><td style="font-weight:600">Portable</td><td>Can it run in our environment with any model?</td><td style="color:#B23B2E">One model, or SaaS only</td><td style="color:#3C4E5C">In your environment, with plug-in models</td></tr>
+<tr><td style="font-weight:600">Durable</td><td>What happens when a three-hour run fails at step 40?</td><td style="color:#B23B2E">It restarts from zero</td><td style="color:#3C4E5C">Step results persist in open tables</td></tr>
 <tr><td style="font-weight:600">Proven</td><td>Will you pilot it on a golden set of our real tasks?</td><td style="color:#B23B2E">Only vendor benchmarks</td><td style="color:#3C4E5C">A pilot scored against a test you approve</td></tr>
 </table>
 </div>
@@ -837,11 +835,18 @@ section.th { justify-content: center; }
     count.textContent=(i+1)+' / '+N;
     if(!fromHash){ try{ history.replaceState(null,'','#'+(i+1)); }catch(e){} }
   }
+  // the slide being read in list view: the topmost one that is at least half on screen
+  function inView(){
+    for(var k=0;k<N;k++){ var r=wraps[k].getBoundingClientRect(); if(r.top+r.height/2>=0) return k; }
+    return N-1;
+  }
+  var seen=0;
   function setList(on){
+    if(!on && body.classList.contains('xv-list')) i=seen;
     body.classList.toggle('xv-list', on);
     listLbl.textContent = on ? 'One slide' : 'All slides';
     fit();
-    if(on){ wraps[i].scrollIntoView({block:'start'}); } else { show(i); }
+    if(on){ seen=i; wraps[i].scrollIntoView({block:'start'}); } else { show(i); }
   }
   function next(){ show(i+1); } function prev(){ show(i-1); }
   document.getElementById('xv-prev').onclick=function(e){ e.stopPropagation(); prev(); };
@@ -857,12 +862,12 @@ section.th { justify-content: center; }
     if(e.metaKey||e.ctrlKey||e.altKey) return;
     var k=e.key;
     if((k===' '||k==='Enter') && e.target.closest && e.target.closest('a,button,input,textarea,select')) return;
+    wake();
     if(body.classList.contains('xv-list')){ if(k==='Escape'){ setList(false); } return; }
     if(k==='ArrowRight'||k==='PageDown'||k===' '||k==='Enter'){ e.preventDefault(); next(); }
     else if(k==='ArrowLeft'||k==='PageUp'||k==='Backspace'){ e.preventDefault(); prev(); }
     else if(k==='Home'){ show(0); } else if(k==='End'){ show(N-1); }
     else if(k==='f'||k==='F'){ document.getElementById('xv-full').click(); }
-    wake();
   });
   document.querySelector('.xv-deck').addEventListener('click', function(e){
     if(body.classList.contains('xv-list')) return;
@@ -874,13 +879,20 @@ section.th { justify-content: center; }
   document.addEventListener('touchend', function(e){
     if(x0===null || body.classList.contains('xv-list')) return;
     var dx=e.changedTouches[0].clientX-x0, dy=e.changedTouches[0].clientY-y0; x0=null;
-    if(Math.abs(dx)>40 && Math.abs(dx)>Math.abs(dy)){ e.preventDefault(); if(dx<0) next(); else prev(); }
+    if(Math.abs(dx)>40 && Math.abs(dx)>Math.abs(dy)){ if(e.cancelable) e.preventDefault(); if(dx<0) next(); else prev(); }
   });
   var t=null; function wake(){ bar.classList.remove('xv-idle'); clearTimeout(t); t=setTimeout(function(){ bar.classList.add('xv-idle'); }, 2500); }
-  document.addEventListener('mousemove', wake); document.addEventListener('touchstart', wake, {passive:true}); window.addEventListener('scroll', wake, {passive:true});
+  document.addEventListener('mousemove', wake); bar.addEventListener('focusin', wake);
+  window.addEventListener('scroll', function(){ if(body.classList.contains('xv-list')) seen=inView(); }, {passive:true});
+  document.addEventListener('touchstart', wake, {passive:true}); window.addEventListener('scroll', wake, {passive:true});
   window.addEventListener('resize', function(){ if(!userChoseMode){ var want=phoneUpright(); if(want!==body.classList.contains('xv-list')) setList(want); } fit(); });
-  window.addEventListener('hashchange', function(){ var n=parseInt(location.hash.slice(1),10); if(n) show(n-1, true); });
-  var start=parseInt(location.hash.slice(1),10); show(start ? start-1 : 0, true);
+  function fromHash(){
+    var h=location.hash.slice(1); if(!h) return;
+    var n=parseInt(h,10), ok=String(n)===h && n>=1 && n<=N;
+    show(isNaN(n) ? 0 : n-1, ok);
+  }
+  window.addEventListener('hashchange', fromHash);
+  if(location.hash){ fromHash(); } else { show(0, true); }
   if(phoneUpright()) setList(true); else fit();
   wake();
 })();

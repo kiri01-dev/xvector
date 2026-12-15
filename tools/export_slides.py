@@ -8,8 +8,9 @@ Usage:
 
 The page has the same viewer as the Introduction and Technology pages: arrow keys,
 click or swipe to move, "All slides" list view (default on phones held upright),
-full screen, #N deep links, and print to PDF at 1920x1080. Speaker notes are left out, and
-<x-icon> icons are swapped for xVector's own line icons (see ICONS).
+full screen, #N deep links, and print to PDF at 1920x1080, one slide per page. Speaker
+notes are left out, and <x-icon> icons are swapped for xVector's own line icons (see ICONS).
+--description, --image and --url add the tags that give a shared link its preview.
 """
 
 from __future__ import annotations
@@ -54,6 +55,8 @@ body.xv-list .xv-wrap{position:relative;visibility:visible;opacity:1;flex:none}
      font-variant-numeric:tabular-nums;z-index:10;user-select:none;transition:opacity .25s}
 .xv-bar.xv-idle{opacity:0;pointer-events:none}
 .xv-bar:focus-within{opacity:1;pointer-events:auto}
+.xv-bar{white-space:nowrap;width:max-content}
+.xv-deck{touch-action:pan-y pinch-zoom}
 .xv-bar button,.xv-bar a{appearance:none;border:0;background:transparent;color:inherit;font:inherit;height:32px;min-width:32px;padding:0 10px;
      border-radius:999px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;text-decoration:none;box-sizing:border-box}
 .xv-bar button:hover,.xv-bar a:hover{background:rgba(255,255,255,.14);color:#fff}
@@ -61,6 +64,10 @@ body.xv-list .xv-wrap{position:relative;visibility:visible;opacity:1;flex:none}
 .xv-bar svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 body.xv-list .xv-bar .xv-nav{display:none}
 
+@media (max-height:500px){
+  .xv-bar{bottom:6px;padding:2px}
+  .xv-bar button,.xv-bar a{height:24px;min-width:24px;padding:0 8px}
+}
 /* print or save as PDF: one slide per page at full size */
 @page{size:1920px 1080px;margin:0}
 @media print{
@@ -71,6 +78,9 @@ body.xv-list .xv-bar .xv-nav{display:none}
         box-shadow:none;break-after:page;page-break-after:always;break-inside:avoid}
   .xv-wrap:last-child{break-after:auto;page-break-after:auto}
   .xv-box{transform:none!important}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  body.xv-list{background:none}
+  body.xv-list .xv-deck{display:block;padding:0;gap:0}
 }
 """
 
@@ -93,11 +103,18 @@ VIEWER_JS = """
     count.textContent=(i+1)+' / '+N;
     if(!fromHash){ try{ history.replaceState(null,'','#'+(i+1)); }catch(e){} }
   }
+  // the slide being read in list view: the topmost one that is at least half on screen
+  function inView(){
+    for(var k=0;k<N;k++){ var r=wraps[k].getBoundingClientRect(); if(r.top+r.height/2>=0) return k; }
+    return N-1;
+  }
+  var seen=0;
   function setList(on){
+    if(!on && body.classList.contains('xv-list')) i=seen;
     body.classList.toggle('xv-list', on);
     listLbl.textContent = on ? 'One slide' : 'All slides';
     fit();
-    if(on){ wraps[i].scrollIntoView({block:'start'}); } else { show(i); }
+    if(on){ seen=i; wraps[i].scrollIntoView({block:'start'}); } else { show(i); }
   }
   function next(){ show(i+1); } function prev(){ show(i-1); }
   document.getElementById('xv-prev').onclick=function(e){ e.stopPropagation(); prev(); };
@@ -113,12 +130,12 @@ VIEWER_JS = """
     if(e.metaKey||e.ctrlKey||e.altKey) return;
     var k=e.key;
     if((k===' '||k==='Enter') && e.target.closest && e.target.closest('a,button,input,textarea,select')) return;
+    wake();
     if(body.classList.contains('xv-list')){ if(k==='Escape'){ setList(false); } return; }
     if(k==='ArrowRight'||k==='PageDown'||k===' '||k==='Enter'){ e.preventDefault(); next(); }
     else if(k==='ArrowLeft'||k==='PageUp'||k==='Backspace'){ e.preventDefault(); prev(); }
     else if(k==='Home'){ show(0); } else if(k==='End'){ show(N-1); }
     else if(k==='f'||k==='F'){ document.getElementById('xv-full').click(); }
-    wake();
   });
   document.querySelector('.xv-deck').addEventListener('click', function(e){
     if(body.classList.contains('xv-list')) return;
@@ -130,17 +147,31 @@ VIEWER_JS = """
   document.addEventListener('touchend', function(e){
     if(x0===null || body.classList.contains('xv-list')) return;
     var dx=e.changedTouches[0].clientX-x0, dy=e.changedTouches[0].clientY-y0; x0=null;
-    if(Math.abs(dx)>40 && Math.abs(dx)>Math.abs(dy)){ e.preventDefault(); if(dx<0) next(); else prev(); }
+    if(Math.abs(dx)>40 && Math.abs(dx)>Math.abs(dy)){ if(e.cancelable) e.preventDefault(); if(dx<0) next(); else prev(); }
   });
   var t=null; function wake(){ bar.classList.remove('xv-idle'); clearTimeout(t); t=setTimeout(function(){ bar.classList.add('xv-idle'); }, 2500); }
-  document.addEventListener('mousemove', wake); document.addEventListener('touchstart', wake, {passive:true}); window.addEventListener('scroll', wake, {passive:true});
+  document.addEventListener('mousemove', wake); bar.addEventListener('focusin', wake);
+  window.addEventListener('scroll', function(){ if(body.classList.contains('xv-list')) seen=inView(); }, {passive:true});
+  document.addEventListener('touchstart', wake, {passive:true}); window.addEventListener('scroll', wake, {passive:true});
   window.addEventListener('resize', function(){ if(!userChoseMode){ var want=phoneUpright(); if(want!==body.classList.contains('xv-list')) setList(want); } fit(); });
-  window.addEventListener('hashchange', function(){ var n=parseInt(location.hash.slice(1),10); if(n) show(n-1, true); });
-  var start=parseInt(location.hash.slice(1),10); show(start ? start-1 : 0, true);
+  function fromHash(){
+    var h=location.hash.slice(1); if(!h) return;
+    var n=parseInt(h,10), ok=String(n)===h && n>=1 && n<=N;
+    show(isNaN(n) ? 0 : n-1, ok);
+  }
+  window.addEventListener('hashchange', fromHash);
+  if(location.hash){ fromHash(); } else { show(0, true); }
   if(phoneUpright()) setList(true); else fit();
   wake();
 })();
 """
+
+# The landing page's tab icon: xV on a navy disc
+FAVICON = (
+    "<link rel=\"icon\" href=\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E"
+    "%3Ccircle cx='32' cy='32' r='32' fill='%230A2A43'/%3E%3Ctext x='32' y='41' text-anchor='middle' "
+    "font-family='Arial' font-weight='700' font-size='26' fill='%23fff'%3ExV%3C/text%3E%3C/svg%3E\">"
+)
 
 BAR_HTML = """<div class="xv-bar" id="xv-bar">
   <a class="xv-home" href="{home}" title="Home"><svg viewBox="0 0 24 24"><path d="M3.5 11 12 4l8.5 7"/><path d="M6 9.5V20h4.5v-5.5h3V20H18V9.5"/></svg>Home</a>
@@ -261,7 +292,10 @@ def load_slides(project: Path) -> tuple[dict, list[tuple[str, str]], list[str]]:
     return deck, slides, warnings
 
 
-def build_page(deck: dict, css: str, slides: list[tuple[str, str]], title: str, home: str) -> str:
+def build_page(
+    deck: dict, css: str, slides: list[tuple[str, str]], title: str, home: str,
+    description: str = "", image: str = "", url: str = "",
+) -> str:
     n = len(slides)
     links = []
     for face in (deck.get("faces") or {}).values():
@@ -287,6 +321,18 @@ def build_page(deck: dict, css: str, slides: list[tuple[str, str]], title: str, 
         )
 
     esc_title = html.escape(title)
+    meta = FAVICON + "\n"
+    if description:
+        meta += f'<meta name="description" content="{html.escape(description, quote=True)}">\n'
+    if image:
+        meta += (
+            '<meta property="og:type" content="website">\n'
+            f'<meta property="og:title" content="{esc_title}">\n'
+            + (f'<meta property="og:description" content="{html.escape(description, quote=True)}">\n' if description else "")
+            + (f'<meta property="og:url" content="{html.escape(url, quote=True)}">\n' if url else "")
+            + f'<meta property="og:image" content="{html.escape(image, quote=True)}">\n'
+            '<meta name="twitter:card" content="summary_large_image">\n'
+        )
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -294,7 +340,7 @@ def build_page(deck: dict, css: str, slides: list[tuple[str, str]], title: str, 
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{esc_title}</title>
 <meta name="robots" content="noindex">
-{preconnect}{font_links}
+{meta}{preconnect}{font_links}
 <style>
 {VIEWER_CSS}
 /* deck styles, as in the Slides deck */
@@ -318,6 +364,9 @@ def main() -> int:
     ap.add_argument("out", type=Path, help="HTML file to write")
     ap.add_argument("--home", default="../", help="link for the Home button (default ../)")
     ap.add_argument("--title", help="page title (default: the deck's title)")
+    ap.add_argument("--description", default="", help="one line for search results and link previews")
+    ap.add_argument("--image", default="", help="absolute URL of the link-preview image (adds og and twitter tags)")
+    ap.add_argument("--url", default="", help="absolute URL of the page, for og:url")
     args = ap.parse_args()
 
     try:
@@ -328,7 +377,7 @@ def main() -> int:
         if "</style" in css.lower():
             raise ExportError("deck.css contains '</style'; refusing to inline it")
         title = args.title or deck.get("title") or "Deck"
-        page = build_page(deck, css, slides, title, args.home)
+        page = build_page(deck, css, slides, title, args.home, args.description, args.image, args.url)
     except (ExportError, json.JSONDecodeError, OSError) as e:
         print(f"error: {e}", file=sys.stderr)
         return 1

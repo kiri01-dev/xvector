@@ -5,10 +5,17 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>xVector Labs – Vision</title>
 <meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%230A2A43'/%3E%3Ctext x='32' y='41' text-anchor='middle' font-family='Arial' font-weight='700' font-size='26' fill='%23fff'%3ExV%3C/text%3E%3C/svg%3E">
+<meta name="description" content="How value compounds from one app to an agentic enterprise.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="xVector Labs – Vision">
+<meta property="og:description" content="How value compounds from one app to an agentic enterprise.">
+<meta property="og:url" content="https://kiri01-dev.github.io/xvector/vision/">
+<meta property="og:image" content="https://kiri01-dev.github.io/xvector/assets/og-vision.jpg?v=b4a3f69ee1">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&amp;display=swap">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:wght@400..700&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400..700&amp;display=swap">
 <style>
 
 html,body{margin:0;padding:0;height:100%;background:#000}
@@ -40,6 +47,8 @@ body.xv-list .xv-wrap{position:relative;visibility:visible;opacity:1;flex:none}
      font-variant-numeric:tabular-nums;z-index:10;user-select:none;transition:opacity .25s}
 .xv-bar.xv-idle{opacity:0;pointer-events:none}
 .xv-bar:focus-within{opacity:1;pointer-events:auto}
+.xv-bar{white-space:nowrap;width:max-content}
+.xv-deck{touch-action:pan-y pinch-zoom}
 .xv-bar button,.xv-bar a{appearance:none;border:0;background:transparent;color:inherit;font:inherit;height:32px;min-width:32px;padding:0 10px;
      border-radius:999px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;text-decoration:none;box-sizing:border-box}
 .xv-bar button:hover,.xv-bar a:hover{background:rgba(255,255,255,.14);color:#fff}
@@ -47,6 +56,10 @@ body.xv-list .xv-wrap{position:relative;visibility:visible;opacity:1;flex:none}
 .xv-bar svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 body.xv-list .xv-bar .xv-nav{display:none}
 
+@media (max-height:500px){
+  .xv-bar{bottom:6px;padding:2px}
+  .xv-bar button,.xv-bar a{height:24px;min-width:24px;padding:0 8px}
+}
 /* print or save as PDF: one slide per page at full size */
 @page{size:1920px 1080px;margin:0}
 @media print{
@@ -57,19 +70,22 @@ body.xv-list .xv-bar .xv-nav{display:none}
         box-shadow:none;break-after:page;page-break-after:always;break-inside:avoid}
   .xv-wrap:last-child{break-after:auto;page-break-after:auto}
   .xv-box{transform:none!important}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  body.xv-list{background:none}
+  body.xv-list .xv-deck{display:block;padding:0;gap:0}
 }
 
 /* deck styles, as in the Slides deck */
-body { font-family: 'Inter', Arial, sans-serif; color: #0A2A43; }
-section { padding: 128px; background: #FFFFFF; }
+body { font-family: 'Instrument Sans', Arial, sans-serif; color: #0A2A43; }
+section { counter-increment: page; padding: 96px 128px 128px; background: #FFFFFF; color: #0A2A43; display: flex; flex-direction: column; }
 section.padfoot { padding: 128px 128px 160px; }
 
-.title { font-family: 'Newsreader', Georgia, serif; font-size: 64px; font-weight: 600; line-height: 1.1; color: #0A2A43; margin: 0; }
+.title { font-family: 'Instrument Sans', Arial, sans-serif; font-size: 64px; font-weight: 600; line-height: 1.1; color: #0A2A43; margin: 0; }
 .sub { font-size: 28px; line-height: 1.35; color: #3C4E5C; margin: 12px 0 0 0; }
 .host { position: relative; width: 1664px; }
 
 .stage { position: absolute; width: 368px; }
-.stage h3 { font-family: 'Newsreader', Georgia, serif; font-size: 32px; font-weight: 600; line-height: 1.1; color: #0A2A43; margin: 0 0 6px 0; }
+.stage h3 { font-family: 'Instrument Sans', Arial, sans-serif; font-size: 32px; font-weight: 600; line-height: 1.1; color: #0A2A43; margin: 0 0 6px 0; }
 .stage p { font-size: 24px; line-height: 1.33; color: #3C4E5C; margin: 0; }
 .stage p.what { font-size: 22px; line-height: 1.3; color: #0A2A43; font-weight: 600; }
 .stage p.how { font-size: 19px; line-height: 1.35; color: #5B6B78; margin-top: 8px; }
@@ -83,11 +99,11 @@ section.padfoot { padding: 128px 128px 160px; }
 .lab.note { color: #3C4E5C; }
 .lab.grr { color: #5B6B78; text-align: right; }
 
-.ehead { position: absolute; font-family: 'Newsreader', Georgia, serif; font-size: 32px; font-weight: 600; line-height: 1.1; color: #0A2A43; margin: 0; }
+.ehead { position: absolute; font-family: 'Instrument Sans', Arial, sans-serif; font-size: 32px; font-weight: 600; line-height: 1.1; color: #0A2A43; margin: 0; }
 .apexbox { position: absolute; display: flex; flex-direction: column; background: #0A2A43; padding: 24px 28px; box-sizing: border-box; }
 .apexbox p { font-size: 24px; line-height: 1.33; color: #C9D3DC; margin: 0 0 8px 0; }
 .apexbox .pill { align-self: flex-start; background: #1E7FB8; color: #FFFFFF; font-weight: 600; padding: 2px 12px; border-radius: 6px; margin: 0 0 12px 0; }
-.apexbox .at { font-family: 'Newsreader', Georgia, serif; font-size: 32px; font-weight: 600; line-height: 1.1; color: #FFFFFF; margin: 0 0 8px 0; }
+.apexbox .at { font-family: 'Instrument Sans', Arial, sans-serif; font-size: 32px; font-weight: 600; line-height: 1.1; color: #FFFFFF; margin: 0 0 8px 0; }
 .apexbox .cyc { color: #8FD0F0; margin: 0; }
 .ecard { position: absolute; display: flex; flex-direction: column; background: #F4F7FA; border-top: 4px solid #1E7FB8; padding: 16px 20px; box-sizing: border-box; }
 .ecard .ficon { margin-bottom: 12px; }
@@ -99,15 +115,15 @@ section.padfoot { padding: 128px 128px 160px; }
 .lab.sm { font-size: 18px; line-height: 1.3; }
 .lab.why { font-size: 20px; line-height: 1.3; color: #0A2A43; font-weight: 600; text-align: right; }
 .yv { position: absolute; margin: 0; }
-.yv .yvt { font-family: 'Newsreader', Georgia, serif; font-size: 36px; font-weight: 600; line-height: 1.1; color: #0A2A43; margin: 0; }
-.yv .yvt .up { font-family: 'Inter', sans-serif; font-weight: 600; color: #1E7FB8; margin-right: 10px; }
+.yv .yvt { font-family: 'Instrument Sans', Arial, sans-serif; font-size: 36px; font-weight: 600; line-height: 1.1; color: #0A2A43; margin: 0; }
+.yv .yvt .up { font-family: 'Instrument Sans', Arial, sans-serif; font-weight: 600; color: #1E7FB8; margin-right: 10px; }
 .yv .yvs { font-size: 18px; line-height: 1.3; color: #5B6B78; margin: 4px 0 0 0; }
 .ebox { position: absolute; display: flex; flex-direction: column; background: #F4F7FA; border: 1px solid #C9D3DC; padding: 20px 24px; box-sizing: border-box; }
-.ebox .eh { font-family: 'Newsreader', Georgia, serif; font-size: 28px; font-weight: 600; line-height: 1.15; color: #0A2A43; margin: 0 0 20px 0; }
+.ebox .eh { font-family: 'Instrument Sans', Arial, sans-serif; font-size: 28px; font-weight: 600; line-height: 1.15; color: #0A2A43; margin: 0 0 20px 0; }
 .egap { height: 89px; }
 .erow { display: flex; align-items: center; gap: 16px; height: 148px; padding: 0 20px; box-sizing: border-box; background: #FFFFFF; border: 1px solid #C9D3DC; }
 .erow.key { background: #0A2A43; border: 1px solid #0A2A43; }
-.badge { width: 44px; height: 44px; border-radius: 22px; background: #E1F0FA; color: #0A2A43; font-family: 'Newsreader', Georgia, serif; font-size: 28px; font-weight: 600; line-height: 44px; text-align: center; margin: 0; }
+.badge { width: 44px; height: 44px; border-radius: 22px; background: #E1F0FA; color: #0A2A43; font-family: 'Instrument Sans', Arial, sans-serif; font-size: 28px; font-weight: 600; line-height: 44px; text-align: center; margin: 0; }
 .erow.key .badge { background: #1E7FB8; color: #FFFFFF; }
 .etext { display: flex; flex-direction: column; }
 .etext p { font-size: 24px; line-height: 1.33; margin: 0; color: #3C4E5C; }
@@ -141,10 +157,10 @@ section.padfoot { padding: 128px 128px 160px; }
 .cols { display: flex; gap: 32px; margin-top: 12px; height: 436px; }
 .col { display: flex; flex-direction: column; border-top: 4px solid #1E7FB8; padding-top: 12px; box-sizing: border-box; }
 .col.ahead { border-top: 4px dashed #9FB0BF; }
-.col h3 { font-family: 'Newsreader', Georgia, serif; font-size: 32px; font-weight: 600; line-height: 1.1; color: #0A2A43; margin: 0 0 8px 0; }
+.col h3 { font-family: 'Instrument Sans', Arial, sans-serif; font-size: 32px; font-weight: 600; line-height: 1.1; color: #0A2A43; margin: 0 0 8px 0; }
 .col p { font-size: 24px; line-height: 1.33; color: #3C4E5C; margin: 0 0 12px 0; }
 .col .lead { color: #0A2A43; font-weight: 600; margin-bottom: 8px; }
-.col .big { font-family: 'Newsreader', Georgia, serif; font-size: 96px; font-weight: 600; line-height: 1; color: #1E7FB8; margin: 0 0 8px 0; }
+.col .big { font-family: 'Instrument Sans', Arial, sans-serif; font-size: 96px; font-weight: 600; line-height: 1; color: #1E7FB8; margin: 0 0 8px 0; }
 .col .status { color: #0A2A43; margin: 0; }
 .real { background: #E1F0FA; padding: 12px 16px; margin-bottom: 12px; }
 .col .real p { color: #0A2A43; margin: 0; }
@@ -168,17 +184,17 @@ section.padfoot { padding: 128px 128px 160px; }
 section.v2 { background: #0A2A43; }
 .v2 .title { color: #F4F7FA; }
 .v2 .sg { position: absolute; width: 240px; }
-.v2 .sg h3 { font-family: 'Newsreader', Georgia, serif; font-size: 34px; font-weight: 600; line-height: 1.1; color: #8FD0F0; margin: 0 0 14px 0; }
+.v2 .sg h3 { font-family: 'Instrument Sans', Arial, sans-serif; font-size: 32px; font-weight: 600; line-height: 1.1; color: #8FD0F0; margin: 0 0 14px 0; }
 .v2 .sg p { font-size: 24px; line-height: 1.3; color: #E1F0FA; margin: 0; }
 .v2 .ev { position: absolute; }
-.v2 .ev .evt { font-family: 'Newsreader', Georgia, serif; font-size: 40px; font-weight: 600; line-height: 1.1; color: #F4F7FA; margin: 0; text-align: right; }
+.v2 .ev .evt { font-family: 'Instrument Sans', Arial, sans-serif; font-size: 36px; font-weight: 600; line-height: 1.1; color: #F4F7FA; margin: 0; text-align: right; }
 .v2 .ev .evs { font-size: 24px; line-height: 1.3; color: #9FB0BF; margin: 0; text-align: right; }
 .v2 .cust { position: absolute; }
 .v2 .cust p { font-size: 24px; line-height: 1.3; color: #E1F0FA; margin: 0; text-align: right; }
 .v2 .cust .k { color: #8FD0F0; font-weight: 600; }
 .v2 .cust .k ~ p { font-size: 21px; }
 .v2 .why { position: absolute; font-size: 26px; line-height: 1.3; font-weight: 600; color: #F4F7FA; text-align: right; margin: 0; }
-.v2 .eh { position: absolute; font-family: 'Newsreader', Georgia, serif; font-size: 32px; font-weight: 600; line-height: 1.1; color: #F4F7FA; margin: 0; }
+.v2 .eh { position: absolute; font-family: 'Instrument Sans', Arial, sans-serif; font-size: 32px; font-weight: 600; line-height: 1.1; color: #F4F7FA; margin: 0; }
 .v2 .encl { position: absolute; box-sizing: border-box; background: #0E3352; border: 2px solid #1E5F8C; border-radius: 16px; }
 .v2 .ovl { position: absolute; font-size: 28px; line-height: 1.2; font-weight: 600; color: #F2B84B; margin: 0; }
 .v2 .card { position: absolute; display: flex; align-items: center; gap: 20px; padding: 20px 24px; box-sizing: border-box; border: none; border-radius: 12px; background: #154067; }
@@ -200,7 +216,7 @@ section.v2 { background: #0A2A43; }
 .p2 .bl.on { color: #FFFFFF; }
 .p2 .bl.off { color: #C9D3DC; }
 .p2 .tdy { position: absolute; font-size: 24px; line-height: 1.2; font-weight: 600; color: #F2B84B; margin: 0; text-align: center; }
-.p2 .st { position: absolute; font-family: 'Newsreader', Georgia, serif; font-size: 34px; font-weight: 600; line-height: 1.1; color: #8FD0F0; margin: 0; }
+.p2 .st { position: absolute; font-family: 'Instrument Sans', Arial, sans-serif; font-size: 32px; font-weight: 600; line-height: 1.1; color: #8FD0F0; margin: 0; }
 .p2 .vis { position: absolute; display: flex; flex-direction: column; gap: 12px; }
 .p2 .arow { display: flex; align-items: center; gap: 10px; height: 52px; }
 .p2 .arow svg { flex: none; }
@@ -221,7 +237,7 @@ section.v2 { background: #0A2A43; }
 .p2 .cl li::marker { color: #8FD0F0; }
 .p2 .cl li.hl { color: #F4F7FA; font-weight: 600; }
 .p2 .cl li.hl .big { color: #F2B84B; font-size: 28px; }
-.p2 .rcm { position: absolute; font-family: 'Newsreader', Georgia, serif; font-size: 34px; font-weight: 600; line-height: 1.1; color: #F4F7FA; text-align: center; margin: 0; }
+.p2 .rcm { position: absolute; font-family: 'Instrument Sans', Arial, sans-serif; font-size: 34px; font-weight: 600; line-height: 1.1; color: #F4F7FA; text-align: center; margin: 0; }
 .p2 .pill { position: absolute; box-sizing: border-box; font-size: 24px; line-height: 1.2; color: #E1F0FA; background: #0A2A43; border: 2px dashed #8FD0F0; border-radius: 22px; padding: 6px 0; text-align: center; margin: 0; }
 .p2 .usd { position: absolute; font-size: 21px; line-height: 1.3; font-weight: 600; color: #F4F7FA; margin: 0; }
 .p2 .usd .big { color: #F2B84B; font-size: 26px; }
@@ -230,7 +246,7 @@ section.v2 { background: #0A2A43; }
 .p2 .vcard svg { flex: none; }
 .p2 .vcard p { font-size: 24px; line-height: 1.2; font-weight: 600; color: #F4F7FA; margin: 0; white-space: nowrap; }
 .p2 .oc { position: absolute; box-sizing: border-box; display: flex; flex-direction: column; gap: 10px; padding: 22px 24px 20px 24px; background: #0E3352; border-left: 4px solid #8FD0F0; border-radius: 0 14px 14px 0; }
-.p2 .oh { font-family: 'Newsreader', Georgia, serif; font-size: 28px; font-weight: 600; line-height: 1.15; color: #F4F7FA; margin: 0; white-space: nowrap; }
+.p2 .oh { font-family: 'Instrument Sans', Arial, sans-serif; font-size: 28px; font-weight: 600; line-height: 1.15; color: #F4F7FA; margin: 0; white-space: nowrap; }
 .p2 .oh .amt { color: #F2B84B; }
 .p2 .ot { font-size: 21px; line-height: 1.35; color: #C9D3DC; margin: 0; }
 .v2 .cust.lft p { text-align: left; }
@@ -238,7 +254,7 @@ section.v2 { background: #0A2A43; }
 .v2 .span svg { flex: none; }
 .v2 .span.app { color: #FFFFFF; }
 .v2 .span.ent { color: #0A2A43; }
-.v2 .elab { position: absolute; box-sizing: border-box; margin: 0; height: 34px; line-height: 34px; text-align: center; background: #FFFFFF; color: #0A2A43; font-family: 'Inter', Arial, sans-serif; font-size: 21px; font-weight: 600; border-radius: 8px; white-space: nowrap; }
+.v2 .elab { position: absolute; box-sizing: border-box; margin: 0; height: 34px; line-height: 34px; text-align: center; background: #FFFFFF; color: #0A2A43; font-family: 'Instrument Sans', Arial, sans-serif; font-size: 21px; font-weight: 600; border-radius: 8px; white-space: nowrap; }
 
 .p3 .src { position: absolute; box-sizing: border-box; display: flex; align-items: center; gap: 22px; padding: 0 32px; background: #0E3352; border: 2px solid #1E5F8C; border-radius: 16px; }
 .p3 .src svg { flex: none; }
@@ -246,11 +262,12 @@ section.v2 { background: #0A2A43; }
 .p3 .src .d { font-size: 24px; line-height: 1.3; color: #C9D3DC; margin: 0; }
 .p3 .wm { position: absolute; box-sizing: border-box; display: flex; flex-direction: column; justify-content: center; gap: 10px; padding: 36px; background: #1E7FB8; border-radius: 20px; }
 .p3 .wm svg { flex: none; }
-.p3 .wm .wt { font-family: 'Newsreader', Georgia, serif; font-size: 40px; font-weight: 600; line-height: 1.1; color: #FFFFFF; margin: 0 0 10px 0; }
+.p3 .wm .wt { font-family: 'Instrument Sans', Arial, sans-serif; font-size: 36px; font-weight: 600; line-height: 1.1; color: #FFFFFF; margin: 0; }
+.p3 .wm .wh { display: flex; align-items: center; gap: 16px; margin: 0 0 10px 0; }
 .p3 .wm .row { font-size: 24px; line-height: 50px; height: 50px; font-weight: 600; color: #F4F7FA; background: #0A2A43; border-radius: 12px; padding: 0 22px; margin: 0; }
 .p3 .stp { position: absolute; box-sizing: border-box; display: flex; align-items: center; gap: 18px; padding: 0 24px; background: #0E3352; border: 2px solid #1E5F8C; border-radius: 14px; }
 .p3 .stp.pay { border-color: #F2B84B; }
-.p3 .stp .n { flex: none; box-sizing: border-box; width: 44px; height: 44px; border-radius: 22px; border: 2px solid #8FD0F0; color: #8FD0F0; font-family: 'Newsreader', Georgia, serif; font-size: 26px; font-weight: 600; line-height: 40px; text-align: center; margin: 0; }
+.p3 .stp .n { flex: none; box-sizing: border-box; width: 44px; height: 44px; border-radius: 22px; border: 2px solid #8FD0F0; color: #8FD0F0; font-family: 'Instrument Sans', Arial, sans-serif; font-size: 26px; font-weight: 600; line-height: 40px; text-align: center; margin: 0; }
 .p3 .stp.pay .n { border-color: #F2B84B; color: #F2B84B; }
 .p3 .stp .s { font-size: 24px; line-height: 1.3; color: #F4F7FA; margin: 0; }
 .p3 .src3 { position: absolute; box-sizing: border-box; display: flex; flex-direction: column; justify-content: center; padding: 64px 16px; background: #0E3352; border: 2px solid #1E5F8C; border-radius: 16px; }
@@ -261,7 +278,7 @@ section.v2 { background: #0A2A43; }
 .p3 .src3 .cn3 { flex: none; width: 2px; height: 180px; margin: 14px 0 14px 47px; background: #5FA8D3; }
 .p3 .stp3 { position: absolute; box-sizing: border-box; display: flex; flex-direction: column; justify-content: center; padding: 48px 16px; background: #0E3352; border: 2px solid #1E5F8C; border-radius: 16px; }
 .p3 .stp3 .r4 { display: flex; align-items: center; gap: 18px; padding: 14px 16px; background: #164B78; border-radius: 14px; }
-.p3 .stp3 .n { flex: none; box-sizing: border-box; width: 44px; height: 44px; border-radius: 22px; background: #8FD0F0; color: #0A2A43; font-family: 'Newsreader', Georgia, serif; font-size: 26px; font-weight: 600; line-height: 44px; text-align: center; margin: 0; }
+.p3 .stp3 .n { flex: none; box-sizing: border-box; width: 44px; height: 44px; border-radius: 22px; background: #8FD0F0; color: #0A2A43; font-family: 'Instrument Sans', Arial, sans-serif; font-size: 26px; font-weight: 600; line-height: 44px; text-align: center; margin: 0; }
 .p3 .stp3 .s { font-size: 24px; line-height: 1.3; color: #F4F7FA; margin: 0; }
 .p3 .stp3 .r4.pay { padding: 14px 16px; background: #F2B84B; border-radius: 14px; }
 .p3 .stp3 .r4.pay .n { background: #0A2A43; color: #F2B84B; }
@@ -298,7 +315,7 @@ section.lt { background: #FFFFFF; }
 
 
 .ax .ax-lyr { position: absolute; display: flex; flex-direction: column; gap: 4px; }
-.ax .ax-lyr h3 { font-family: 'Newsreader', Georgia, serif; font-size: 30px; font-weight: 600; line-height: 1.15; color: #0A2A43; margin: 0; white-space: nowrap; }
+.ax .ax-lyr h3 { font-family: 'Instrument Sans', Arial, sans-serif; font-size: 30px; font-weight: 600; line-height: 1.15; color: #0A2A43; margin: 0; white-space: nowrap; }
 .ax .ax-lyr p { font-size: 21px; line-height: 1.3; color: #5B6B78; margin: 0; white-space: nowrap; }
 .ax .ax-pf .ax-lyr h3 { color: #FFFFFF; }
 .ax .ax-pf .ax-lyr p { color: #C9D3DC; }
@@ -321,7 +338,7 @@ section.lt { background: #FFFFFF; }
 
 
 .tk { position: absolute; box-sizing: border-box; display: flex; flex-direction: column; gap: 8px; padding: 16px; background: #0A2A43; border-radius: 16px; }
-.tk .tk-ln { flex: 1 1 0; display: flex; align-items: center; gap: 18px; padding: 8px 18px; background: #0E3352; border-radius: 12px; }
+.tk .tk-ln { flex: 1 1 auto; display: flex; align-items: center; gap: 18px; padding: 8px 18px; background: #0E3352; border-radius: 12px; }
 .tk .tk-ln svg { flex: none; }
 .tk .tk-tx { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
 .tk .tk-hd { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
@@ -354,106 +371,174 @@ section.lt { background: #FFFFFF; }
 
 .fn { position: absolute; font-size: 24px; line-height: 1.2; color: #5B6B78; margin: 0; }
 
+
+.vk { font-size: 28px; line-height: 1.2; font-weight: 600; color: #1E7FB8; margin: 0 0 16px 0; }
+.vh { font-size: 72px; line-height: 1.08; font-weight: 600; letter-spacing: -0.025em; color: #0A2A43; margin: 0; }
+.fs { position: absolute; left: 128px; bottom: 64px; width: 1440px; font-size: 24px; line-height: 1.2; color: #5B6B78; margin: 0; }
+.pn { position: absolute; left: 1672px; bottom: 64px; width: 120px; text-align: right; font-size: 24px; line-height: 1.2; color: #5B6B78; margin: 0; }
+.pn::after { content: counter(page); }
+section.cv { background: #0A2A43; color: #FFFFFF; padding: 128px 128px 160px; justify-content: center; }
+.brand { display: flex; align-items: center; gap: 16px; margin: 0 0 56px 0; }
+.logo { width: 56px; height: 56px; border-radius: 28px; background: #FFFFFF; display: flex; align-items: center; justify-content: center; }
+.logo-t { font-size: 24px; line-height: 1; font-weight: 600; letter-spacing: -0.03em; color: #0A2A43; margin: 0; }
+.bname { font-size: 28px; line-height: 1.2; font-weight: 600; color: #FFFFFF; margin: 0; }
+.cv-k { font-size: 28px; line-height: 1.2; font-weight: 600; color: #8FD0F0; margin: 0; }
+.cv-h { font-size: 112px; line-height: 1.02; font-weight: 600; letter-spacing: -0.04em; color: #FFFFFF; margin: 20px 0 0 0; }
+.cv-sub { font-size: 34px; line-height: 1.3; color: #C9D3DC; margin: 24px 0 0 0; }
+.cv-url { position: absolute; left: 128px; bottom: 64px; width: 600px; font-size: 24px; line-height: 1.2; color: #9FB0BF; margin: 0; }
+
 </style>
 </head>
 <body>
 <main class="xv-deck" aria-roledescription="carousel" aria-label="xVector Labs – Vision">
-<div class="xv-wrap" data-i="0" aria-roledescription="slide" aria-label="1 of 4: Our Vision: From one app to a transformed enterprise"><div class="xv-box">
-<section id="slide-1" class="v2 v3" data-transition="fade">
-<h1 class="title" style="transform:translate(0, -35px)">Our Vision: From one app to a transformed enterprise</h1>
-<div class="host" style="height:728px; margin-top:24px">
-<div class="hero" style="left:0px; top:166px; width:1664px; height:490px"></div>
-<svg aria-label="Enterprise value over time, on an illustrative scale. Three stage columns: Land, Expand and Transform. A light blue curve starts just above the axis, rises steadily through Land and Expand and into Transform, then turns sharply upward midway through Transform. Eight evenly spaced tiles sit on the curve, each larger than the last: four blue app-loop tiles in Land and Expand, then four amber enterprise-loop tiles in Transform, the last one the largest. Beneath the axis, a blue arrow-shaped bar spans Land and Expand, labeled app improvement loops, and an amber arrow-shaped bar spans Transform, labeled enterprise improvement loops. An outlined callout and an arrow mark the Revenue Cycle Customer at the first tile of Transform." width="1664" height="728" viewBox="0 0 1664 728" style="position:absolute; left:0; top:0">
-<defs><linearGradient id="v2gx" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1E7FB8" stop-opacity="0.55"/><stop offset="1" stop-color="#1E7FB8" stop-opacity="0.04"/></linearGradient><marker id="v2ax" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#8FD0F0" stroke="none"/></marker><marker id="v2wx" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#F4F7FA" stroke="none"/></marker></defs>
-<path d="M423.7 37 V150 M847.4 37 V150" fill="none" stroke="#C9D3DC" stroke-width="2"/><path d="M423.7 186 V656 M847.4 186 V656" fill="none" stroke="#8FD0F0" stroke-opacity="0.25" stroke-width="2"/>
-<g transform="translate(0 -50)"><path d="M30.8 668.6 L46.2 666.3 L61.6 664.1 L77.0 661.8 L92.4 659.5 L107.8 657.3 L123.2 655.0 L138.7 652.8 L154.1 650.5 L169.5 648.2 L184.9 646.0 L200.3 643.7 L215.7 641.4 L231.1 639.2 L246.5 636.9 L261.9 634.7 L277.3 632.4 L292.7 630.1 L308.1 627.9 L323.5 625.6 L339.0 623.3 L354.4 621.1 L369.8 618.8 L385.2 616.5 L400.6 614.3 L416.0 612.0 L431.4 609.8 L446.8 607.5 L462.2 605.2 L477.6 603.0 L493.0 600.7 L508.4 598.4 L523.8 596.2 L539.3 593.9 L554.7 591.7 L570.1 589.4 L585.5 587.1 L600.9 584.9 L616.3 582.6 L631.7 580.3 L647.1 578.1 L662.5 575.8 L677.9 573.5 L693.3 571.3 L708.7 569.0 L724.1 566.8 L739.6 564.5 L755.0 562.2 L770.4 560.0 L785.8 557.7 L801.2 555.4 L816.6 553.2 L832.0 550.9 L847.4 548.7 L862.8 546.4 L878.2 544.1 L893.6 541.9 L909.0 539.6 L924.5 537.3 L939.9 535.1 L955.3 532.8 L970.7 530.5 L986.1 528.3 L1001.5 526.0 L1016.9 523.8 L1032.3 521.5 L1047.7 519.2 L1063.1 517.0 L1078.5 514.7 L1093.9 512.4 L1109.3 510.2 L1124.8 507.9 L1140.2 505.6 L1155.6 503.3 L1171.0 501.0 L1186.4 498.6 L1201.8 496.2 L1217.2 493.7 L1232.6 491.0 L1248.0 488.2 L1263.4 485.1 L1278.8 481.8 L1294.2 478.0 L1309.6 473.9 L1325.1 469.2 L1340.5 464.0 L1355.9 458.2 L1371.3 451.9 L1386.7 444.8 L1402.1 437.2 L1417.5 428.9 L1432.9 419.9 L1448.3 410.3 L1463.7 400.0 L1479.1 389.1 L1494.5 377.5 L1509.9 365.3 L1525.4 352.5 L1540.8 339.0 L1556.2 324.8 L1571.6 310.1 L1587.0 294.7 L1602.4 278.7 L1617.8 262.0 L1664 276.0 L1664 700 L30.8 700 Z" fill="url(#v2gx)" stroke="none"/>
-
-<path d="M30.8 668.6 L46.2 666.3 L61.6 664.1 L77.0 661.8 L92.4 659.5 L107.8 657.3 L123.2 655.0 L138.7 652.8 L154.1 650.5 L169.5 648.2 L184.9 646.0 L200.3 643.7 L215.7 641.4 L231.1 639.2 L246.5 636.9 L261.9 634.7 L277.3 632.4 L292.7 630.1 L308.1 627.9 L323.5 625.6 L339.0 623.3 L354.4 621.1 L369.8 618.8 L385.2 616.5 L400.6 614.3 L416.0 612.0 L431.4 609.8 L446.8 607.5 L462.2 605.2 L477.6 603.0 L493.0 600.7 L508.4 598.4 L523.8 596.2 L539.3 593.9 L554.7 591.7 L570.1 589.4 L585.5 587.1 L600.9 584.9 L616.3 582.6 L631.7 580.3 L647.1 578.1 L662.5 575.8 L677.9 573.5 L693.3 571.3 L708.7 569.0 L724.1 566.8 L739.6 564.5 L755.0 562.2 L770.4 560.0 L785.8 557.7 L801.2 555.4 L816.6 553.2 L832.0 550.9 L847.4 548.7 L862.8 546.4 L878.2 544.1 L893.6 541.9 L909.0 539.6 L924.5 537.3 L939.9 535.1 L955.3 532.8 L970.7 530.5 L986.1 528.3 L1001.5 526.0 L1016.9 523.8 L1032.3 521.5 L1047.7 519.2 L1063.1 517.0 L1078.5 514.7 L1093.9 512.4 L1109.3 510.2 L1124.8 507.9 L1140.2 505.6 L1155.6 503.3 L1171.0 501.0 L1186.4 498.6 L1201.8 496.2 L1217.2 493.7 L1232.6 491.0 L1248.0 488.2 L1263.4 485.1 L1278.8 481.8 L1294.2 478.0 L1309.6 473.9 L1325.1 469.2 L1340.5 464.0 L1355.9 458.2 L1371.3 451.9 L1386.7 444.8 L1402.1 437.2 L1417.5 428.9 L1432.9 419.9 L1448.3 410.3 L1463.7 400.0 L1479.1 389.1 L1494.5 377.5 L1509.9 365.3 L1525.4 352.5 L1540.8 339.0 L1556.2 324.8 L1571.6 310.1 L1587.0 294.7 L1602.4 278.7 L1617.8 262.0" fill="none" stroke="#1E7FB8" stroke-opacity="0.45" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M30.8 668.6 L46.2 666.3 L61.6 664.1 L77.0 661.8 L92.4 659.5 L107.8 657.3 L123.2 655.0 L138.7 652.8 L154.1 650.5 L169.5 648.2 L184.9 646.0 L200.3 643.7 L215.7 641.4 L231.1 639.2 L246.5 636.9 L261.9 634.7 L277.3 632.4 L292.7 630.1 L308.1 627.9 L323.5 625.6 L339.0 623.3 L354.4 621.1 L369.8 618.8 L385.2 616.5 L400.6 614.3 L416.0 612.0 L431.4 609.8 L446.8 607.5 L462.2 605.2 L477.6 603.0 L493.0 600.7 L508.4 598.4 L523.8 596.2 L539.3 593.9 L554.7 591.7 L570.1 589.4 L585.5 587.1 L600.9 584.9 L616.3 582.6 L631.7 580.3 L647.1 578.1 L662.5 575.8 L677.9 573.5 L693.3 571.3 L708.7 569.0 L724.1 566.8 L739.6 564.5 L755.0 562.2 L770.4 560.0 L785.8 557.7 L801.2 555.4 L816.6 553.2 L832.0 550.9 L847.4 548.7 L862.8 546.4 L878.2 544.1 L893.6 541.9 L909.0 539.6 L924.5 537.3 L939.9 535.1 L955.3 532.8 L970.7 530.5 L986.1 528.3 L1001.5 526.0 L1016.9 523.8 L1032.3 521.5 L1047.7 519.2 L1063.1 517.0 L1078.5 514.7 L1093.9 512.4 L1109.3 510.2 L1124.8 507.9 L1140.2 505.6 L1155.6 503.3 L1171.0 501.0 L1186.4 498.6 L1201.8 496.2 L1217.2 493.7 L1232.6 491.0 L1248.0 488.2 L1263.4 485.1 L1278.8 481.8 L1294.2 478.0 L1309.6 473.9 L1325.1 469.2 L1340.5 464.0 L1355.9 458.2 L1371.3 451.9 L1386.7 444.8 L1402.1 437.2 L1417.5 428.9 L1432.9 419.9 L1448.3 410.3 L1463.7 400.0 L1479.1 389.1 L1494.5 377.5 L1509.9 365.3 L1525.4 352.5 L1540.8 339.0 L1556.2 324.8 L1571.6 310.1 L1587.0 294.7 L1602.4 278.7 L1617.8 262.0" fill="none" stroke="#8FD0F0" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" pathLength="1000" stroke-dasharray="1000" stroke-dashoffset="0"><animate attributeName="stroke-dashoffset" from="1000" to="0" dur="1.1s" begin="0s"/></path>
-</g>
-<path d="M967.6 400 V444" fill="none" stroke="#F4F7FA" stroke-width="2.5" marker-end="url(#v2wx)"/>
-<g transform="translate(0 -50)"><g class="tl t1" transform="translate(106.3 638.0) scale(1.000)"><rect x="1.5" y="1.5" width="31" height="31" rx="8" fill="#1E7FB8" stroke="#0A2A43" stroke-width="3"/><path d="M24.2 13.2 A8.5 8.5 0 1 1 18.3 8.5" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/><path d="M18.3 4.5 L23.8 8.5 L18.3 12.5 Z" fill="#FFFFFF"/></g>
-<g class="tl t2" transform="translate(314.8 604.5) scale(1.147)"><rect x="1.5" y="1.5" width="31" height="31" rx="8" fill="#1E7FB8" stroke="#0A2A43" stroke-width="3"/><path d="M24.2 13.2 A8.5 8.5 0 1 1 18.3 8.5" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/><path d="M18.3 4.5 L23.8 8.5 L18.3 12.5 Z" fill="#FFFFFF"/></g>
-<g class="tl t3" transform="translate(523.4 571.0) scale(1.294)"><rect x="1.5" y="1.5" width="31" height="31" rx="8" fill="#1E7FB8" stroke="#0A2A43" stroke-width="3"/><path d="M24.2 13.2 A8.5 8.5 0 1 1 18.3 8.5" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/><path d="M18.3 4.5 L23.8 8.5 L18.3 12.5 Z" fill="#FFFFFF"/></g>
-<g class="tl t4" transform="translate(732.0 537.5) scale(1.441)"><rect x="1.5" y="1.5" width="31" height="31" rx="8" fill="#1E7FB8" stroke="#0A2A43" stroke-width="3"/><path d="M24.2 13.2 A8.5 8.5 0 1 1 18.3 8.5" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/><path d="M18.3 4.5 L23.8 8.5 L18.3 12.5 Z" fill="#FFFFFF"/></g>
-<g class="tl t5" transform="translate(940.6 504.0) scale(1.588)"><rect x="1.5" y="1.5" width="31" height="31" rx="8" fill="#F2B84B" stroke="#0A2A43" stroke-width="3"/><path d="M20.40 8.13 A9.5 9.5 0 0 1 26.49 16.50 M22.98 24.38 A9.5 9.5 0 0 1 12.69 25.46 M7.62 18.49 A9.5 9.5 0 0 1 11.83 9.03" fill="none" stroke="#0A2A43" stroke-width="2.2" stroke-linecap="round"/><path d="M26.62 19.10 L28.27 16.11 L24.67 16.30 Z M10.37 24.28 L12.14 27.20 L13.77 24.00 Z M14.01 7.62 L10.59 7.69 L12.55 10.71 Z" fill="#0A2A43"/><circle cx="17.00" cy="7.50" r="2.7" fill="#0A2A43"/><circle cx="25.23" cy="21.75" r="2.7" fill="#0A2A43"/><circle cx="8.77" cy="21.75" r="2.7" fill="#0A2A43"/></g>
-<g class="tl t6" transform="translate(1149.2 470.3) scale(1.735)"><rect x="1.5" y="1.5" width="31" height="31" rx="8" fill="#F2B84B" stroke="#0A2A43" stroke-width="3"/><path d="M20.40 8.13 A9.5 9.5 0 0 1 26.49 16.50 M22.98 24.38 A9.5 9.5 0 0 1 12.69 25.46 M7.62 18.49 A9.5 9.5 0 0 1 11.83 9.03" fill="none" stroke="#0A2A43" stroke-width="2.2" stroke-linecap="round"/><path d="M26.62 19.10 L28.27 16.11 L24.67 16.30 Z M10.37 24.28 L12.14 27.20 L13.77 24.00 Z M14.01 7.62 L10.59 7.69 L12.55 10.71 Z" fill="#0A2A43"/><circle cx="17.00" cy="7.50" r="2.7" fill="#0A2A43"/><circle cx="25.23" cy="21.75" r="2.7" fill="#0A2A43"/><circle cx="8.77" cy="21.75" r="2.7" fill="#0A2A43"/></g>
-<g class="tl t7" transform="translate(1357.7 411.4) scale(1.882)"><rect x="1.5" y="1.5" width="31" height="31" rx="8" fill="#F2B84B" stroke="#0A2A43" stroke-width="3"/><path d="M20.40 8.13 A9.5 9.5 0 0 1 26.49 16.50 M22.98 24.38 A9.5 9.5 0 0 1 12.69 25.46 M7.62 18.49 A9.5 9.5 0 0 1 11.83 9.03" fill="none" stroke="#0A2A43" stroke-width="2.2" stroke-linecap="round"/><path d="M26.62 19.10 L28.27 16.11 L24.67 16.30 Z M10.37 24.28 L12.14 27.20 L13.77 24.00 Z M14.01 7.62 L10.59 7.69 L12.55 10.71 Z" fill="#0A2A43"/><circle cx="17.00" cy="7.50" r="2.7" fill="#0A2A43"/><circle cx="25.23" cy="21.75" r="2.7" fill="#0A2A43"/><circle cx="8.77" cy="21.75" r="2.7" fill="#0A2A43"/></g>
-<g class="tl t8" transform="translate(1556.6 236.1) scale(2.600)"><rect x="1.5" y="1.5" width="31" height="31" rx="8" fill="#F2B84B" stroke="#0A2A43" stroke-width="3"/><path d="M20.40 8.13 A9.5 9.5 0 0 1 26.49 16.50 M22.98 24.38 A9.5 9.5 0 0 1 12.69 25.46 M7.62 18.49 A9.5 9.5 0 0 1 11.83 9.03" fill="none" stroke="#0A2A43" stroke-width="2.2" stroke-linecap="round"/><path d="M26.62 19.10 L28.27 16.11 L24.67 16.30 Z M10.37 24.28 L12.14 27.20 L13.77 24.00 Z M14.01 7.62 L10.59 7.69 L12.55 10.71 Z" fill="#0A2A43"/><circle cx="17.00" cy="7.50" r="2.7" fill="#0A2A43"/><circle cx="25.23" cy="21.75" r="2.7" fill="#0A2A43"/><circle cx="8.77" cy="21.75" r="2.7" fill="#0A2A43"/></g></g>
-<path d="M8 672 H820.4 L843.4 695 L820.4 718 H8 A8 8 0 0 1 0 710 V680 A8 8 0 0 1 8 672 Z" fill="#1E7FB8"/><path d="M851.4 672 H1640 L1663 695 L1640 718 H851.4 L874.4 695 Z" fill="#F2B84B"/></svg>
-<div class="sg" style="left:18px; top:37px; width:380px"><h3>Land</h3><p>First app on a high‑value job; the business world model starts.</p></div>
-<div class="sg" style="left:442px; top:37px; width:380px"><h3>Expand</h3><p>Each app gets smarter in loops; new apps extend the model.</p></div>
-<div class="sg" style="left:865px; top:37px; width:740px"><h3>Transform</h3><p>Connected apps grow the business world model. Marginal costs drop, and the enterprise acts on new opportunities in loops.</p></div>
-<div class="ev" style="left:1398px; top:450px; width:250px"><p class="evt">Enterprise<br>value</p><p class="evs">illustrative</p></div>
-<div class="cust lft box" style="left:866px; top:280px; width:max-content"><p class="k">Revenue Cycle Customer today:</p><p>4 Apps in deployment;<br>Transformation roadmap developed</p></div>
-<p class="span app" style="left:410px; top:672px; transform:translateX(-50%)"><svg width="36" height="36" viewBox="0 0 34 34" aria-hidden="true"><path d="M24.2 13.2 A8.5 8.5 0 1 1 18.3 8.5" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/><path d="M18.3 4.5 L23.8 8.5 L18.3 12.5 Z" fill="#FFFFFF"/></svg>App improvement loops</p>
-<p class="span ent" style="left:1257px; top:672px; transform:translateX(-50%)"><svg width="36" height="36" viewBox="0 0 34 34" aria-hidden="true"><path d="M20.40 8.13 A9.5 9.5 0 0 1 26.49 16.50 M22.98 24.38 A9.5 9.5 0 0 1 12.69 25.46 M7.62 18.49 A9.5 9.5 0 0 1 11.83 9.03" fill="none" stroke="#0A2A43" stroke-width="2.2" stroke-linecap="round"/><path d="M26.62 19.10 L28.27 16.11 L24.67 16.30 Z M10.37 24.28 L12.14 27.20 L13.77 24.00 Z M14.01 7.62 L10.59 7.69 L12.55 10.71 Z" fill="#0A2A43"/><circle cx="17.00" cy="7.50" r="2.7" fill="#0A2A43"/><circle cx="25.23" cy="21.75" r="2.7" fill="#0A2A43"/><circle cx="8.77" cy="21.75" r="2.7" fill="#0A2A43"/></svg>Enterprise improvement loops</p>
-</div>
+<div class="xv-wrap" data-i="0" aria-roledescription="slide" aria-label="1 of 5: From one app to an agentic enterprise"><div class="xv-box">
+<section id="slide-1" class="cv" data-transition="fade">
+<div class="brand"><div class="logo"><p class="logo-t">xV</p></div><p class="bname">xVector Labs</p></div>
+<p class="cv-k">Vision</p>
+<h1 class="cv-h">From one app to<br>an agentic enterprise</h1>
+<p class="cv-sub">Each new app starts from what the last one learned</p>
+<p class="cv-url">xvectorlabs.com</p>
 
 </section>
 </div></div>
-<div class="xv-wrap" data-i="1" aria-roledescription="slide" aria-label="2 of 4: Our Approach: A business world model that compounds"><div class="xv-box">
-<section id="slide-2" class="v2 p2 p3 lt" data-transition="fade">
-<h1 class="title" style="transform:translate(0, -35px)">Our Approach: A business world model that compounds</h1>
-<div class="host" style="height:728px; margin-top:24px">
-<svg aria-label="One card on the left shows how the model is built: forward-deployed strategists, joined by a short line to xVector APEX + Platform. One arrow runs from the card into the business world model in the centre. An arrow runs from the model to a card on the right listing three numbered steps joined by short lines, and an amber loop arrow returns from the highlighted last step to the first." width="1664" height="728" viewBox="0 0 1664 728" style="position:absolute; left:0; top:0"><defs><marker id="p3y" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#E39B2D" stroke="none"/></marker><marker id="p3a" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#1E7FB8" stroke="none"/></marker></defs><path d="M508 389 H540 V374 L564 400 L540 426 V411 H508 Z" fill="#1E7FB8" stroke="#1E7FB8" stroke-width="2" stroke-linejoin="round"/><path d="M1100 389 H1132 V374 L1156 400 L1132 426 V411 H1100 Z" fill="#1E7FB8" stroke="#1E7FB8" stroke-width="2" stroke-linejoin="round"/></svg>
+<div class="xv-wrap" data-i="1" aria-roledescription="slide" aria-label="2 of 5: Value compounds from one app to an agentic enterprise."><div class="xv-box">
+<section id="slide-2" class="v2 v3" data-transition="fade">
+<p class="vk">Vision</p>
+<h2 class="vh">Value compounds from one app<br>to an agentic enterprise.</h2>
+<div class="host" style="height:618px; margin-top:32px">
+<div class="hero" style="left:0px; top:127px; width:1664px; height:429px"></div>
+<svg aria-label="Enterprise value over time, on an illustrative scale. Three stage columns: Start, Expand and Transform. A light blue curve starts just above the axis, rises steadily through Start and Expand and into Transform, then turns sharply upward midway through Transform. Eight evenly spaced tiles sit on the curve, each larger than the last: four blue app-loop tiles in Start and Expand, then four amber enterprise-loop tiles in Transform, the last one the largest. Beneath the axis, a blue arrow-shaped bar spans Start and Expand, labeled app improvement loops, and an amber arrow-shaped bar spans Transform, labeled enterprise improvement loops. An outlined callout and an arrow mark the Revenue Cycle Customer at the first tile of Transform." width="1664" height="618" viewBox="0 0 1664 618" style="position:absolute; left:0; top:0">
+<defs><linearGradient id="v2gx" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1E7FB8" stop-opacity="0.55"/><stop offset="1" stop-color="#1E7FB8" stop-opacity="0.04"/></linearGradient><marker id="v2ax" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#8FD0F0" stroke="none"/></marker><marker id="v2wx" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#F4F7FA" stroke="none"/></marker></defs>
+<path d="M423.7 0 V111 M847.4 0 V111" fill="none" stroke="#C9D3DC" stroke-width="2"/><path d="M423.7 144.5 V556 M847.4 144.5 V556" fill="none" stroke="#8FD0F0" stroke-opacity="0.25" stroke-width="2"/>
+<g transform="translate(0 127) scale(1 0.8755) translate(0 -216)"><path d="M30.8 668.6 L46.2 666.3 L61.6 664.1 L77.0 661.8 L92.4 659.5 L107.8 657.3 L123.2 655.0 L138.7 652.8 L154.1 650.5 L169.5 648.2 L184.9 646.0 L200.3 643.7 L215.7 641.4 L231.1 639.2 L246.5 636.9 L261.9 634.7 L277.3 632.4 L292.7 630.1 L308.1 627.9 L323.5 625.6 L339.0 623.3 L354.4 621.1 L369.8 618.8 L385.2 616.5 L400.6 614.3 L416.0 612.0 L431.4 609.8 L446.8 607.5 L462.2 605.2 L477.6 603.0 L493.0 600.7 L508.4 598.4 L523.8 596.2 L539.3 593.9 L554.7 591.7 L570.1 589.4 L585.5 587.1 L600.9 584.9 L616.3 582.6 L631.7 580.3 L647.1 578.1 L662.5 575.8 L677.9 573.5 L693.3 571.3 L708.7 569.0 L724.1 566.8 L739.6 564.5 L755.0 562.2 L770.4 560.0 L785.8 557.7 L801.2 555.4 L816.6 553.2 L832.0 550.9 L847.4 548.7 L862.8 546.4 L878.2 544.1 L893.6 541.9 L909.0 539.6 L924.5 537.3 L939.9 535.1 L955.3 532.8 L970.7 530.5 L986.1 528.3 L1001.5 526.0 L1016.9 523.8 L1032.3 521.5 L1047.7 519.2 L1063.1 517.0 L1078.5 514.7 L1093.9 512.4 L1109.3 510.2 L1124.8 507.9 L1140.2 505.6 L1155.6 503.3 L1171.0 501.0 L1186.4 498.6 L1201.8 496.2 L1217.2 493.7 L1232.6 491.0 L1248.0 488.2 L1263.4 485.1 L1278.8 481.8 L1294.2 478.0 L1309.6 473.9 L1325.1 469.2 L1340.5 464.0 L1355.9 458.2 L1371.3 451.9 L1386.7 444.8 L1402.1 437.2 L1417.5 428.9 L1432.9 419.9 L1448.3 410.3 L1463.7 400.0 L1479.1 389.1 L1494.5 377.5 L1509.9 365.3 L1525.4 352.5 L1540.8 339.0 L1556.2 324.8 L1571.6 310.1 L1587.0 294.7 L1602.4 278.7 L1617.8 262.0 L1664 276.0 L1664 700 L30.8 700 Z" fill="url(#v2gx)" stroke="none"/>
+
+<path d="M30.8 668.6 L46.2 666.3 L61.6 664.1 L77.0 661.8 L92.4 659.5 L107.8 657.3 L123.2 655.0 L138.7 652.8 L154.1 650.5 L169.5 648.2 L184.9 646.0 L200.3 643.7 L215.7 641.4 L231.1 639.2 L246.5 636.9 L261.9 634.7 L277.3 632.4 L292.7 630.1 L308.1 627.9 L323.5 625.6 L339.0 623.3 L354.4 621.1 L369.8 618.8 L385.2 616.5 L400.6 614.3 L416.0 612.0 L431.4 609.8 L446.8 607.5 L462.2 605.2 L477.6 603.0 L493.0 600.7 L508.4 598.4 L523.8 596.2 L539.3 593.9 L554.7 591.7 L570.1 589.4 L585.5 587.1 L600.9 584.9 L616.3 582.6 L631.7 580.3 L647.1 578.1 L662.5 575.8 L677.9 573.5 L693.3 571.3 L708.7 569.0 L724.1 566.8 L739.6 564.5 L755.0 562.2 L770.4 560.0 L785.8 557.7 L801.2 555.4 L816.6 553.2 L832.0 550.9 L847.4 548.7 L862.8 546.4 L878.2 544.1 L893.6 541.9 L909.0 539.6 L924.5 537.3 L939.9 535.1 L955.3 532.8 L970.7 530.5 L986.1 528.3 L1001.5 526.0 L1016.9 523.8 L1032.3 521.5 L1047.7 519.2 L1063.1 517.0 L1078.5 514.7 L1093.9 512.4 L1109.3 510.2 L1124.8 507.9 L1140.2 505.6 L1155.6 503.3 L1171.0 501.0 L1186.4 498.6 L1201.8 496.2 L1217.2 493.7 L1232.6 491.0 L1248.0 488.2 L1263.4 485.1 L1278.8 481.8 L1294.2 478.0 L1309.6 473.9 L1325.1 469.2 L1340.5 464.0 L1355.9 458.2 L1371.3 451.9 L1386.7 444.8 L1402.1 437.2 L1417.5 428.9 L1432.9 419.9 L1448.3 410.3 L1463.7 400.0 L1479.1 389.1 L1494.5 377.5 L1509.9 365.3 L1525.4 352.5 L1540.8 339.0 L1556.2 324.8 L1571.6 310.1 L1587.0 294.7 L1602.4 278.7 L1617.8 262.0" fill="none" stroke="#1E7FB8" stroke-opacity="0.45" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M30.8 668.6 L46.2 666.3 L61.6 664.1 L77.0 661.8 L92.4 659.5 L107.8 657.3 L123.2 655.0 L138.7 652.8 L154.1 650.5 L169.5 648.2 L184.9 646.0 L200.3 643.7 L215.7 641.4 L231.1 639.2 L246.5 636.9 L261.9 634.7 L277.3 632.4 L292.7 630.1 L308.1 627.9 L323.5 625.6 L339.0 623.3 L354.4 621.1 L369.8 618.8 L385.2 616.5 L400.6 614.3 L416.0 612.0 L431.4 609.8 L446.8 607.5 L462.2 605.2 L477.6 603.0 L493.0 600.7 L508.4 598.4 L523.8 596.2 L539.3 593.9 L554.7 591.7 L570.1 589.4 L585.5 587.1 L600.9 584.9 L616.3 582.6 L631.7 580.3 L647.1 578.1 L662.5 575.8 L677.9 573.5 L693.3 571.3 L708.7 569.0 L724.1 566.8 L739.6 564.5 L755.0 562.2 L770.4 560.0 L785.8 557.7 L801.2 555.4 L816.6 553.2 L832.0 550.9 L847.4 548.7 L862.8 546.4 L878.2 544.1 L893.6 541.9 L909.0 539.6 L924.5 537.3 L939.9 535.1 L955.3 532.8 L970.7 530.5 L986.1 528.3 L1001.5 526.0 L1016.9 523.8 L1032.3 521.5 L1047.7 519.2 L1063.1 517.0 L1078.5 514.7 L1093.9 512.4 L1109.3 510.2 L1124.8 507.9 L1140.2 505.6 L1155.6 503.3 L1171.0 501.0 L1186.4 498.6 L1201.8 496.2 L1217.2 493.7 L1232.6 491.0 L1248.0 488.2 L1263.4 485.1 L1278.8 481.8 L1294.2 478.0 L1309.6 473.9 L1325.1 469.2 L1340.5 464.0 L1355.9 458.2 L1371.3 451.9 L1386.7 444.8 L1402.1 437.2 L1417.5 428.9 L1432.9 419.9 L1448.3 410.3 L1463.7 400.0 L1479.1 389.1 L1494.5 377.5 L1509.9 365.3 L1525.4 352.5 L1540.8 339.0 L1556.2 324.8 L1571.6 310.1 L1587.0 294.7 L1602.4 278.7 L1617.8 262.0" fill="none" stroke="#8FD0F0" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" pathLength="1000" stroke-dasharray="1000" stroke-dashoffset="0"><animate attributeName="stroke-dashoffset" from="1000" to="0" dur="1.1s" begin="0s"/></path>
+</g>
+<path d="M967.6 296 V364" fill="none" stroke="#F4F7FA" stroke-width="2.5" marker-end="url(#v2wx)"/>
+<g transform="translate(0 -50)"><g class="tl t1" transform="translate(106.3 544.3) scale(1.000)"><rect x="1.5" y="1.5" width="31" height="31" rx="8" fill="#1E7FB8" stroke="#0A2A43" stroke-width="3"/><path d="M24.2 13.2 A8.5 8.5 0 1 1 18.3 8.5" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/><path d="M18.3 4.5 L23.8 8.5 L18.3 12.5 Z" fill="#FFFFFF"/></g>
+<g class="tl t2" transform="translate(314.8 514.7) scale(1.147)"><rect x="1.5" y="1.5" width="31" height="31" rx="8" fill="#1E7FB8" stroke="#0A2A43" stroke-width="3"/><path d="M24.2 13.2 A8.5 8.5 0 1 1 18.3 8.5" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/><path d="M18.3 4.5 L23.8 8.5 L18.3 12.5 Z" fill="#FFFFFF"/></g>
+<g class="tl t3" transform="translate(523.4 485.1) scale(1.294)"><rect x="1.5" y="1.5" width="31" height="31" rx="8" fill="#1E7FB8" stroke="#0A2A43" stroke-width="3"/><path d="M24.2 13.2 A8.5 8.5 0 1 1 18.3 8.5" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/><path d="M18.3 4.5 L23.8 8.5 L18.3 12.5 Z" fill="#FFFFFF"/></g>
+<g class="tl t4" transform="translate(732.0 455.4) scale(1.441)"><rect x="1.5" y="1.5" width="31" height="31" rx="8" fill="#1E7FB8" stroke="#0A2A43" stroke-width="3"/><path d="M24.2 13.2 A8.5 8.5 0 1 1 18.3 8.5" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/><path d="M18.3 4.5 L23.8 8.5 L18.3 12.5 Z" fill="#FFFFFF"/></g>
+<g class="tl t5" transform="translate(940.6 425.8) scale(1.588)"><rect x="1.5" y="1.5" width="31" height="31" rx="8" fill="#F2B84B" stroke="#0A2A43" stroke-width="3"/><path d="M20.40 8.13 A9.5 9.5 0 0 1 26.49 16.50 M22.98 24.38 A9.5 9.5 0 0 1 12.69 25.46 M7.62 18.49 A9.5 9.5 0 0 1 11.83 9.03" fill="none" stroke="#0A2A43" stroke-width="2.2" stroke-linecap="round"/><path d="M26.62 19.10 L28.27 16.11 L24.67 16.30 Z M10.37 24.28 L12.14 27.20 L13.77 24.00 Z M14.01 7.62 L10.59 7.69 L12.55 10.71 Z" fill="#0A2A43"/><circle cx="17.00" cy="7.50" r="2.7" fill="#0A2A43"/><circle cx="25.23" cy="21.75" r="2.7" fill="#0A2A43"/><circle cx="8.77" cy="21.75" r="2.7" fill="#0A2A43"/></g>
+<g class="tl t6" transform="translate(1149.2 396.0) scale(1.735)"><rect x="1.5" y="1.5" width="31" height="31" rx="8" fill="#F2B84B" stroke="#0A2A43" stroke-width="3"/><path d="M20.40 8.13 A9.5 9.5 0 0 1 26.49 16.50 M22.98 24.38 A9.5 9.5 0 0 1 12.69 25.46 M7.62 18.49 A9.5 9.5 0 0 1 11.83 9.03" fill="none" stroke="#0A2A43" stroke-width="2.2" stroke-linecap="round"/><path d="M26.62 19.10 L28.27 16.11 L24.67 16.30 Z M10.37 24.28 L12.14 27.20 L13.77 24.00 Z M14.01 7.62 L10.59 7.69 L12.55 10.71 Z" fill="#0A2A43"/><circle cx="17.00" cy="7.50" r="2.7" fill="#0A2A43"/><circle cx="25.23" cy="21.75" r="2.7" fill="#0A2A43"/><circle cx="8.77" cy="21.75" r="2.7" fill="#0A2A43"/></g>
+<g class="tl t7" transform="translate(1357.7 344.1) scale(1.882)"><rect x="1.5" y="1.5" width="31" height="31" rx="8" fill="#F2B84B" stroke="#0A2A43" stroke-width="3"/><path d="M20.40 8.13 A9.5 9.5 0 0 1 26.49 16.50 M22.98 24.38 A9.5 9.5 0 0 1 12.69 25.46 M7.62 18.49 A9.5 9.5 0 0 1 11.83 9.03" fill="none" stroke="#0A2A43" stroke-width="2.2" stroke-linecap="round"/><path d="M26.62 19.10 L28.27 16.11 L24.67 16.30 Z M10.37 24.28 L12.14 27.20 L13.77 24.00 Z M14.01 7.62 L10.59 7.69 L12.55 10.71 Z" fill="#0A2A43"/><circle cx="17.00" cy="7.50" r="2.7" fill="#0A2A43"/><circle cx="25.23" cy="21.75" r="2.7" fill="#0A2A43"/><circle cx="8.77" cy="21.75" r="2.7" fill="#0A2A43"/></g>
+<g class="tl t8" transform="translate(1556.6 189.1) scale(2.600)"><rect x="1.5" y="1.5" width="31" height="31" rx="8" fill="#F2B84B" stroke="#0A2A43" stroke-width="3"/><path d="M20.40 8.13 A9.5 9.5 0 0 1 26.49 16.50 M22.98 24.38 A9.5 9.5 0 0 1 12.69 25.46 M7.62 18.49 A9.5 9.5 0 0 1 11.83 9.03" fill="none" stroke="#0A2A43" stroke-width="2.2" stroke-linecap="round"/><path d="M26.62 19.10 L28.27 16.11 L24.67 16.30 Z M10.37 24.28 L12.14 27.20 L13.77 24.00 Z M14.01 7.62 L10.59 7.69 L12.55 10.71 Z" fill="#0A2A43"/><circle cx="17.00" cy="7.50" r="2.7" fill="#0A2A43"/><circle cx="25.23" cy="21.75" r="2.7" fill="#0A2A43"/><circle cx="8.77" cy="21.75" r="2.7" fill="#0A2A43"/></g></g>
+<path d="M8 572 H820.4 L843.4 595 L820.4 618 H8 A8 8 0 0 1 0 610 V580 A8 8 0 0 1 8 572 Z" fill="#1E7FB8"/><path d="M851.4 572 H1640 L1663 595 L1640 618 H851.4 L874.4 595 Z" fill="#F2B84B"/></svg>
+<div class="sg" style="left:0px; top:0px; width:400px"><h3>Start</h3><p>First app on a high-value job; the business world model starts.</p></div>
+<div class="sg" style="left:442px; top:0px; width:390px"><h3>Expand</h3><p>Each app improves with every run; new apps extend the model.</p></div>
+<div class="sg" style="left:866px; top:0px; width:760px"><h3>Transform</h3><p>Connected apps grow the business world model. Marginal costs drop, and the enterprise acts on new opportunities in loops.</p></div>
+<div class="ev" style="left:1398px; top:452px; width:242px"><p class="evt">Enterprise<br>value</p></div>
+<div class="cust lft box" style="left:866px; top:166px; width:max-content"><p class="k">Revenue Cycle Customer today:</p><p>4 Apps in deployment;<br>Transformation roadmap developed</p></div>
+<p class="span app" style="left:410px; top:572px; transform:translateX(-50%)"><svg width="36" height="36" viewBox="0 0 34 34" aria-hidden="true"><path d="M24.2 13.2 A8.5 8.5 0 1 1 18.3 8.5" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/><path d="M18.3 4.5 L23.8 8.5 L18.3 12.5 Z" fill="#FFFFFF"/></svg>App improvement loops</p>
+<p class="span ent" style="left:1257px; top:572px; transform:translateX(-50%)"><svg width="36" height="36" viewBox="0 0 34 34" aria-hidden="true"><path d="M20.40 8.13 A9.5 9.5 0 0 1 26.49 16.50 M22.98 24.38 A9.5 9.5 0 0 1 12.69 25.46 M7.62 18.49 A9.5 9.5 0 0 1 11.83 9.03" fill="none" stroke="#0A2A43" stroke-width="2.2" stroke-linecap="round"/><path d="M26.62 19.10 L28.27 16.11 L24.67 16.30 Z M10.37 24.28 L12.14 27.20 L13.77 24.00 Z M14.01 7.62 L10.59 7.69 L12.55 10.71 Z" fill="#0A2A43"/><circle cx="17.00" cy="7.50" r="2.7" fill="#0A2A43"/><circle cx="25.23" cy="21.75" r="2.7" fill="#0A2A43"/><circle cx="8.77" cy="21.75" r="2.7" fill="#0A2A43"/></svg>Enterprise improvement loops</p>
+</div>
+<p class="fs">Illustrative curve, no scale.</p>
+<p class="pn"></p>
+
+</section>
+</div></div>
+<div class="xv-wrap" data-i="2" aria-roledescription="slide" aria-label="3 of 5: Each app adds to a business world model, and the next app starts from it."><div class="xv-box">
+<section id="slide-3" class="v2 p2 p3 lt" data-transition="fade">
+<p class="vk">How it compounds</p>
+<h2 class="vh">Each app adds to a business world model,<br>and the next app starts from it.</h2>
+<div class="host" style="height:618px; margin-top:32px">
+<svg aria-label="One card on the left shows how the model is built: forward-deployed strategists, joined by a short line to xVector APEX + Platform. One arrow runs from the card into the business world model in the centre. An arrow runs from the model to a card on the right listing three numbered steps joined by short lines, and an amber loop arrow returns from the highlighted last step to the first." width="1664" height="618" viewBox="0 0 1664 618" style="position:absolute; left:0; top:0"><defs><marker id="p3y" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#E39B2D" stroke="none"/></marker><marker id="p3a" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#1E7FB8" stroke="none"/></marker></defs><path d="M508 330 H540 V315 L564 341 L540 367 V352 H508 Z" fill="#1E7FB8" stroke="#1E7FB8" stroke-width="2" stroke-linejoin="round"/><path d="M1100 330 H1132 V315 L1156 341 L1132 367 V352 H1100 Z" fill="#1E7FB8" stroke="#1E7FB8" stroke-width="2" stroke-linejoin="round"/></svg>
 <h3 class="st" style="left:0px; top:0px; width:500px">How it’s built</h3>
 <h3 class="st" style="left:572px; top:0px; width:520px">What it captures</h3>
 <h3 class="st" style="left:1164px; top:0px; width:500px">Why it compounds</h3>
-<div class="src3" style="left:0px; top:80px; width:500px; height:640px; padding:56px 20px"><div class="r3" style="height:104px; box-sizing:border-box"><svg width="56" height="56" viewBox="0 0 34 34" aria-label="Person tile"><rect x="1.5" y="1.5" width="31" height="31" rx="8" fill="#1E7FB8" stroke="#FFFFFF" stroke-width="2.5"/><circle cx="17" cy="12.5" r="4.6" fill="none" stroke="#FFFFFF" stroke-width="2.2"/><path d="M8.5 26.5 C8.5 21 12.2 18.6 17 18.6 C21.8 18.6 25.5 21 25.5 26.5" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round"/></svg><p>Forward‑deployed strategists</p></div><div class="cn3" style="height:288px; margin:14px 0 14px 47px"></div><div class="r3" style="height:104px; box-sizing:border-box"><svg width="56" height="56" viewBox="0 0 34 34" aria-label="Gear tile"><rect x="1.5" y="1.5" width="31" height="31" rx="8" fill="#1E7FB8" stroke="#FFFFFF" stroke-width="2.5"/><path d="M15.06 9.76 L15.37 6.73 L18.63 6.73 L18.94 9.76 A7.5 7.5 0 0 1 20.75 10.50 L23.11 8.59 L25.41 10.89 L23.50 13.25 A7.5 7.5 0 0 1 24.24 15.06 L27.27 15.37 L27.27 18.63 L24.24 18.94 A7.5 7.5 0 0 1 23.50 20.75 L25.41 23.11 L23.11 25.41 L20.75 23.50 A7.5 7.5 0 0 1 18.94 24.24 L18.63 27.27 L15.37 27.27 L15.06 24.24 A7.5 7.5 0 0 1 13.25 23.50 L10.89 25.41 L8.59 23.11 L10.50 20.75 A7.5 7.5 0 0 1 9.76 18.94 L6.73 18.63 L6.73 15.37 L9.76 15.06 A7.5 7.5 0 0 1 10.50 13.25 L8.59 10.89 L10.89 8.59 L13.25 10.50 A7.5 7.5 0 0 1 15.06 9.76 Z" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linejoin="round"/><circle cx="17" cy="17" r="3.1" fill="none" stroke="#FFFFFF" stroke-width="2.2"/></svg><p>xVector APEX +&nbsp;Platform</p></div></div>
-<div class="wm" style="left:572px; top:80px; width:520px; height:640px; padding:32px"><svg width="64" height="64" viewBox="0 0 56 56" aria-label="World model"><circle cx="28" cy="28" r="20" fill="none" stroke="#FFFFFF" stroke-width="3"/><ellipse cx="28" cy="28" rx="9" ry="20" fill="none" stroke="#FFFFFF" stroke-width="3"/><path d="M8 28 H48 M12 18 H44 M12 38 H44" fill="none" stroke="#FFFFFF" stroke-width="2.5"/></svg><p class="wt">Business world model</p><p class="row">Domain/app requirements, specs</p><p class="row">Business entities and relationships</p><p class="row">Semantic catalog</p><p class="row">Business rules, configurations</p><p class="row">Decisioning logic, skills</p><p class="row">Revision history, decisions</p><p class="row">Experiments and learnings</p></div>
-<div class="stp3" style="left:1164px; top:80px; width:500px; height:640px; padding:56px 76px 56px 20px"><div class="r4" style="height:104px; box-sizing:border-box"><p class="n">1</p><p class="s">A new app starts<br>from the model</p></div><div class="cn4" style="height:78px; margin:14px 0 14px 37px"></div><div class="r4" style="height:104px; box-sizing:border-box"><p class="n">2</p><p class="s">Running app adds context,<br>data and learning</p></div><div class="cn4" style="height:78px; margin:14px 0 14px 37px"></div><div class="r4 pay" style="height:104px; box-sizing:border-box"><p class="n">3</p><p class="s">Next app costs less and delivers more</p></div></div>
-<svg width="1664" height="728" viewBox="0 0 1664 728" style="position:absolute; left:0; top:0; pointer-events:none" aria-hidden="true"><path d="M1586 610 H1637 V190 H1612" fill="none" stroke="#E39B2D" stroke-width="10" stroke-linejoin="miter"/><path d="M1614 172 L1592 190 L1614 208 Z" fill="#E39B2D"/></svg>
+<div class="src3" style="left:0px; top:64px; width:500px; height:554px; padding:40px 20px"><div class="r3" style="height:104px; box-sizing:border-box"><svg width="56" height="56" viewBox="0 0 34 34" aria-label="Person tile"><rect x="1.5" y="1.5" width="31" height="31" rx="8" fill="#1E7FB8" stroke="#FFFFFF" stroke-width="2.5"/><circle cx="17" cy="12.5" r="4.6" fill="none" stroke="#FFFFFF" stroke-width="2.2"/><path d="M8.5 26.5 C8.5 21 12.2 18.6 17 18.6 C21.8 18.6 25.5 21 25.5 26.5" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round"/></svg><p>Forward-deployed strategists</p></div><div class="cn3" style="height:238px; margin:14px 0 14px 47px"></div><div class="r3" style="height:104px; box-sizing:border-box"><svg width="56" height="56" viewBox="0 0 34 34" aria-label="Gear tile"><rect x="1.5" y="1.5" width="31" height="31" rx="8" fill="#1E7FB8" stroke="#FFFFFF" stroke-width="2.5"/><path d="M15.06 9.76 L15.37 6.73 L18.63 6.73 L18.94 9.76 A7.5 7.5 0 0 1 20.75 10.50 L23.11 8.59 L25.41 10.89 L23.50 13.25 A7.5 7.5 0 0 1 24.24 15.06 L27.27 15.37 L27.27 18.63 L24.24 18.94 A7.5 7.5 0 0 1 23.50 20.75 L25.41 23.11 L23.11 25.41 L20.75 23.50 A7.5 7.5 0 0 1 18.94 24.24 L18.63 27.27 L15.37 27.27 L15.06 24.24 A7.5 7.5 0 0 1 13.25 23.50 L10.89 25.41 L8.59 23.11 L10.50 20.75 A7.5 7.5 0 0 1 9.76 18.94 L6.73 18.63 L6.73 15.37 L9.76 15.06 A7.5 7.5 0 0 1 10.50 13.25 L8.59 10.89 L10.89 8.59 L13.25 10.50 A7.5 7.5 0 0 1 15.06 9.76 Z" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linejoin="round"/><circle cx="17" cy="17" r="3.1" fill="none" stroke="#FFFFFF" stroke-width="2.2"/></svg><p>xVector APEX +&nbsp;platform</p></div></div>
+<div class="wm" style="left:572px; top:64px; width:520px; height:554px; padding:32px"><div class="wh"><svg width="52" height="52" viewBox="0 0 56 56" aria-label="World model"><circle cx="28" cy="28" r="20" fill="none" stroke="#FFFFFF" stroke-width="3"/><ellipse cx="28" cy="28" rx="9" ry="20" fill="none" stroke="#FFFFFF" stroke-width="3"/><path d="M8 28 H48 M12 18 H44 M12 38 H44" fill="none" stroke="#FFFFFF" stroke-width="2.5"/></svg><p class="wt">Business world model</p></div><p class="row">Domain/app requirements, specs</p><p class="row">Business entities and relationships</p><p class="row">Semantic catalog</p><p class="row">Business rules, configurations</p><p class="row">Decisioning logic, skills</p><p class="row">Revision history, decisions</p><p class="row">Experiments and learnings</p></div>
+<div class="stp3" style="left:1164px; top:64px; width:500px; height:554px; padding:40px 76px 40px 20px"><div class="r4" style="height:104px; box-sizing:border-box"><p class="n">1</p><p class="s">A new app starts<br>from the model</p></div><div class="cn4" style="height:53px; margin:14px 0 14px 37px"></div><div class="r4" style="height:104px; box-sizing:border-box"><p class="n">2</p><p class="s">Running app adds context,<br>data and learning</p></div><div class="cn4" style="height:53px; margin:14px 0 14px 37px"></div><div class="r4 pay" style="height:104px; box-sizing:border-box"><p class="n">3</p><p class="s">Next app costs less and delivers more</p></div></div>
+<svg width="1664" height="618" viewBox="0 0 1664 618" style="position:absolute; left:0; top:0; pointer-events:none" aria-hidden="true"><path d="M1586 526 H1637 V156 H1612" fill="none" stroke="#E39B2D" stroke-width="10" stroke-linejoin="miter"/><path d="M1614 138 L1592 156 L1614 174 Z" fill="#E39B2D"/></svg>
 </div>
-<p class="fn" style="left:128px; bottom:56px; width:1664px">APEX: Agentic Process Exploration</p>
+<p class="fs">APEX: Agentic Process Exploration</p>
+<p class="pn"></p>
 
 </section>
 </div></div>
-<div class="xv-wrap" data-i="2" aria-roledescription="slide" aria-label="3 of 4: Our Technology: AI-native platform and process"><div class="xv-box">
-<section id="slide-3" class="lt ax" data-transition="fade">
-<h1 class="title" style="transform:translate(0, -36px)">Our Technology: AI-native platform and process</h1>
-<div class="host" style="height:728px; margin-top:24px">
-<svg aria-label="xVector APEX runs as a line of five steps: discovery, strategy and use-case review, requirements, implementation spec and build, ending in a blue box, your app, live. A loop labelled curate ongoing updates runs from the live app back to requirements. The last four steps are bracketed and mapped down to the platform blocks. The live app has a two-way governed link to the platform. The platform, a navy block, reads from and writes back to your systems below it." width="1664" height="728" viewBox="0 0 1664 728" style="position:absolute; left:0; top:0"><defs><marker id="axN" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#0A2A43"/></marker><marker id="axB" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#1E7FB8"/></marker></defs><path d="M258 144 H1356.6" fill="none" stroke="#0A2A43" stroke-width="3" stroke-linecap="round" marker-end="url(#axN)"/><path d="M1517.2 89 V70 Q1517.2 54 1501.5 54 H867.2 Q851.6 54 851.6 70 V125" fill="none" stroke="#1E7FB8" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#axB)"/><path d="M305.4 127 L322.4 144 L305.4 161 L288.4 144 Z" fill="#0A2A43"/><path d="M567.7 127 L584.7 144 L567.7 161 L550.7 144 Z" fill="#0A2A43"/><path d="M851.6 127 L868.6 144 L851.6 161 L834.6 144 Z" fill="#0A2A43"/><path d="M1092.4 127 L1109.4 144 L1092.4 161 L1075.4 144 Z" fill="#0A2A43"/><path d="M1284.2 127 L1301.2 144 L1284.2 161 L1267.2 144 Z" fill="#0A2A43"/><path d="M1184.4 37 L1201.4 54 L1184.4 71 L1167.4 54 Z" fill="#0A2A43"/><path d="M567.7 222 H1284.2 M567.7 206 V222 M851.6 206 V222 M1092.4 206 V222 M1284.2 206 V222" fill="none" stroke="#1E7FB8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M926.0 222 V279" fill="none" stroke="#1E7FB8" stroke-width="2.5" stroke-linecap="round" marker-end="url(#axB)"/><path d="M1517.2 202 V279" fill="none" stroke="#1E7FB8" stroke-width="2.5" stroke-linecap="round" marker-start="url(#axB)" marker-end="url(#axB)"/><path d="M926.0 648 V608" fill="none" stroke="#1E7FB8" stroke-width="2.5" stroke-linecap="round" marker-start="url(#axB)" marker-end="url(#axB)"/><path d="M420.9 658 V648 H1644.4 V658" fill="none" stroke="#1E7FB8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-<p class="ax-cap ax-b" style="left:984.4px; top:0px; width:400px">Curate ongoing updates</p>
-<div class="ax-lyr" style="left:29px; top:126px"><h3>xVector APEX</h3><p>Configuration layer</p></div>
-<p class="ax-stp" style="left:125.4px; top:170px; width:360px">Discovery</p><p class="ax-stp" style="left:387.7px; top:170px; width:360px">Strategy and use-case review</p><p class="ax-stp" style="left:671.6px; top:170px; width:360px">Requirements</p><p class="ax-stp" style="left:912.4px; top:170px; width:360px">Implementation spec</p><p class="ax-stp" style="left:1104.2px; top:170px; width:360px">Build</p>
-<div class="ax-live" style="left:1370.4px; top:89px; width:293.6px; height:110px"><svg width="40" height="40" viewBox="0 0 34 34" aria-label="App"><circle cx="17" cy="17" r="17" fill="#FFFFFF"/><path d="M24.2 13.2 A8.5 8.5 0 1 1 18.3 8.5" fill="none" stroke="#1E7FB8" stroke-width="3" stroke-linecap="round"/><path d="M18.3 4.5 L23.8 8.5 L18.3 12.5 Z" fill="#1E7FB8"/></svg><p>Customer App</p></div>
-<p class="ax-cap" style="left:939.7px; top:239px">Mapped to platform blocks</p>
-<p class="ax-cap" style="left:1530.9px; top:239px">Governed</p>
-<div class="ax-pf" style="left:0px; top:282px; width:1664px; height:320px"><svg aria-label="Brackets grouping the platform blocks" width="1664" height="320" viewBox="0 0 1664 320" style="position:absolute; left:0; top:0"><path d="M420.9 66 V58 H1130.5 V66 M1174.6 66 V58 H1644.4 V66 M420.9 254 V246 H1644.4 V254" fill="none" stroke="#8FD0F0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><div class="ax-lyr" style="left:29px; top:126px"><h3>xVector platform</h3><p>Runtime, in customer environment</p></div><div class="ax-grp" style="left:420.9px; top:22px"><p class="ax-gl">Building blocks</p><div class="ax-bb"><p class="ax-ch">Data sources</p><p class="ax-ch">Datasets</p><p class="ax-ch">Models</p><p class="ax-ch">AI agents</p><p class="ax-ch">Reports</p><p class="ax-ch">Output destinations</p></div></div><div class="ax-grp" style="left:1174.6px; top:22px"><p class="ax-gl">Governs it</p><div class="ax-gv"><p class="ax-ch" style="grid-row:span 2; height:116px; line-height:116px">MetaGraph</p><p class="ax-ch">Observability</p><p class="ax-ch">Versioning</p><p class="ax-ch">Orchestration</p><p class="ax-ch">Governance</p></div></div><div class="ax-grp" style="left:420.9px; top:210px"><p class="ax-gl">Runs every app</p><div class="ax-run"><p class="ax-ch">Drivers</p><p class="ax-ch">Storage</p><p class="ax-ch">Scalable compute</p></div></div></div>
-<p class="ax-cap" style="left:939.7px; top:614px">Read and write-back</p>
-<div class="ax-lyr" style="left:29px; top:677px"><h3>Customer systems</h3></div>
-<div class="ax-sys" style="left:420.9px; top:666px; width:1223.5px"><p>ERP</p><p>CRM</p><p>Data warehouse</p><p>EMR/EHR</p><p>Planning</p><p>Flat files</p></div>
+<div class="xv-wrap" data-i="3" aria-roledescription="slide" aria-label="4 of 5: xVector builds agentic apps with your team, then runs and improves them."><div class="xv-box">
+<section id="slide-4" data-transition="fade">
+<p class="vk">Platform</p>
+<h2 class="vh">xVector builds agentic apps with your team,<br>then runs and improves them.</h2>
+<div style="position:relative; width:1664px; height:588px; flex:none; margin-top:32px">
+<div style="position:absolute; left:0; top:230px; width:1664px; height:264px; background:#0A2A43; border-radius:14px"></div>
+<svg aria-hidden="true" width="1664" height="588" viewBox="0 0 1664 588" style="position:absolute; left:0; top:0"><defs><marker id="vpmN" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#0A2A43"/></marker><marker id="vpmB" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#1E7FB8"/></marker></defs><path d="M264 116 H1334" fill="none" stroke="#0A2A43" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#vpmN)"/><path d="M1493 72 V65 Q1493 53 1481 53 H864 Q852 53 852 65 V94" fill="none" stroke="#1E7FB8" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#vpmB)"/><path d="M568 177 V191" fill="none" stroke="#1E7FB8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M852 177 V191" fill="none" stroke="#1E7FB8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M1092 177 V191" fill="none" stroke="#1E7FB8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M1284 177 V191" fill="none" stroke="#1E7FB8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M568 191 H1284" fill="none" stroke="#1E7FB8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M926 191 V226" fill="none" stroke="#1E7FB8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#vpmB)"/><path d="M1493 166 V226" fill="none" stroke="#1E7FB8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-start="url(#vpmB)" marker-end="url(#vpmB)"/><path d="M340 288 V280 H1092 V288" fill="none" stroke="#8FD0F0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M1128 288 V280 H1640 V288" fill="none" stroke="#8FD0F0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M340 434 V426 H1640 V434" fill="none" stroke="#8FD0F0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M926 500 V536" fill="none" stroke="#1E7FB8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-start="url(#vpmB)" marker-end="url(#vpmB)"/><path d="M340 546 V540 H1640 V546" fill="none" stroke="#1E7FB8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<div style="position:absolute; left:872px; top:0px; width:600px; text-align:center; font-size:24px; line-height:29px; font-weight:600; color:#0A2A43; white-space:nowrap">Curate ongoing updates</div>
+<div style="position:absolute; left:1160px; top:41px; width:24px; height:24px; background:#0A2A43; transform:rotate(45deg)"></div>
+<div style="position:absolute; left:24px; top:52px; font-size:30px; line-height:36px; font-weight:600; color:#0A2A43; white-space:nowrap">xVector APEX</div>
+<div style="position:absolute; left:24px; top:92px; font-size:24px; line-height:29px; font-weight:400; color:#5B6B78; white-space:nowrap">Configuration layer</div>
+<div style="position:absolute; left:293px; top:104px; width:24px; height:24px; background:#0A2A43; transform:rotate(45deg)"></div>
+<div style="position:absolute; left:135px; top:140px; width:340px; text-align:center; font-size:24px; line-height:29px; font-weight:500; color:#0A2A43; white-space:nowrap">Discovery</div>
+<div style="position:absolute; left:556px; top:104px; width:24px; height:24px; background:#0A2A43; transform:rotate(45deg)"></div>
+<div style="position:absolute; left:398px; top:140px; width:340px; text-align:center; font-size:24px; line-height:29px; font-weight:500; color:#0A2A43; white-space:nowrap">Strategy and use-case review</div>
+<div style="position:absolute; left:840px; top:104px; width:24px; height:24px; background:#0A2A43; transform:rotate(45deg)"></div>
+<div style="position:absolute; left:682px; top:140px; width:340px; text-align:center; font-size:24px; line-height:29px; font-weight:500; color:#0A2A43; white-space:nowrap">Requirements</div>
+<div style="position:absolute; left:1080px; top:104px; width:24px; height:24px; background:#0A2A43; transform:rotate(45deg)"></div>
+<div style="position:absolute; left:922px; top:140px; width:340px; text-align:center; font-size:24px; line-height:29px; font-weight:500; color:#0A2A43; white-space:nowrap">Implementation spec</div>
+<div style="position:absolute; left:1272px; top:104px; width:24px; height:24px; background:#0A2A43; transform:rotate(45deg)"></div>
+<div style="position:absolute; left:1114px; top:140px; width:340px; text-align:center; font-size:24px; line-height:29px; font-weight:500; color:#0A2A43; white-space:nowrap">Build</div>
+<div style="position:absolute; left:1346px; top:72px; width:294px; height:88px; box-sizing:border-box; background:#1E7FB8; border-radius:12px; display:flex; align-items:center; justify-content:center; gap:14px; color:#FFFFFF"><div style="flex:none; width:48px; height:48px; border-radius:50%; background:#FFFFFF; color:#1E7FB8; font-size:24px; font-weight:600; letter-spacing:-0.03em; display:flex; align-items:center; justify-content:center">xV</div><div style="font-size:30px; line-height:36px; font-weight:600; white-space:nowrap">Your app, live</div></div>
+<div style="position:absolute; left:940px; top:196px; font-size:24px; line-height:29px; font-weight:400; color:#3C4E5C; white-space:nowrap">Mapped to platform blocks</div>
+<div style="position:absolute; left:1507px; top:196px; font-size:24px; line-height:29px; font-weight:400; color:#3C4E5C; white-space:nowrap">Governed</div>
+<div style="position:absolute; left:24px; top:230px; width:316px; height:264px; display:flex; flex-direction:column; justify-content:center; gap:4px"><div style="font-size:30px; line-height:36px; font-weight:600; color:#FFFFFF; white-space:nowrap">xVector platform</div><div style="font-size:24px; line-height:29px; color:#C9D3DC">Runtime layer,<br>in your environment</div></div>
+<div style="position:absolute; left:340px; top:246px; font-size:24px; line-height:29px; font-weight:600; color:#FFFFFF; white-space:nowrap">Building blocks</div>
+<div style="position:absolute; left:1128px; top:246px; font-size:24px; line-height:29px; font-weight:600; color:#FFFFFF; white-space:nowrap">Governs every app</div>
+<div style="position:absolute; left:340px; top:292px; width:244px; height:40px; box-sizing:border-box; background:#1B4A6E; color:#FFFFFF; font-weight:500; border-radius:6px; font-size:24px; line-height:29px; display:flex; align-items:center; justify-content:center; white-space:nowrap">Data sources</div>
+<div style="position:absolute; left:594px; top:292px; width:244px; height:40px; box-sizing:border-box; background:#1B4A6E; color:#FFFFFF; font-weight:500; border-radius:6px; font-size:24px; line-height:29px; display:flex; align-items:center; justify-content:center; white-space:nowrap">Datasets</div>
+<div style="position:absolute; left:848px; top:292px; width:244px; height:40px; box-sizing:border-box; background:#1B4A6E; color:#FFFFFF; font-weight:500; border-radius:6px; font-size:24px; line-height:29px; display:flex; align-items:center; justify-content:center; white-space:nowrap">Models</div>
+<div style="position:absolute; left:340px; top:338px; width:244px; height:40px; box-sizing:border-box; background:#1B4A6E; color:#FFFFFF; font-weight:500; border-radius:6px; font-size:24px; line-height:29px; display:flex; align-items:center; justify-content:center; white-space:nowrap">AI agents</div>
+<div style="position:absolute; left:594px; top:338px; width:244px; height:40px; box-sizing:border-box; background:#1B4A6E; color:#FFFFFF; font-weight:500; border-radius:6px; font-size:24px; line-height:29px; display:flex; align-items:center; justify-content:center; white-space:nowrap">Reports</div>
+<div style="position:absolute; left:848px; top:338px; width:244px; height:40px; box-sizing:border-box; background:#1B4A6E; color:#FFFFFF; font-weight:500; border-radius:6px; font-size:24px; line-height:29px; display:flex; align-items:center; justify-content:center; white-space:nowrap">Output destinations</div>
+<div style="position:absolute; left:1128px; top:292px; width:140px; height:86px; box-sizing:border-box; background:#1B4A6E; color:#FFFFFF; font-weight:500; border-radius:6px; font-size:24px; line-height:29px; display:flex; align-items:center; justify-content:center; white-space:nowrap">MetaGraph</div>
+<div style="position:absolute; left:1278px; top:292px; width:176px; height:40px; box-sizing:border-box; background:#1B4A6E; color:#FFFFFF; font-weight:500; border-radius:6px; font-size:24px; line-height:29px; display:flex; align-items:center; justify-content:center; white-space:nowrap">Observability</div>
+<div style="position:absolute; left:1464px; top:292px; width:176px; height:40px; box-sizing:border-box; background:#1B4A6E; color:#FFFFFF; font-weight:500; border-radius:6px; font-size:24px; line-height:29px; display:flex; align-items:center; justify-content:center; white-space:nowrap">Versioning</div>
+<div style="position:absolute; left:1278px; top:338px; width:176px; height:40px; box-sizing:border-box; background:#1B4A6E; color:#FFFFFF; font-weight:500; border-radius:6px; font-size:24px; line-height:29px; display:flex; align-items:center; justify-content:center; white-space:nowrap">Orchestration</div>
+<div style="position:absolute; left:1464px; top:338px; width:176px; height:40px; box-sizing:border-box; background:#1B4A6E; color:#FFFFFF; font-weight:500; border-radius:6px; font-size:24px; line-height:29px; display:flex; align-items:center; justify-content:center; white-space:nowrap">Governance</div>
+<div style="position:absolute; left:340px; top:392px; font-size:24px; line-height:29px; font-weight:600; color:#FFFFFF; white-space:nowrap">Runs every app</div>
+<div style="position:absolute; left:340px; top:438px; width:425px; height:40px; box-sizing:border-box; background:#1B4A6E; color:#FFFFFF; font-weight:500; border-radius:6px; font-size:24px; line-height:29px; display:flex; align-items:center; justify-content:center; white-space:nowrap">Drivers</div>
+<div style="position:absolute; left:777px; top:438px; width:425px; height:40px; box-sizing:border-box; background:#1B4A6E; color:#FFFFFF; font-weight:500; border-radius:6px; font-size:24px; line-height:29px; display:flex; align-items:center; justify-content:center; white-space:nowrap">Storage</div>
+<div style="position:absolute; left:1214px; top:438px; width:426px; height:40px; box-sizing:border-box; background:#1B4A6E; color:#FFFFFF; font-weight:500; border-radius:6px; font-size:24px; line-height:29px; display:flex; align-items:center; justify-content:center; white-space:nowrap">Scalable compute</div>
+<div style="position:absolute; left:940px; top:502px; font-size:24px; line-height:29px; font-weight:400; color:#3C4E5C; white-space:nowrap">Read and write-back</div>
+<div style="position:absolute; left:24px; top:550px; font-size:30px; line-height:36px; font-weight:600; color:#0A2A43; white-space:nowrap">Your systems</div>
+<div style="position:absolute; left:340px; top:548px; width:207px; height:40px; box-sizing:border-box; background:#F4F7FA; border:1.5px solid #C9D3DC; color:#0A2A43; font-weight:600; border-radius:6px; font-size:24px; line-height:29px; display:flex; align-items:center; justify-content:center; white-space:nowrap">ERP</div>
+<div style="position:absolute; left:559px; top:548px; width:207px; height:40px; box-sizing:border-box; background:#F4F7FA; border:1.5px solid #C9D3DC; color:#0A2A43; font-weight:600; border-radius:6px; font-size:24px; line-height:29px; display:flex; align-items:center; justify-content:center; white-space:nowrap">CRM</div>
+<div style="position:absolute; left:777px; top:548px; width:207px; height:40px; box-sizing:border-box; background:#F4F7FA; border:1.5px solid #C9D3DC; color:#0A2A43; font-weight:600; border-radius:6px; font-size:24px; line-height:29px; display:flex; align-items:center; justify-content:center; white-space:nowrap">Data warehouse</div>
+<div style="position:absolute; left:996px; top:548px; width:207px; height:40px; box-sizing:border-box; background:#F4F7FA; border:1.5px solid #C9D3DC; color:#0A2A43; font-weight:600; border-radius:6px; font-size:24px; line-height:29px; display:flex; align-items:center; justify-content:center; white-space:nowrap">EMR/EHR</div>
+<div style="position:absolute; left:1214px; top:548px; width:207px; height:40px; box-sizing:border-box; background:#F4F7FA; border:1.5px solid #C9D3DC; color:#0A2A43; font-weight:600; border-radius:6px; font-size:24px; line-height:29px; display:flex; align-items:center; justify-content:center; white-space:nowrap">Planning</div>
+<div style="position:absolute; left:1433px; top:548px; width:207px; height:40px; box-sizing:border-box; background:#F4F7FA; border:1.5px solid #C9D3DC; color:#0A2A43; font-weight:600; border-radius:6px; font-size:24px; line-height:29px; display:flex; align-items:center; justify-content:center; white-space:nowrap">Flat files</div>
 </div>
-<p class="fn" style="left:128px; bottom:56px; width:1664px">APEX: Agentic Process Exploration</p>
+<p class="fs">APEX: Agentic Process Exploration</p>
+<p class="pn"></p>
 
 </section>
 </div></div>
-<div class="xv-wrap" data-i="3" aria-roledescription="slide" aria-label="4 of 4: Update: Transformation of a Healthcare RCM customer"><div class="xv-box">
-<section id="slide-4" class="v2 p2 lt" data-transition="fade">
-<h1 style="flex:0 0 auto; font-family:Newsreader, Georgia, serif; font-size:64px; font-weight:600; line-height:1.1; transform:translate(0, -38px); margin:0" class="title">Update: Transformation of a Healthcare RCM customer</h1>
-<div class="host" style="height:728px; margin-top:24px">
-<svg aria-label="Progress bar: solid under Land and Expand, built and demoed and deploying now; dashed under Transform, identified and in discussion; an amber marker shows today between them. Below it, each stage lists its apps with version numbers: Land has Revenue Insights 1.0; Expand has Revenue Insights 2.0 and three new apps at 1.0; Transform, the merged final stage, shows three planned moves toward enterprise value (interconnected apps, HR workflow changes and AI-native architecture) beside RCM 2.0 drawn as a loop: opportunity assessment, denial risk and revenue insights feeding one another around a cycle. A line separates this from the outcome cards beneath: one each for Land and Expand, two for Transform." width="1664" height="728" viewBox="0 0 1664 728" style="position:absolute;left:0;top:0;transform:translate(0, -15px)">
+<div class="xv-wrap" data-i="4" aria-roledescription="slide" aria-label="5 of 5: A healthcare revenue cycle customer, from one app to a transformation roadmap."><div class="xv-box">
+<section id="slide-5" class="v2 p2 lt" data-transition="fade">
+<p class="vk">Customer example</p>
+<h2 class="vh">A healthcare revenue cycle customer,<br>from one app to a transformation roadmap.</h2>
+<div class="host" style="height:618px; margin-top:32px">
+<svg aria-label="Status bar: solid under Start and Expand, deploying now; dashed under Transform, opportunities under review with the customer; an amber marker between them shows today. Below it, Start has Revenue Insights 1.0 replacing QlikView dashboards; Expand has Revenue Insights 2.0 and three new apps at 1.0; Transform lists four tracks above a bar that says every track lifts revenue and margin." width="1664" height="618" viewBox="0 0 1664 618" style="position:absolute;left:0;top:0">
 <defs><marker id="p2a" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#1E7FB8" stroke="none"/></marker></defs>
-<rect x="0" y="40" width="832" height="44" rx="10" fill="#1E7FB8"/>
-<rect x="857" y="41" width="806" height="42" rx="10" fill="#E1F0FA" stroke="#1E7FB8" stroke-width="2" stroke-dasharray="8 6"/>
-<path d="M844 34 V90" stroke="#E39B2D" stroke-width="4" stroke-linecap="round"/>
+<rect x="0" y="6" width="832" height="44" rx="10" fill="#1E7FB8"/>
+<rect x="857" y="7" width="806" height="42" rx="10" fill="#E1F0FA" stroke="#1E7FB8" stroke-width="2" stroke-dasharray="8 6"/>
+<path d="M844 2 V54" stroke="#E39B2D" stroke-width="4" stroke-linecap="round"/>
 
 
 
 </svg>
-<p class="bl on" style="left:24px;top:48px;width:780px;transform:translate(0, -15px)">Deploying now</p>
-<p class="bl off" style="left:880px;top:48px;width:760px;transform:translate(-2px, -14px)">Opportunities under review with the customer</p>
-<h3 class="st" style="left:0px;top:146px;width:404px;transform:translate(0, -15px)">Land</h3>
-<h3 class="st" style="left:428px;top:146px;width:404px;transform:translate(0, -15px)">Expand</h3>
-<h3 class="st" style="left:856px;top:146px;width:784px;transform:translate(0, -15px)">Transform</h3>
-<div class="sg-c sg-land" style="left:0px;top:206px;width:404px;height:520px;transform:translate(0, -15px)"><div class="sg-apps"><div class="arow"><svg width="40" height="40" viewBox="0 0 34 34" aria-label="App tile"><rect x="1.5" y="1.5" width="31" height="31" rx="8" fill="#1E7FB8" stroke="#0A2A43" stroke-width="2.5"/><path d="M24.2 13.2 A8.5 8.5 0 1 1 18.3 8.5" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/><path d="M18.3 4.5 L23.8 8.5 L18.3 12.5 Z" fill="#FFFFFF"/></svg><p class="anm">Revenue Insights <span class="vn">1.0</span></p></div><div class="sg-arw"><svg width="40" height="26" viewBox="0 0 40 26" aria-label="Replaced"><path d="M20 24 V6 M13 12 L20 5 L27 12" fill="none" stroke="#9FB0BF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="sg-old"><svg width="40" height="40" viewBox="0 0 34 34" aria-label="Legacy dashboard"><rect x="1.5" y="1.5" width="31" height="31" rx="8" fill="#FFFFFF" stroke="#9FB0BF" stroke-width="2"/><path d="M9 24 V18 M14 24 V12 M19 24 V15 M24 24 V9" fill="none" stroke="#9FB0BF" stroke-width="2.6" stroke-linecap="round"/></svg><p>QlikView dashboards</p></div></div><div class="sg-out"><p class="sg-oh">Migration from legacy BI</p><p class="sg-ot">Replaced QlikView dashboards with more capabilities at lower cost.</p></div></div>
-<div class="sg-c sg-exp" style="left:428px;top:206px;width:404px;height:520px;transform:translate(0, -15px)"><div class="sg-apps"><div class="arow"><svg width="40" height="40" viewBox="0 0 34 34" aria-label="App tile"><rect x="1.5" y="1.5" width="31" height="31" rx="8" fill="#1E7FB8" stroke="#0A2A43" stroke-width="2.5"/><path d="M24.2 13.2 A8.5 8.5 0 1 1 18.3 8.5" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/><path d="M18.3 4.5 L23.8 8.5 L18.3 12.5 Z" fill="#FFFFFF"/></svg><p class="anm">Revenue Insights <span class="vn">2.0</span></p></div><div class="arow"><svg width="40" height="40" viewBox="0 0 34 34" aria-label="App tile"><rect x="1.5" y="1.5" width="31" height="31" rx="8" fill="#1E7FB8" stroke="#0A2A43" stroke-width="2.5"/><path d="M24.2 13.2 A8.5 8.5 0 1 1 18.3 8.5" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/><path d="M18.3 4.5 L23.8 8.5 L18.3 12.5 Z" fill="#FFFFFF"/></svg><p class="anm">Opportunity Assessment <span class="vn">1.0</span></p></div><div class="arow"><svg width="40" height="40" viewBox="0 0 34 34" aria-label="App tile"><rect x="1.5" y="1.5" width="31" height="31" rx="8" fill="#1E7FB8" stroke="#0A2A43" stroke-width="2.5"/><path d="M24.2 13.2 A8.5 8.5 0 1 1 18.3 8.5" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/><path d="M18.3 4.5 L23.8 8.5 L18.3 12.5 Z" fill="#FFFFFF"/></svg><p class="anm">Claims Denial <span class="vn">1.0</span></p></div><div class="arow"><svg width="40" height="40" viewBox="0 0 34 34" aria-label="App tile"><rect x="1.5" y="1.5" width="31" height="31" rx="8" fill="#1E7FB8" stroke="#0A2A43" stroke-width="2.5"/><path d="M24.2 13.2 A8.5 8.5 0 1 1 18.3 8.5" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/><path d="M18.3 4.5 L23.8 8.5 L18.3 12.5 Z" fill="#FFFFFF"/></svg><p class="anm">HR Productivity <span class="vn">1.0</span></p></div></div><div class="sg-out"><p class="sg-oh">AI upgrade, 3 new apps</p><p class="sg-ot">Added AI agents and a semantic catalog. New apps extend into business development and HR.</p></div></div>
-<div class="tk" style="left:856px;top:206px;width:808px;height:520px;transform:translate(0, -15px)"><div class="tk-ln"><svg width="48" height="48" viewBox="0 0 34 34" aria-label="Linked apps"><rect x="0" y="0" width="34" height="34" rx="8" fill="#F2B84B"/><rect x="6" y="6" width="8" height="8" rx="2" fill="none" stroke="#0A2A43" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><rect x="20" y="6" width="8" height="8" rx="2" fill="none" stroke="#0A2A43" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><rect x="13" y="20" width="8" height="8" rx="2" fill="none" stroke="#0A2A43" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M14 10 H20 M11 14 L15 20 M23 14 L19 20" fill="none" stroke="#0A2A43" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><div class="tk-tx"><div class="tk-hd"><p class="tk-nm">Interconnected apps</p></div><p class="tk-ds">Link <b>Opportunity Assessment</b>, <b>Claims Denial</b> and <b>Revenue Insights</b> with shared data and insights and customized views.</p></div></div><div class="tk-ln"><svg width="48" height="48" viewBox="0 0 34 34" aria-label="AI sparkle"><rect x="0" y="0" width="34" height="34" rx="8" fill="#F2B84B"/><path d="M14.5 8 Q15.6 17.4 25 18.5 Q15.6 19.6 14.5 29 Q13.4 19.6 4 18.5 Q13.4 17.4 14.5 8 Z" fill="none" stroke="#0A2A43" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M25 4.5 Q25.5 8.5 29.5 9 Q25.5 9.5 25 13.5 Q24.5 9.5 20.5 9 Q24.5 8.5 25 4.5 Z" fill="none" stroke="#0A2A43" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><div class="tk-tx"><div class="tk-hd"><p class="tk-nm">AI-native architecture replacing legacy BI infrastructure</p></div><p class="tk-ds">Every app moves from reporting to actions a person approves.</p></div></div><div class="tk-ln"><svg width="48" height="48" viewBox="0 0 34 34" aria-label="Team lead and staff"><rect x="0" y="0" width="34" height="34" rx="8" fill="#F2B84B"/><circle cx="13" cy="11.5" r="4" fill="none" stroke="#0A2A43" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M5.5 26 C5.5 20.5 8.8 18.5 13 18.5 C17.2 18.5 20.5 20.5 20.5 26" fill="none" stroke="#0A2A43" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="23" cy="13" r="3.2" fill="none" stroke="#0A2A43" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M22.5 18.6 C26 18.6 28.5 20.4 28.5 25" fill="none" stroke="#0A2A43" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><div class="tk-tx"><div class="tk-hd"><p class="tk-nm">Improving operational staff productivity</p></div><p class="tk-ds">The <b>HR Productivity</b> app shows how to match staff to tasks.</p></div></div><div class="tk-ln"><svg width="48" height="48" viewBox="0 0 34 34" aria-label="Rising trend"><rect x="0" y="0" width="34" height="34" rx="8" fill="#F2B84B"/><path d="M6 25 L13 18 L18 22 L27 11 M21 11 H27 V17" fill="none" stroke="#0A2A43" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><div class="tk-tx"><div class="tk-hd"><p class="tk-nm">Business development engine</p></div><p class="tk-ds">Faster <b>Opportunity Assessments</b> mean more proposals, sooner, with better odds. Synthetic data makes custom-app demos fast.</p></div></div><div class="tk-bar"><svg width="32" height="32" viewBox="0 0 34 34" aria-hidden="true"><path d="M20.40 8.13 A9.5 9.5 0 0 1 26.49 16.50 M22.98 24.38 A9.5 9.5 0 0 1 12.69 25.46 M7.62 18.49 A9.5 9.5 0 0 1 11.83 9.03" fill="none" stroke="#0A2A43" stroke-width="2.2" stroke-linecap="round"/><path d="M26.62 19.10 L28.27 16.11 L24.67 16.30 Z M10.37 24.28 L12.14 27.20 L13.77 24.00 Z M14.01 7.62 L10.59 7.69 L12.55 10.71 Z" fill="#0A2A43"/><circle cx="17.00" cy="7.50" r="2.7" fill="#0A2A43"/><circle cx="25.23" cy="21.75" r="2.7" fill="#0A2A43"/><circle cx="8.77" cy="21.75" r="2.7" fill="#0A2A43"/></svg><p>Every track lifts revenue and margin</p></div></div>
+<p class="bl on" style="left:24px;top:14px;width:780px">Deploying now</p>
+<p class="bl off" style="left:878px;top:15px;width:760px">Opportunities under review with the customer</p>
+<h3 class="st" style="left:0px;top:82px;width:404px">Start</h3>
+<h3 class="st" style="left:428px;top:82px;width:404px">Expand</h3>
+<h3 class="st" style="left:856px;top:82px;width:784px">Transform</h3>
+<div class="sg-c sg-land" style="left:0px;top:132px;width:404px;height:486px"><div class="sg-apps"><div class="arow"><svg width="40" height="40" viewBox="0 0 34 34" aria-label="App tile"><rect x="1.5" y="1.5" width="31" height="31" rx="8" fill="#1E7FB8" stroke="#0A2A43" stroke-width="2.5"/><path d="M24.2 13.2 A8.5 8.5 0 1 1 18.3 8.5" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/><path d="M18.3 4.5 L23.8 8.5 L18.3 12.5 Z" fill="#FFFFFF"/></svg><p class="anm">Revenue Insights <span class="vn">1.0</span></p></div><div class="sg-arw"><svg width="40" height="26" viewBox="0 0 40 26" aria-label="Replaced"><path d="M20 24 V6 M13 12 L20 5 L27 12" fill="none" stroke="#9FB0BF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="sg-old"><svg width="40" height="40" viewBox="0 0 34 34" aria-label="Legacy dashboard"><rect x="1.5" y="1.5" width="31" height="31" rx="8" fill="#FFFFFF" stroke="#9FB0BF" stroke-width="2"/><path d="M9 24 V18 M14 24 V12 M19 24 V15 M24 24 V9" fill="none" stroke="#9FB0BF" stroke-width="2.6" stroke-linecap="round"/></svg><p>QlikView dashboards</p></div></div><div class="sg-out"><p class="sg-oh">Migration from legacy BI</p><p class="sg-ot">Moves QlikView dashboards onto xVector, with more capabilities at lower cost.</p></div></div>
+<div class="sg-c sg-exp" style="left:428px;top:132px;width:404px;height:486px"><div class="sg-apps"><div class="arow"><svg width="40" height="40" viewBox="0 0 34 34" aria-label="App tile"><rect x="1.5" y="1.5" width="31" height="31" rx="8" fill="#1E7FB8" stroke="#0A2A43" stroke-width="2.5"/><path d="M24.2 13.2 A8.5 8.5 0 1 1 18.3 8.5" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/><path d="M18.3 4.5 L23.8 8.5 L18.3 12.5 Z" fill="#FFFFFF"/></svg><p class="anm">Revenue Insights <span class="vn">2.0</span></p></div><div class="arow"><svg width="40" height="40" viewBox="0 0 34 34" aria-label="App tile"><rect x="1.5" y="1.5" width="31" height="31" rx="8" fill="#1E7FB8" stroke="#0A2A43" stroke-width="2.5"/><path d="M24.2 13.2 A8.5 8.5 0 1 1 18.3 8.5" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/><path d="M18.3 4.5 L23.8 8.5 L18.3 12.5 Z" fill="#FFFFFF"/></svg><p class="anm">Opportunity Assessment <span class="vn">1.0</span></p></div><div class="arow"><svg width="40" height="40" viewBox="0 0 34 34" aria-label="App tile"><rect x="1.5" y="1.5" width="31" height="31" rx="8" fill="#1E7FB8" stroke="#0A2A43" stroke-width="2.5"/><path d="M24.2 13.2 A8.5 8.5 0 1 1 18.3 8.5" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/><path d="M18.3 4.5 L23.8 8.5 L18.3 12.5 Z" fill="#FFFFFF"/></svg><p class="anm">Claims Denial <span class="vn">1.0</span></p></div><div class="arow"><svg width="40" height="40" viewBox="0 0 34 34" aria-label="App tile"><rect x="1.5" y="1.5" width="31" height="31" rx="8" fill="#1E7FB8" stroke="#0A2A43" stroke-width="2.5"/><path d="M24.2 13.2 A8.5 8.5 0 1 1 18.3 8.5" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/><path d="M18.3 4.5 L23.8 8.5 L18.3 12.5 Z" fill="#FFFFFF"/></svg><p class="anm">HR Productivity <span class="vn">1.0</span></p></div></div><div class="sg-out"><p class="sg-oh">AI upgrade, 3 new apps</p><p class="sg-ot">Added AI agents and a semantic catalog. New apps extend into business development and HR.</p></div></div>
+<div class="tk" style="left:856px;top:132px;width:808px;height:486px"><div class="tk-ln"><svg width="48" height="48" viewBox="0 0 34 34" aria-label="Linked apps"><rect x="0" y="0" width="34" height="34" rx="8" fill="#F2B84B"/><rect x="6" y="6" width="8" height="8" rx="2" fill="none" stroke="#0A2A43" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><rect x="20" y="6" width="8" height="8" rx="2" fill="none" stroke="#0A2A43" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><rect x="13" y="20" width="8" height="8" rx="2" fill="none" stroke="#0A2A43" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M14 10 H20 M11 14 L15 20 M23 14 L19 20" fill="none" stroke="#0A2A43" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><div class="tk-tx"><div class="tk-hd"><p class="tk-nm">Interconnected apps</p></div><p class="tk-ds">Link <b>Opportunity Assessment</b>, <b>Claims Denial</b> and <b>Revenue Insights</b> with shared data and insights and customized views.</p></div></div><div class="tk-ln"><svg width="48" height="48" viewBox="0 0 34 34" aria-label="AI sparkle"><rect x="0" y="0" width="34" height="34" rx="8" fill="#F2B84B"/><path d="M14.5 8 Q15.6 17.4 25 18.5 Q15.6 19.6 14.5 29 Q13.4 19.6 4 18.5 Q13.4 17.4 14.5 8 Z" fill="none" stroke="#0A2A43" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M25 4.5 Q25.5 8.5 29.5 9 Q25.5 9.5 25 13.5 Q24.5 9.5 20.5 9 Q24.5 8.5 25 4.5 Z" fill="none" stroke="#0A2A43" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><div class="tk-tx"><div class="tk-hd"><p class="tk-nm">Agentic architecture replacing legacy BI infrastructure</p></div><p class="tk-ds">Every app moves from reporting to actions a person approves.</p></div></div><div class="tk-ln"><svg width="48" height="48" viewBox="0 0 34 34" aria-label="Team lead and staff"><rect x="0" y="0" width="34" height="34" rx="8" fill="#F2B84B"/><circle cx="13" cy="11.5" r="4" fill="none" stroke="#0A2A43" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M5.5 26 C5.5 20.5 8.8 18.5 13 18.5 C17.2 18.5 20.5 20.5 20.5 26" fill="none" stroke="#0A2A43" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="23" cy="13" r="3.2" fill="none" stroke="#0A2A43" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M22.5 18.6 C26 18.6 28.5 20.4 28.5 25" fill="none" stroke="#0A2A43" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><div class="tk-tx"><div class="tk-hd"><p class="tk-nm">Improving operational staff productivity</p></div><p class="tk-ds">The <b>HR Productivity</b> app shows how to match staff to tasks.</p></div></div><div class="tk-ln"><svg width="48" height="48" viewBox="0 0 34 34" aria-label="Rising trend"><rect x="0" y="0" width="34" height="34" rx="8" fill="#F2B84B"/><path d="M6 25 L13 18 L18 22 L27 11 M21 11 H27 V17" fill="none" stroke="#0A2A43" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><div class="tk-tx"><div class="tk-hd"><p class="tk-nm">Business development engine</p></div><p class="tk-ds">Faster <b>Opportunity Assessments</b> mean more proposals, sooner, with better odds. Synthetic data makes custom-app demos fast.</p></div></div><div class="tk-bar"><svg width="32" height="32" viewBox="0 0 34 34" aria-hidden="true"><path d="M20.40 8.13 A9.5 9.5 0 0 1 26.49 16.50 M22.98 24.38 A9.5 9.5 0 0 1 12.69 25.46 M7.62 18.49 A9.5 9.5 0 0 1 11.83 9.03" fill="none" stroke="#0A2A43" stroke-width="2.2" stroke-linecap="round"/><path d="M26.62 19.10 L28.27 16.11 L24.67 16.30 Z M10.37 24.28 L12.14 27.20 L13.77 24.00 Z M14.01 7.62 L10.59 7.69 L12.55 10.71 Z" fill="#0A2A43"/><circle cx="17.00" cy="7.50" r="2.7" fill="#0A2A43"/><circle cx="25.23" cy="21.75" r="2.7" fill="#0A2A43"/><circle cx="8.77" cy="21.75" r="2.7" fill="#0A2A43"/></svg><p>Every track lifts revenue and margin</p></div></div>
 
-<svg width="32" height="32" viewBox="0 0 32 32" aria-label="Next stage" style="position:absolute;left:400px;top:450px;transform:translate(0, -15px)"><circle cx="16" cy="16" r="15" fill="#FFFFFF" stroke="#B5D9F0" stroke-width="2"/><path d="M13.5 10 L19.5 16 L13.5 22" fill="none" stroke="#1E7FB8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><svg width="32" height="32" viewBox="0 0 32 32" aria-label="Next stage" style="position:absolute;left:828px;top:450px;transform:translate(0, -15px)"><circle cx="16" cy="16" r="15" fill="#FFFFFF" stroke="#B5D9F0" stroke-width="2"/><path d="M13.5 10 L19.5 16 L13.5 22" fill="none" stroke="#1E7FB8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<svg width="32" height="32" viewBox="0 0 32 32" aria-label="Next stage" style="position:absolute;left:400px;top:359px"><circle cx="16" cy="16" r="15" fill="#FFFFFF" stroke="#B5D9F0" stroke-width="2"/><path d="M13.5 10 L19.5 16 L13.5 22" fill="none" stroke="#1E7FB8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><svg width="32" height="32" viewBox="0 0 32 32" aria-label="Next stage" style="position:absolute;left:828px;top:359px"><circle cx="16" cy="16" r="15" fill="#FFFFFF" stroke="#B5D9F0" stroke-width="2"/><path d="M13.5 10 L19.5 16 L13.5 22" fill="none" stroke="#1E7FB8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
 </div>
-<p class="fn" style="left:128px; bottom:56px; width:1664px">RCM: Revenue Cycle Management</p>
+<p class="pn"></p>
 
 </section>
 </div></div>
@@ -461,7 +546,7 @@ section.lt { background: #FFFFFF; }
 <div class="xv-bar" id="xv-bar">
   <a class="xv-home" href="../" title="Home"><svg viewBox="0 0 24 24"><path d="M3.5 11 12 4l8.5 7"/><path d="M6 9.5V20h4.5v-5.5h3V20H18V9.5"/></svg>Home</a>
   <button class="xv-nav" id="xv-prev" title="Previous (&#8592;)" aria-label="Previous slide"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button>
-  <span class="xv-count xv-nav" id="xv-count" aria-live="polite">1 / 4</span>
+  <span class="xv-count xv-nav" id="xv-count" aria-live="polite">1 / 5</span>
   <button class="xv-nav" id="xv-next" title="Next (&#8594;)" aria-label="Next slide"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button>
   <button id="xv-list" title="Switch view"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="6" rx="1.5"/><rect x="4" y="14" width="16" height="6" rx="1.5"/></svg><span id="xv-listlbl">All slides</span></button>
   <button class="xv-nav" id="xv-full" title="Full screen (F)" aria-label="Full screen"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
@@ -485,11 +570,18 @@ section.lt { background: #FFFFFF; }
     count.textContent=(i+1)+' / '+N;
     if(!fromHash){ try{ history.replaceState(null,'','#'+(i+1)); }catch(e){} }
   }
+  // the slide being read in list view: the topmost one that is at least half on screen
+  function inView(){
+    for(var k=0;k<N;k++){ var r=wraps[k].getBoundingClientRect(); if(r.top+r.height/2>=0) return k; }
+    return N-1;
+  }
+  var seen=0;
   function setList(on){
+    if(!on && body.classList.contains('xv-list')) i=seen;
     body.classList.toggle('xv-list', on);
     listLbl.textContent = on ? 'One slide' : 'All slides';
     fit();
-    if(on){ wraps[i].scrollIntoView({block:'start'}); } else { show(i); }
+    if(on){ seen=i; wraps[i].scrollIntoView({block:'start'}); } else { show(i); }
   }
   function next(){ show(i+1); } function prev(){ show(i-1); }
   document.getElementById('xv-prev').onclick=function(e){ e.stopPropagation(); prev(); };
@@ -505,12 +597,12 @@ section.lt { background: #FFFFFF; }
     if(e.metaKey||e.ctrlKey||e.altKey) return;
     var k=e.key;
     if((k===' '||k==='Enter') && e.target.closest && e.target.closest('a,button,input,textarea,select')) return;
+    wake();
     if(body.classList.contains('xv-list')){ if(k==='Escape'){ setList(false); } return; }
     if(k==='ArrowRight'||k==='PageDown'||k===' '||k==='Enter'){ e.preventDefault(); next(); }
     else if(k==='ArrowLeft'||k==='PageUp'||k==='Backspace'){ e.preventDefault(); prev(); }
     else if(k==='Home'){ show(0); } else if(k==='End'){ show(N-1); }
     else if(k==='f'||k==='F'){ document.getElementById('xv-full').click(); }
-    wake();
   });
   document.querySelector('.xv-deck').addEventListener('click', function(e){
     if(body.classList.contains('xv-list')) return;
@@ -522,13 +614,20 @@ section.lt { background: #FFFFFF; }
   document.addEventListener('touchend', function(e){
     if(x0===null || body.classList.contains('xv-list')) return;
     var dx=e.changedTouches[0].clientX-x0, dy=e.changedTouches[0].clientY-y0; x0=null;
-    if(Math.abs(dx)>40 && Math.abs(dx)>Math.abs(dy)){ e.preventDefault(); if(dx<0) next(); else prev(); }
+    if(Math.abs(dx)>40 && Math.abs(dx)>Math.abs(dy)){ if(e.cancelable) e.preventDefault(); if(dx<0) next(); else prev(); }
   });
   var t=null; function wake(){ bar.classList.remove('xv-idle'); clearTimeout(t); t=setTimeout(function(){ bar.classList.add('xv-idle'); }, 2500); }
-  document.addEventListener('mousemove', wake); document.addEventListener('touchstart', wake, {passive:true}); window.addEventListener('scroll', wake, {passive:true});
+  document.addEventListener('mousemove', wake); bar.addEventListener('focusin', wake);
+  window.addEventListener('scroll', function(){ if(body.classList.contains('xv-list')) seen=inView(); }, {passive:true});
+  document.addEventListener('touchstart', wake, {passive:true}); window.addEventListener('scroll', wake, {passive:true});
   window.addEventListener('resize', function(){ if(!userChoseMode){ var want=phoneUpright(); if(want!==body.classList.contains('xv-list')) setList(want); } fit(); });
-  window.addEventListener('hashchange', function(){ var n=parseInt(location.hash.slice(1),10); if(n) show(n-1, true); });
-  var start=parseInt(location.hash.slice(1),10); show(start ? start-1 : 0, true);
+  function fromHash(){
+    var h=location.hash.slice(1); if(!h) return;
+    var n=parseInt(h,10), ok=String(n)===h && n>=1 && n<=N;
+    show(isNaN(n) ? 0 : n-1, ok);
+  }
+  window.addEventListener('hashchange', fromHash);
+  if(location.hash){ fromHash(); } else { show(0, true); }
   if(phoneUpright()) setList(true); else fit();
   wake();
 })();
