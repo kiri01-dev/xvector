@@ -8,7 +8,8 @@ Usage:
 
 The page has the same viewer as the Introduction and Technology pages: arrow keys,
 click or swipe to move, "All slides" list view (default on phones held upright),
-full screen, #N deep links, and print to PDF at 1920x1080. Speaker notes are left out.
+full screen, #N deep links, and print to PDF at 1920x1080. Speaker notes are left out, and
+<x-icon> icons are swapped for xVector's own line icons (see ICONS).
 """
 
 from __future__ import annotations
@@ -148,10 +149,54 @@ BAR_HTML = """<div class="bar" id="bar">
   <button class="nav" id="full" title="Full screen (F)" aria-label="Full screen"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
 </div>"""
 
+# <x-icon> draws from claude.ai's own icon font, which must not be copied onto a public site.
+# These are xVector's own line icons (24x24, stroke 2) that stand in for it, by icon name.
+ICONS = {
+    "Activity": '<path d="M3 12h4l3-8 4 16 3-8h4"/>',
+    "Book": '<path d="M12 6.5C10 5 7 4.5 3 4.5v14c4 0 7 .5 9 2 2-1.5 5-2 9-2v-14c-4 0-7 .5-9 2z"/><path d="M12 6.5v14"/>',
+    "Chart": '<path d="M4 4v16h16"/><path d="M8.5 16v-5"/><path d="M13 16V8"/><path d="M17.5 16v-3"/>',
+    "Database": '<ellipse cx="12" cy="5.5" rx="8" ry="3"/><path d="M4 5.5v13c0 1.7 3.6 3 8 3s8-1.3 8-3v-13"/>'
+    '<path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/>',
+    "Home": '<path d="M3.5 11 12 4l8.5 7"/><path d="M6 9.5V20h12V9.5"/><path d="M10 20v-5.5h4V20"/>',
+    "Lightbulb": '<path d="M9.5 18h5"/><path d="M10.5 21h3"/>'
+    '<path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.3 1 2.1h5c0-.8.4-1.6 1-2.1A6 6 0 0 0 12 3z"/>',
+    "Link": '<path d="M10 14a4 4 0 0 0 5.7 0l3-3A4 4 0 0 0 13 5.3l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>',
+    "Lock": '<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7.5a4 4 0 0 1 8 0V11"/>',
+    "Search": '<circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/>',
+    "Settings": '<path d="M19.3 10.5 21.5 10.8 21.5 13.2 19.3 13.5 18.2 16.1 19.6 17.9 17.9 19.6 16.1 18.2 13.5 19.3 13.2 21.5 '
+    '10.8 21.5 10.5 19.3 7.9 18.2 6.1 19.6 4.4 17.9 5.8 16.1 4.7 13.5 2.5 13.2 2.5 10.8 4.7 10.5 5.8 7.9 4.4 6.1 6.1 4.4 '
+    '7.9 5.8 10.5 4.7 10.8 2.5 13.2 2.5 13.5 4.7 16.1 5.8 17.9 4.4 19.6 6.1 18.2 7.9Z"/><circle cx="12" cy="12" r="3"/>',
+    "Tool": '<path d="M14.5 3.5a5 5 0 0 0-4.3 7.2L3.8 17.1a2.2 2.2 0 0 0 3.1 3.1l6.4-6.4a5 5 0 0 0 7.2-4.3l-3 1.5-2.5-1-1-2.5z"/>',
+    "Users": '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20v-.5A5.5 5.5 0 0 1 8 14h2a5.5 5.5 0 0 1 5.5 5.5v.5"/>'
+    '<path d="M15.5 4.7a3.5 3.5 0 0 1 0 6.6"/><path d="M18 14.2a5.5 5.5 0 0 1 3.5 5.1v.7"/>',
+    "Verified": '<path d="M12 3 19.5 6v6c0 4.3-3.2 8.1-7.5 9-4.3-.9-7.5-4.7-7.5-9V6z"/><path d="m8.5 12 2.5 2.5 4.5-5"/>',
+}
+ICON_RE = re.compile(r"<x-icon\b([^>]*?)/?>(?:\s*</x-icon>)?", re.I)
+ATTR_RE = re.compile(r'\b(name|class|style)\s*=\s*"([^"]*)"', re.I)
+
+
+def swap_icons(sid: str, body: str, warnings: list[str]) -> str:
+    def repl(m: re.Match) -> str:
+        attrs = {k.lower(): v for k, v in ATTR_RE.findall(m.group(1))}
+        name = attrs.get("name", "")
+        if name not in ICONS:
+            warnings.append(f"{sid}: no stand-in for icon {name!r}; left out")
+            return ""
+        extra = "".join(
+            f' {k}="{html.escape(html.unescape(attrs[k]), quote=True)}"' for k in ("class", "style") if k in attrs
+        )
+        return (
+            f'<svg{extra} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" '
+            f'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{ICONS[name]}</svg>'
+        )
+
+    return ICON_RE.sub(repl, body)
+
+
 ASIDE_RE = re.compile(r"<aside\b.*?</aside>", re.S | re.I)
 SECTION_OPEN_RE = re.compile(r"<section\b[^>]*>", re.I)
 HIDDEN_RE = re.compile(r"\shidden(\s|=|>|/)", re.I)
-H1_RE = re.compile(r"<h1\b[^>]*>(.*?)</h1>", re.S | re.I)
+HEAD_RE = re.compile(r"<(h[12])\b[^>]*>(.*?)</\1>", re.S | re.I)
 TAG_RE = re.compile(r"<[^>]+>")
 
 
@@ -160,10 +205,10 @@ class ExportError(Exception):
 
 
 def slide_label(slide_html: str, fallback: str) -> str:
-    m = H1_RE.search(slide_html)
+    m = HEAD_RE.search(slide_html)
     if not m:
         return fallback
-    text = html.unescape(TAG_RE.sub(" ", m.group(1)))
+    text = html.unescape(TAG_RE.sub(" ", m.group(2)))
     text = " ".join(text.split())
     return text or fallback
 
@@ -203,9 +248,9 @@ def load_slides(project: Path) -> tuple[dict, list[tuple[str, str]], list[str]]:
             raise ExportError(f"{sid}: contains a <script>; refusing to publish it")
         if "/_blob/" in raw:
             warnings.append(f"{sid}: uses an uploaded picture (/_blob/) that will not load outside claude.ai")
-        if re.search(r"<x-(icon|shape|connector|embed)\b", raw, re.I):
-            warnings.append(f"{sid}: uses a Slides-only element (<x-icon>, <x-shape>, ...) that this export does not draw")
-        body = ASIDE_RE.sub("", raw)
+        if re.search(r"<x-(shape|connector|embed)\b", raw, re.I):
+            warnings.append(f"{sid}: uses a Slides-only element (<x-shape>, <x-connector>, <x-embed>) that this export does not draw")
+        body = swap_icons(sid, ASIDE_RE.sub("", raw), warnings)
         slides.append((sid, body))
     if not slides:
         raise ExportError("No visible slides")

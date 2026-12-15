@@ -15,7 +15,7 @@ The old address, `kiri01-dev.github.io/xv-sales-decks/`, is a separate repo that
 | `index.html` | Landing page: three cards (Introduction, Vision, Technology) |
 | `introduction/` | Introduction deck (from the claude.ai deck "xVector Sales Deck v2.0") |
 | `vision/` | Vision deck, exported from the Slides deck "xVector vision: the agentic enterprise, built bottom-up" |
-| `technology/` | Technology deck (v1 export from 14 Dec 2026; the final version is still in progress) |
+| `technology/` | Technology deck, exported from the Slides deck "Enabling an agentic enterprise" (version 1797309884-0cbe, 14 Dec 2026) |
 | `assets/thumbs/` | Card covers, one per deck (960x540 WebP) |
 | `assets/og.jpg` | Link-preview image (1200x630) |
 | `archive/introduction-2026-07.html` | The July version of the introduction deck |
@@ -30,8 +30,9 @@ Edit, then commit and push to `main`. GitHub Pages rebuilds from the root of tha
 
 - **Re-export a Slides deck:** save the deck's `project/deck.json`, `project/deck.css` and `project/slides/*.html`, then run
   `python tools/export_slides.py <path-to-project> vision/index.html --title "xVector Labs – Vision"`.
-  It warns about anything it cannot draw outside claude.ai (uploaded pictures, `<x-icon>` and other Slides-only shapes) and leaves speaker notes out.
-- **Publish the final Technology deck:** put its export in `technology/index.html`. The current Slides version uses `<x-icon>`, which the exporter does not draw yet.
+  It swaps each `<x-icon>` for one of xVector's own line icons (claude.ai's icon font must not be copied onto a public site), warns about anything else it cannot draw outside claude.ai (uploaded pictures, `<x-shape>` and other Slides-only shapes) and leaves speaker notes out. A new icon name needs a drawing added to `ICONS` in the script.
+- **Update the Technology deck:** save the Slides source to `0_DECKS/1_Technology (IT) Decks/Enabling an agentic enterprise - source`, then run
+  `python tools/export_slides.py "../../1_Technology (IT) Decks/Enabling an agentic enterprise - source" technology/index.html --title "xVector Labs – Technology"`.
 - **Customer-facing copy:** the landing page is shown to customers, so it names no audiences, slide counts, drafts or the word "sales".
 - **Thumbnails:** if a deck's first slides change, recapture `assets/thumbs/<deck>-1.webp` and `assets/og.jpg`.
 
