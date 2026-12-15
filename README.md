@@ -15,7 +15,7 @@ The old address, `kiri01-dev.github.io/xv-sales-decks/`, is a separate repo that
 | `index.html` | Landing page: three cards (Introduction, Vision, Technology) |
 | `introduction/` | Introduction deck (from the claude.ai deck "xVector Sales Deck v2.0") |
 | `vision/` | Vision deck, exported from the Slides deck "xVector vision: the agentic enterprise, built bottom-up" |
-| `technology/` | Technology deck, exported from the Slides deck "Enabling an agentic enterprise" (version 1797309884-0cbe, 14 Dec 2026) |
+| `technology/` | Technology deck, exported from the Slides deck "Enabling an agentic enterprise" (version 1797311392-a173, 14 Dec 2026) |
 | `assets/thumbs/` | Card covers, one per deck (960x540 WebP) |
 | `assets/og.jpg` | Link-preview image (1200x630) |
 | `archive/introduction-2026-07.html` | The July version of the introduction deck |
