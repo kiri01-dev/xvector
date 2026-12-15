@@ -29,80 +29,81 @@ html,body{margin:0;padding:0;height:100%;background:#000}
 body{overflow:hidden;-webkit-tap-highlight-color:transparent}
 
 /* every slide is authored at 1920x1080 and scaled by --s */
-.deck{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;counter-reset:page}
-.wrap{position:absolute;width:calc(1920px * var(--s));height:calc(1080px * var(--s));overflow:hidden;
+.xv-deck{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;counter-reset:page}
+.xv-wrap{position:absolute;width:calc(1920px * var(--s));height:calc(1080px * var(--s));overflow:hidden;
       visibility:hidden;opacity:0;box-shadow:0 0 0 1.5px rgba(255,255,255,.12)}
-.wrap.on{visibility:visible;opacity:1}
-.box{position:absolute;left:0;top:0;width:1920px;height:1080px;transform:scale(var(--s));transform-origin:0 0}
-.box>section{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;
+.xv-wrap.xv-on{visibility:visible;opacity:1}
+.xv-box{position:absolute;left:0;top:0;width:1920px;height:1080px;transform:scale(var(--s));transform-origin:0 0}
+.xv-box>section{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;
      box-sizing:border-box!important;overflow:hidden;font-size:32px;font-weight:400}
 
 /* Slides tag defaults: h1-h3 and p have set sizes and no margins */
-:where(.box) h1{font-size:96px;font-weight:600;margin:0}
-:where(.box) h2{font-size:64px;font-weight:600;margin:0}
-:where(.box) h3{font-size:44px;font-weight:600;margin:0}
-:where(.box) p{margin:0}
+:where(.xv-box) h1{font-size:96px;font-weight:600;margin:0}
+:where(.xv-box) h2{font-size:64px;font-weight:600;margin:0}
+:where(.xv-box) h3{font-size:44px;font-weight:600;margin:0}
+:where(.xv-box) p{margin:0}
 
 /* list view: every slide stacked, page scrolls (default on phones held upright) */
-body.list{overflow:auto;background:#0b1118}
-body.list .deck{position:static;display:flex;flex-direction:column;align-items:center;gap:14px;padding:14px 0 84px}
-body.list .wrap{position:relative;visibility:visible;opacity:1;flex:none}
+body.xv-list{overflow:auto;background:#0b1118}
+body.xv-list .xv-deck{position:static;display:flex;flex-direction:column;align-items:center;gap:14px;padding:14px 0 84px}
+body.xv-list .xv-wrap{position:relative;visibility:visible;opacity:1;flex:none}
 
 /* controls */
-.bar{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);display:flex;align-items:center;gap:2px;padding:4px;
+.xv-bar{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);display:flex;align-items:center;gap:2px;padding:4px;
      background:rgba(0,0,0,.78);color:#fff;border-radius:999px;font:13px/1 -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;
      font-variant-numeric:tabular-nums;z-index:10;user-select:none;transition:opacity .25s}
-.bar.idle{opacity:0;pointer-events:none}
-.bar button,.bar a{appearance:none;border:0;background:transparent;color:inherit;font:inherit;height:32px;min-width:32px;padding:0 10px;
+.xv-bar.xv-idle{opacity:0;pointer-events:none}
+.xv-bar:focus-within{opacity:1;pointer-events:auto}
+.xv-bar button,.xv-bar a{appearance:none;border:0;background:transparent;color:inherit;font:inherit;height:32px;min-width:32px;padding:0 10px;
      border-radius:999px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;text-decoration:none;box-sizing:border-box}
-.bar button:hover,.bar a:hover{background:rgba(255,255,255,.14);color:#fff}
-.bar .count{padding:0 8px;min-width:58px;text-align:center;opacity:.9}
-.bar svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-body.list .bar .nav{display:none}
+.xv-bar button:hover,.xv-bar a:hover{background:rgba(255,255,255,.14);color:#fff}
+.xv-bar .xv-count{padding:0 8px;min-width:58px;text-align:center;opacity:.9}
+.xv-bar svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+body.xv-list .xv-bar .xv-nav{display:none}
 
 /* print or save as PDF: one slide per page at full size */
 @page{size:1920px 1080px;margin:0}
 @media print{
   html,body{height:auto;overflow:visible;background:none}
-  .bar{display:none!important}
-  .deck{position:static;display:block}
-  .wrap{position:relative;visibility:visible!important;opacity:1!important;width:1920px!important;height:1080px!important;
+  .xv-bar{display:none!important}
+  .xv-deck{position:static;display:block}
+  .xv-wrap{position:relative;visibility:visible!important;opacity:1!important;width:1920px!important;height:1080px!important;
         box-shadow:none;break-after:page;page-break-after:always;break-inside:avoid}
-  .wrap:last-child{break-after:auto;page-break-after:auto}
-  .box{transform:none!important}
+  .xv-wrap:last-child{break-after:auto;page-break-after:auto}
+  .xv-box{transform:none!important}
 }
 """
 
 VIEWER_JS = """
 (function(){
-  var W=1920,H=1080, wraps=[].slice.call(document.querySelectorAll('.wrap')), N=wraps.length, i=0;
-  var body=document.body, count=document.getElementById('count'), bar=document.getElementById('bar');
-  var listBtn=document.getElementById('list'), listLbl=document.getElementById('listlbl');
+  var W=1920,H=1080, wraps=[].slice.call(document.querySelectorAll('.xv-wrap')), N=wraps.length, i=0;
+  var body=document.body, count=document.getElementById('xv-count'), bar=document.getElementById('xv-bar');
+  var listBtn=document.getElementById('xv-list'), listLbl=document.getElementById('xv-listlbl');
   var userChoseMode=false;
   function phoneUpright(){ return window.innerWidth<820 && window.innerHeight>window.innerWidth; }
   function fit(){
     var s;
-    if(body.classList.contains('list')){ s=Math.min(window.innerWidth-16, 1200)/W; }
+    if(body.classList.contains('xv-list')){ s=Math.min(window.innerWidth-16, 1200)/W; }
     else { s=Math.min(window.innerWidth/W, window.innerHeight/H); }
     document.documentElement.style.setProperty('--s', s);
   }
   function show(n, fromHash){
     i=Math.max(0, Math.min(N-1, n));
-    wraps.forEach(function(w,k){ w.classList.toggle('on', k===i); });
+    wraps.forEach(function(w,k){ w.classList.toggle('xv-on', k===i); });
     count.textContent=(i+1)+' / '+N;
     if(!fromHash){ try{ history.replaceState(null,'','#'+(i+1)); }catch(e){} }
   }
   function setList(on){
-    body.classList.toggle('list', on);
+    body.classList.toggle('xv-list', on);
     listLbl.textContent = on ? 'One slide' : 'All slides';
     fit();
     if(on){ wraps[i].scrollIntoView({block:'start'}); } else { show(i); }
   }
   function next(){ show(i+1); } function prev(){ show(i-1); }
-  document.getElementById('prev').onclick=function(e){ e.stopPropagation(); prev(); };
-  document.getElementById('next').onclick=function(e){ e.stopPropagation(); next(); };
-  listBtn.onclick=function(e){ e.stopPropagation(); userChoseMode=true; setList(!body.classList.contains('list')); };
-  document.getElementById('full').onclick=function(e){
+  document.getElementById('xv-prev').onclick=function(e){ e.stopPropagation(); prev(); };
+  document.getElementById('xv-next').onclick=function(e){ e.stopPropagation(); next(); };
+  listBtn.onclick=function(e){ e.stopPropagation(); userChoseMode=true; setList(!body.classList.contains('xv-list')); };
+  document.getElementById('xv-full').onclick=function(e){
     e.stopPropagation();
     var d=document, el=d.documentElement;
     if(d.fullscreenElement||d.webkitFullscreenElement){ (d.exitFullscreen||d.webkitExitFullscreen).call(d); }
@@ -111,28 +112,29 @@ VIEWER_JS = """
   document.addEventListener('keydown', function(e){
     if(e.metaKey||e.ctrlKey||e.altKey) return;
     var k=e.key;
-    if(body.classList.contains('list')){ if(k==='Escape'){ setList(false); } return; }
+    if((k===' '||k==='Enter') && e.target.closest && e.target.closest('a,button,input,textarea,select')) return;
+    if(body.classList.contains('xv-list')){ if(k==='Escape'){ setList(false); } return; }
     if(k==='ArrowRight'||k==='PageDown'||k===' '||k==='Enter'){ e.preventDefault(); next(); }
     else if(k==='ArrowLeft'||k==='PageUp'||k==='Backspace'){ e.preventDefault(); prev(); }
     else if(k==='Home'){ show(0); } else if(k==='End'){ show(N-1); }
-    else if(k==='f'||k==='F'){ document.getElementById('full').click(); }
+    else if(k==='f'||k==='F'){ document.getElementById('xv-full').click(); }
     wake();
   });
-  document.querySelector('.deck').addEventListener('click', function(e){
-    if(body.classList.contains('list')) return;
+  document.querySelector('.xv-deck').addEventListener('click', function(e){
+    if(body.classList.contains('xv-list')) return;
     if(e.target.closest('a')) return;
     if(e.clientX > window.innerWidth*0.35) next(); else prev();
   });
   var x0=null, y0=null;
   document.addEventListener('touchstart', function(e){ if(e.touches.length===1){ x0=e.touches[0].clientX; y0=e.touches[0].clientY; } }, {passive:true});
   document.addEventListener('touchend', function(e){
-    if(x0===null || body.classList.contains('list')) return;
+    if(x0===null || body.classList.contains('xv-list')) return;
     var dx=e.changedTouches[0].clientX-x0, dy=e.changedTouches[0].clientY-y0; x0=null;
     if(Math.abs(dx)>40 && Math.abs(dx)>Math.abs(dy)){ e.preventDefault(); if(dx<0) next(); else prev(); }
   });
-  var t=null; function wake(){ bar.classList.remove('idle'); clearTimeout(t); t=setTimeout(function(){ bar.classList.add('idle'); }, 2500); }
+  var t=null; function wake(){ bar.classList.remove('xv-idle'); clearTimeout(t); t=setTimeout(function(){ bar.classList.add('xv-idle'); }, 2500); }
   document.addEventListener('mousemove', wake); document.addEventListener('touchstart', wake, {passive:true}); window.addEventListener('scroll', wake, {passive:true});
-  window.addEventListener('resize', function(){ if(!userChoseMode){ var want=phoneUpright(); if(want!==body.classList.contains('list')) setList(want); } fit(); });
+  window.addEventListener('resize', function(){ if(!userChoseMode){ var want=phoneUpright(); if(want!==body.classList.contains('xv-list')) setList(want); } fit(); });
   window.addEventListener('hashchange', function(){ var n=parseInt(location.hash.slice(1),10); if(n) show(n-1, true); });
   var start=parseInt(location.hash.slice(1),10); show(start ? start-1 : 0, true);
   if(phoneUpright()) setList(true); else fit();
@@ -140,13 +142,13 @@ VIEWER_JS = """
 })();
 """
 
-BAR_HTML = """<div class="bar" id="bar">
-  <a class="home" href="{home}" title="Home"><svg viewBox="0 0 24 24"><path d="M3.5 11 12 4l8.5 7"/><path d="M6 9.5V20h4.5v-5.5h3V20H18V9.5"/></svg>Home</a>
-  <button class="nav" id="prev" title="Previous (&#8592;)" aria-label="Previous slide"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button>
-  <span class="count nav" id="count" aria-live="polite">1 / {n}</span>
-  <button class="nav" id="next" title="Next (&#8594;)" aria-label="Next slide"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button>
-  <button id="list" title="Switch view"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="6" rx="1.5"/><rect x="4" y="14" width="16" height="6" rx="1.5"/></svg><span id="listlbl">All slides</span></button>
-  <button class="nav" id="full" title="Full screen (F)" aria-label="Full screen"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+BAR_HTML = """<div class="xv-bar" id="xv-bar">
+  <a class="xv-home" href="{home}" title="Home"><svg viewBox="0 0 24 24"><path d="M3.5 11 12 4l8.5 7"/><path d="M6 9.5V20h4.5v-5.5h3V20H18V9.5"/></svg>Home</a>
+  <button class="xv-nav" id="xv-prev" title="Previous (&#8592;)" aria-label="Previous slide"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button>
+  <span class="xv-count xv-nav" id="xv-count" aria-live="polite">1 / {n}</span>
+  <button class="xv-nav" id="xv-next" title="Next (&#8594;)" aria-label="Next slide"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button>
+  <button id="xv-list" title="Switch view"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="6" rx="1.5"/><rect x="4" y="14" width="16" height="6" rx="1.5"/></svg><span id="xv-listlbl">All slides</span></button>
+  <button class="xv-nav" id="xv-full" title="Full screen (F)" aria-label="Full screen"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
 </div>"""
 
 # <x-icon> draws from claude.ai's own icon font, which must not be copied onto a public site.
@@ -198,6 +200,8 @@ SECTION_OPEN_RE = re.compile(r"<section\b[^>]*>", re.I)
 HIDDEN_RE = re.compile(r"\shidden(\s|=|>|/)", re.I)
 HEAD_RE = re.compile(r"<(h[12])\b[^>]*>(.*?)</\1>", re.S | re.I)
 TAG_RE = re.compile(r"<[^>]+>")
+SECTION_ID_RE = re.compile(r'(<section\b[^>]*?\bid=")[^"]*(")', re.I)
+CSS_COMMENT_RE = re.compile(r"/\*.*?\*/", re.S)
 
 
 class ExportError(Exception):
@@ -275,8 +279,10 @@ def build_page(deck: dict, css: str, slides: list[tuple[str, str]], title: str, 
     wraps = []
     for k, (sid, body) in enumerate(slides):
         label = html.escape(f"{k + 1} of {n}: {slide_label(body, sid)}", quote=True)
+        # Slide ids are the author's working names; the public page numbers them instead.
+        body = SECTION_ID_RE.sub(rf"\g<1>slide-{k + 1}\g<2>", body, count=1)
         wraps.append(
-            f'<div class="wrap" data-i="{k}" aria-roledescription="slide" aria-label="{label}"><div class="box">\n'
+            f'<div class="xv-wrap" data-i="{k}" aria-roledescription="slide" aria-label="{label}"><div class="xv-box">\n'
             f"{body}\n</div></div>"
         )
 
@@ -296,7 +302,7 @@ def build_page(deck: dict, css: str, slides: list[tuple[str, str]], title: str, 
 </style>
 </head>
 <body>
-<main class="deck" aria-roledescription="carousel" aria-label="{esc_title}">
+<main class="xv-deck" aria-roledescription="carousel" aria-label="{esc_title}">
 {chr(10).join(wraps)}
 </main>
 {BAR_HTML.format(home=html.escape(home, quote=True), n=n)}
@@ -318,6 +324,7 @@ def main() -> int:
         deck, slides, warnings = load_slides(args.project)
         css_path = args.project / "deck.css"
         css = css_path.read_text(encoding="utf-8") if css_path.is_file() else ""
+        css = CSS_COMMENT_RE.sub("", css)  # authors' notes stay out of the public page
         if "</style" in css.lower():
             raise ExportError("deck.css contains '</style'; refusing to inline it")
         title = args.title or deck.get("title") or "Deck"

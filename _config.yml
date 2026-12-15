@@ -1,0 +1,4 @@
+# GitHub Pages: serve the decks only, not the notes or tools
+exclude:
+  - README.md
+  - tools

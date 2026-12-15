@@ -14,56 +14,57 @@ html,body{margin:0;padding:0;height:100%;background:#000}
 body{overflow:hidden;-webkit-tap-highlight-color:transparent}
 
 /* every slide is authored at 1920x1080 and scaled by --s */
-.deck{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;counter-reset:page}
-.wrap{position:absolute;width:calc(1920px * var(--s));height:calc(1080px * var(--s));overflow:hidden;
+.xv-deck{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;counter-reset:page}
+.xv-wrap{position:absolute;width:calc(1920px * var(--s));height:calc(1080px * var(--s));overflow:hidden;
       visibility:hidden;opacity:0;box-shadow:0 0 0 1.5px rgba(255,255,255,.12)}
-.wrap.on{visibility:visible;opacity:1}
-.box{position:absolute;left:0;top:0;width:1920px;height:1080px;transform:scale(var(--s));transform-origin:0 0}
-.box>section{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;
+.xv-wrap.xv-on{visibility:visible;opacity:1}
+.xv-box{position:absolute;left:0;top:0;width:1920px;height:1080px;transform:scale(var(--s));transform-origin:0 0}
+.xv-box>section{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;
      box-sizing:border-box!important;overflow:hidden;font-size:32px;font-weight:400}
 
 /* Slides tag defaults: h1-h3 and p have set sizes and no margins */
-:where(.box) h1{font-size:96px;font-weight:600;margin:0}
-:where(.box) h2{font-size:64px;font-weight:600;margin:0}
-:where(.box) h3{font-size:44px;font-weight:600;margin:0}
-:where(.box) p{margin:0}
+:where(.xv-box) h1{font-size:96px;font-weight:600;margin:0}
+:where(.xv-box) h2{font-size:64px;font-weight:600;margin:0}
+:where(.xv-box) h3{font-size:44px;font-weight:600;margin:0}
+:where(.xv-box) p{margin:0}
 
 /* list view: every slide stacked, page scrolls (default on phones held upright) */
-body.list{overflow:auto;background:#0b1118}
-body.list .deck{position:static;display:flex;flex-direction:column;align-items:center;gap:14px;padding:14px 0 84px}
-body.list .wrap{position:relative;visibility:visible;opacity:1;flex:none}
+body.xv-list{overflow:auto;background:#0b1118}
+body.xv-list .xv-deck{position:static;display:flex;flex-direction:column;align-items:center;gap:14px;padding:14px 0 84px}
+body.xv-list .xv-wrap{position:relative;visibility:visible;opacity:1;flex:none}
 
 /* controls */
-.bar{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);display:flex;align-items:center;gap:2px;padding:4px;
+.xv-bar{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);display:flex;align-items:center;gap:2px;padding:4px;
      background:rgba(0,0,0,.78);color:#fff;border-radius:999px;font:13px/1 -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;
      font-variant-numeric:tabular-nums;z-index:10;user-select:none;transition:opacity .25s}
-.bar.idle{opacity:0;pointer-events:none}
-.bar button,.bar a{appearance:none;border:0;background:transparent;color:inherit;font:inherit;height:32px;min-width:32px;padding:0 10px;
+.xv-bar.xv-idle{opacity:0;pointer-events:none}
+.xv-bar:focus-within{opacity:1;pointer-events:auto}
+.xv-bar button,.xv-bar a{appearance:none;border:0;background:transparent;color:inherit;font:inherit;height:32px;min-width:32px;padding:0 10px;
      border-radius:999px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;text-decoration:none;box-sizing:border-box}
-.bar button:hover,.bar a:hover{background:rgba(255,255,255,.14);color:#fff}
-.bar .count{padding:0 8px;min-width:58px;text-align:center;opacity:.9}
-.bar svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-body.list .bar .nav{display:none}
+.xv-bar button:hover,.xv-bar a:hover{background:rgba(255,255,255,.14);color:#fff}
+.xv-bar .xv-count{padding:0 8px;min-width:58px;text-align:center;opacity:.9}
+.xv-bar svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+body.xv-list .xv-bar .xv-nav{display:none}
 
 /* print or save as PDF: one slide per page at full size */
 @page{size:1920px 1080px;margin:0}
 @media print{
   html,body{height:auto;overflow:visible;background:none}
-  .bar{display:none!important}
-  .deck{position:static;display:block}
-  .wrap{position:relative;visibility:visible!important;opacity:1!important;width:1920px!important;height:1080px!important;
+  .xv-bar{display:none!important}
+  .xv-deck{position:static;display:block}
+  .xv-wrap{position:relative;visibility:visible!important;opacity:1!important;width:1920px!important;height:1080px!important;
         box-shadow:none;break-after:page;page-break-after:always;break-inside:avoid}
-  .wrap:last-child{break-after:auto;page-break-after:auto}
-  .box{transform:none!important}
+  .xv-wrap:last-child{break-after:auto;page-break-after:auto}
+  .xv-box{transform:none!important}
 }
 
 /* deck styles, as in the Slides deck */
-/* Technology deck: the Sales v2 look (Instrument Sans, navy #0A2A43, blue #1E7FB8) */
+
 body { font-family: 'Instrument Sans', Arial, sans-serif; color: #0A2A43; }
 section { counter-increment: page; background: #FFFFFF; color: #0A2A43; padding: 128px 128px 160px; display: flex; flex-direction: column; }
 section.dk { background: #0A2A43; color: #FFFFFF; }
 
-/* Heading block */
+
 .k { font-size: 28px; line-height: 1.2; font-weight: 600; color: #1E7FB8; margin: 0 0 16px 0; }
 .dk .k { color: #8FD0F0; }
 .h { font-size: 72px; line-height: 1.08; font-weight: 600; letter-spacing: -0.025em; color: #0A2A43; margin: 0; }
@@ -72,14 +73,14 @@ section.dk { background: #0A2A43; color: #FFFFFF; }
 .dk .sub { color: #C9D3DC; }
 .fill { flex: 1; display: flex; flex-direction: column; justify-content: center; }
 
-/* Footer band: source on the left, page number on the right */
+
 .src { position: absolute; left: 128px; bottom: 64px; width: 1440px; font-size: 24px; line-height: 1.2; color: #5B6B78; margin: 0; }
 .dk .src { color: #9FB0BF; }
 .pn { position: absolute; left: 1672px; bottom: 64px; width: 120px; text-align: right; font-size: 24px; line-height: 1.2; color: #5B6B78; margin: 0; }
 .pn::after { content: counter(page); }
 .dk .pn { color: #9FB0BF; }
 
-/* Cards and text */
+
 .c { background: #F4F7FA; border: 1px solid #DCE3EA; border-radius: 12px; padding: 28px 30px; box-sizing: border-box; display: flex; flex-direction: column; gap: 10px; }
 .c.n { background: #0A2A43; border-color: #0A2A43; }
 .c.d { background: #FFFFFF; border: 2px dashed #B6C3CF; }
@@ -98,18 +99,18 @@ section.dk { background: #0A2A43; color: #FFFFFF; }
 .g3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
 .g4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
 
-/* Chips */
+
 .chips { display: flex; flex-wrap: wrap; gap: 12px; }
 .chip { height: 52px; line-height: 48px; padding: 0 20px; border-radius: 8px; font-size: 24px; font-weight: 600; white-space: nowrap; background: #F4F7FA; border: 2px solid #C9D3DC; color: #0A2A43; box-sizing: border-box; margin: 0; }
 .chip.n { background: #0A2A43; border-color: #0A2A43; color: #FFFFFF; }
 .chip.b { background: #1E7FB8; border-color: #1E7FB8; color: #FFFFFF; }
 
-/* Ruled rows */
+
 .row { display: grid; column-gap: 28px; padding: 22px 0; border-top: 1px solid #DCE3EA; align-items: start; }
 .row.last { border-bottom: 1px solid #DCE3EA; }
 .dk .row { border-top-color: #3C5A73; border-bottom-color: #3C5A73; }
 
-/* Cover */
+
 section.cv { padding: 128px 128px 160px; justify-content: center; }
 .brand { display: flex; align-items: center; gap: 16px; margin: 0 0 56px 0; }
 .logo { width: 56px; height: 56px; border-radius: 28px; background: #FFFFFF; display: flex; align-items: center; justify-content: center; }
@@ -120,7 +121,7 @@ section.cv { padding: 128px 128px 160px; justify-content: center; }
 .cv-sub { font-size: 34px; line-height: 1.3; color: #C9D3DC; margin: 24px 0 0 0; }
 .cv-url { position: absolute; left: 128px; bottom: 64px; width: 600px; font-size: 24px; line-height: 1.2; color: #9FB0BF; margin: 0; }
 
-/* The problem */
+
 .wf-fill { justify-content: flex-start; padding-top: 80px; }
 .wf-grid { display: grid; grid-template-columns: 520px 1fr; column-gap: 80px; align-items: stretch; }
 .wf-card { background: #F4F7FA; border: 1px solid #DCE3EA; border-radius: 12px; padding: 40px 44px; display: flex; flex-direction: column; justify-content: center; box-sizing: border-box; }
@@ -142,7 +143,7 @@ section.cv { padding: 128px 128px 160px; justify-content: center; }
 .pb-bt { font-size: 28px; line-height: 1.2; font-weight: 600; color: #0A2A43; margin: 0; }
 .pb-bd { font-size: 24px; line-height: 1.35; color: #3C4E5C; margin: 6px 0 0 0; }
 
-/* Our approach: four steps on a navy panel */
+
 .ap-panel { position: relative; width: 1664px; height: 477px; background: #0A2A43; border-radius: 14px; }
 .ap-card { position: absolute; top: 28px; width: 358px; height: 357px; box-sizing: border-box; padding: 28px; background: #1B4A6E; border-radius: 12px; }
 .ap-card.hl { background: #1E7FB8; }
@@ -153,7 +154,7 @@ section.cv { padding: 128px 128px 160px; justify-content: center; }
 .ap-card.hl .ap-d { color: #FFFFFF; }
 .ap-loop { position: absolute; left: 592px; top: 409px; width: 480px; height: 36px; line-height: 36px; text-align: center; background: #0A2A43; font-size: 24px; font-weight: 600; color: #FFFFFF; margin: 0; }
 
-/* Agent native */
+
 .an-grid { width: 1664px; display: grid; grid-template-columns: 200px 1fr; gap: 20px 16px; align-items: center; }
 .an-rl { font-size: 24px; line-height: 1.2; font-weight: 600; color: #5B6B78; margin: 0; }
 .an-band { display: grid; grid-template-columns: repeat(4, 1fr); border-radius: 16px; box-sizing: border-box; }
@@ -165,9 +166,9 @@ section.cv { padding: 128px 128px 160px; justify-content: center; }
 .an-cn { font-size: 32px; line-height: 1.2; font-weight: 600; color: #FFFFFF; margin: 0; }
 .an-d { font-size: 24px; line-height: 1.35; color: #E3F0F8; margin: 0; }
 
-/* Platform: APEX band, platform panel, your systems */
 
-/* Under the hood: services and stores */
+
+
 .uh-fill { justify-content: flex-start; padding-top: 80px; }
 .uh-grid { width: 1664px; display: grid; grid-template-columns: 104px repeat(8, 1fr); grid-template-rows: auto 148px 148px 92px; gap: 16px 14px; }
 .uh-h { font-size: 24px; line-height: 1.2; font-weight: 600; color: #5B6B78; margin: 0; padding-top: 8px; border-top: 4px solid #DCE3EA; }
@@ -185,7 +186,7 @@ section.cv { padding: 128px 128px 160px; justify-content: center; }
 .uh-mt { font-size: 32px; line-height: 1.2; font-weight: 600; color: #FFFFFF; margin: 0; }
 .uh-md { font-size: 24px; line-height: 1.2; color: #E3F0F8; margin: 0; }
 
-/* Data estate */
+
 .de-fill { justify-content: flex-start; padding-top: 80px; }
 .de-dg { position: relative; width: 1664px; height: 533px; }
 .de-g { display: grid; grid-template-columns: 300px 280px 360px 280px 444px; grid-template-rows: auto 396px; row-gap: 16px; }
@@ -203,7 +204,7 @@ section.cv { padding: 128px 128px 160px; justify-content: center; }
 .de-zl.nm { color: #0A2A43; font-weight: 600; }
 .de-wl { position: absolute; left: 396px; top: 502px; width: 800px; text-align: center; font-size: 24px; line-height: 1.2; color: #5B6B78; margin: 0; }
 
-/* Governance */
+
 .gv-fill { justify-content: flex-start; padding-top: 80px; }
 .gv-g { gap: 28px 24px; grid-auto-rows: 1fr; }
 .gv-c { padding: 34px 32px; gap: 12px; }
@@ -213,7 +214,7 @@ section.cv { padding: 128px 128px 160px; justify-content: center; }
 .strip-l { font-size: 28px; line-height: 1.3; font-weight: 600; color: #8FD0F0; margin: 0; }
 .strip-t { font-size: 24px; line-height: 1.5; color: #FFFFFF; margin: 0; }
 
-/* Cost */
+
 .co-grid { display: grid; grid-template-columns: 600px 1fr; column-gap: 64px; }
 .co-card { padding: 48px 46px; justify-content: center; gap: 28px; }
 .co-a { font-size: 44px; line-height: 1.12; font-weight: 600; letter-spacing: -0.015em; color: #FFFFFF; margin: 0; }
@@ -222,13 +223,13 @@ section.cv { padding: 128px 128px 160px; justify-content: center; }
 .co-k { font-size: 24px; line-height: 1.2; font-weight: 600; color: #5B6B78; margin: 4px 0 0 0; }
 .co-p { font-size: 24px; line-height: 1.4; color: #3C4E5C; margin: 6px 0 0 0; }
 
-/* Seven questions */
+
 .qt { width: 1664px; font-size: 28px; line-height: 1.3; color: #0A2A43; }
 .qt-fill { justify-content: flex-start; padding-top: 80px; }
 .qt4 { font-size: 24px; line-height: 1.3; }
 .qt4 td { padding-top: 16px; padding-bottom: 16px; }
 
-/* Bottom line */
+
 section.bl { justify-content: center; }
 .bl-h { font-size: 80px; line-height: 1.06; font-weight: 600; letter-spacing: -0.03em; color: #FFFFFF; margin: 0; }
 .bl-s { font-size: 36px; line-height: 1.3; color: #C9D3DC; margin: 28px 0 0 0; }
@@ -240,11 +241,11 @@ section.bl { justify-content: center; }
 .bl-nl { font-size: 28px; line-height: 1.2; font-weight: 500; color: #9FB0BF; margin: 0; white-space: nowrap; }
 .bl-nt { font-size: 44px; line-height: 1.25; font-weight: 600; color: #FFFFFF; margin: 0; }
 
-/* Appendix page labels (A1 to A13) */
+
 .pl { position: absolute; left: 1672px; bottom: 64px; width: 120px; text-align: right; font-size: 24px; line-height: 1.2; color: #5B6B78; margin: 0; }
 .dk .pl { color: #9FB0BF; }
 
-/* Appendix divider */
+
 section.adv { justify-content: space-between; }
 .ad-h { font-size: 140px; line-height: 0.95; font-weight: 600; letter-spacing: -0.035em; color: #8FD0F0; margin: 0; }
 .ad-bar { width: 160px; height: 6px; background: #1E7FB8; margin-top: 28px; }
@@ -254,7 +255,7 @@ section.adv { justify-content: space-between; }
 .ad-ct { font-size: 32px; line-height: 1.2; font-weight: 600; color: #FFFFFF; margin: 0; }
 .ad-list { font-size: 24px; line-height: 1.55; color: #A8BECF; margin: 0; }
 
-/* A2: why the harness matters */
+
 .cm-grid { display: grid; grid-template-columns: repeat(3, 1fr); column-gap: 70px; align-items: start; }
 .cm-n { font-size: 140px; line-height: 0.95; font-weight: 600; letter-spacing: -0.04em; color: #0A2A43; margin: 0; white-space: nowrap; }
 .cm-n.red { color: #B23B2E; }
@@ -266,7 +267,7 @@ section.adv { justify-content: space-between; }
 .cm-ax { display: flex; justify-content: space-between; margin-top: 8px; }
 .cm-al { font-size: 24px; line-height: 1.2; color: #5B6B78; margin: 0; white-space: nowrap; }
 
-/* A3: landscape */
+
 .ls-spec { display: flex; align-items: center; gap: 16px; }
 .ls-end { font-size: 24px; line-height: 1.2; font-weight: 600; color: #0A2A43; margin: 0; white-space: nowrap; }
 .ls-end.b { color: #1E7FB8; }
@@ -278,25 +279,25 @@ section.adv { justify-content: space-between; }
 .ls-list { font-size: 24px; line-height: 1.55; font-weight: 500; color: #0A2A43; margin: 14px 0 0 0; }
 .ls-stmt { font-size: 30px; line-height: 1.3; font-weight: 600; color: #0A2A43; margin: 28px 0 0 0; }
 
-/* A4: what a harness includes */
+
 .hc-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; }
 .hc-c { min-height: 170px; }
 .qb { margin-top: 44px; padding-left: 28px; border-left: 6px solid #1E7FB8; display: flex; flex-direction: column; gap: 10px; }
 .qb-t { font-size: 36px; line-height: 1.25; font-weight: 500; color: #0A2A43; margin: 0; }
 .qb-s { font-size: 24px; line-height: 1.2; color: #5B6B78; margin: 0; }
 
-/* A5: thesis */
+
 section.th { justify-content: center; }
 .th-h { font-size: 88px; line-height: 1.06; font-weight: 600; letter-spacing: -0.03em; color: #FFFFFF; margin: 0; }
 .th-rule { margin-top: 56px; padding-top: 32px; border-top: 1px solid #3C5A73; }
 .th-b { font-size: 40px; line-height: 1.35; color: #C9D3DC; margin: 0; max-width: 1500px; }
 
-/* A6, A8: principle cards */
+
 .pr-c { min-height: 460px; padding: 40px 36px; gap: 0; }
 .pr-t { font-size: 34px; line-height: 1.2; font-weight: 600; color: #0A2A43; margin: 12px 0 0 0; }
 .pr-p { font-size: 28px; line-height: 1.4; color: #3C4E5C; margin: 18px 0 0 0; }
 
-/* A7: checked lists */
+
 .g2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 28px; }
 .ck-c { padding: 48px 44px; gap: 30px; }
 .ck-t { font-size: 40px; line-height: 1.2; font-weight: 600; color: #0A2A43; margin: 0; }
@@ -305,7 +306,7 @@ section.th { justify-content: center; }
 .ck-i { flex: none; width: 32px; height: 32px; color: #1E7FB8; margin-top: 4px; }
 .ck-p { font-size: 28px; line-height: 1.4; color: #3C4E5C; margin: 0; }
 
-/* A9: operating model and autonomy tiers */
+
 .om-l { margin-top: 40px; }
 .om-tiers { display: flex; flex-direction: column; gap: 12px; margin-top: 14px; }
 .om-t { height: 64px; box-sizing: border-box; border-radius: 10px; padding: 0 30px; display: grid; grid-template-columns: 120px 320px 1fr; align-items: center; }
@@ -326,7 +327,7 @@ section.th { justify-content: center; }
 .tier2 .tr-p { color: #0A2A43; }
 .tier3 .tr-t, .tier3 .tr-p { color: #FFFFFF; }
 
-/* A10: one job, end to end */
+
 .ex-fill { justify-content: flex-start; padding-top: 80px; }
 .ex-panel { position: relative; width: 1664px; height: 490px; }
 .ex-card { position: absolute; top: 0; width: 380px; height: 400px; box-sizing: border-box; padding: 32px; background: #F4F7FA; border: 1px solid #DCE3EA; border-radius: 12px; }
@@ -340,7 +341,7 @@ section.th { justify-content: center; }
 .n .pr-t { color: #FFFFFF; }
 .n .pr-p { color: #C9D3DC; }
 
-/* A12: how data moves through a workspace */
+
 .df-fill { justify-content: flex-start; padding-top: 77px; }
 .df-cols { display: grid; grid-template-columns: 422px 422px 422px 398px; }
 .df { position: relative; width: 1664px; height: 280px; margin-top: 6px; }
@@ -355,7 +356,7 @@ section.th { justify-content: center; }
 .df-cards .c { padding: 18px 24px; }
 .df-cards .p { line-height: 1.3; }
 
-/* A13: blocks, services and stores */
+
 .bk-grid { display: grid; grid-template-columns: 640px 540px 1fr; gap: 24px; align-items: stretch; }
 .bk-c { padding: 22px 28px; gap: 10px; }
 .bk-r { padding: 6px 0; border-top: 1px solid #DCE3EA; }
@@ -420,9 +421,9 @@ section.th { justify-content: center; }
 </style>
 </head>
 <body>
-<main class="deck" aria-roledescription="carousel" aria-label="xVector Labs – Technology">
-<div class="wrap" data-i="0" aria-roledescription="slide" aria-label="1 of 19: Inside the xVector Harness"><div class="box">
-<section id="cover" class="dk cv" data-transition="fade">
+<main class="xv-deck" aria-roledescription="carousel" aria-label="xVector Labs – Technology">
+<div class="xv-wrap" data-i="0" aria-roledescription="slide" aria-label="1 of 19: Inside the xVector Harness"><div class="xv-box">
+<section id="slide-1" class="dk cv" data-transition="fade">
 <div class="brand"><div class="logo"><p class="logo-t">xV</p></div><p class="bname">xVector Labs</p></div>
 <h1 class="cv-h">Inside the xVector Harness</h1>
 <p class="cv-sub">How every line of business builds agents IT can trust</p>
@@ -430,8 +431,8 @@ section.th { justify-content: center; }
 
 </section>
 </div></div>
-<div class="wrap" data-i="1" aria-roledescription="slide" aria-label="2 of 19: xVector builds, runs and improves agentic apps."><div class="box">
-<section id="platform" data-transition="fade">
+<div class="xv-wrap" data-i="1" aria-roledescription="slide" aria-label="2 of 19: xVector builds, runs and improves agentic apps."><div class="xv-box">
+<section id="slide-2" data-transition="fade">
 <p class="k">Overview</p>
 <h2 class="h">xVector builds, runs and improves agentic apps.</h2>
 <p class="sub">An outcome-driven harness.</p>
@@ -457,7 +458,7 @@ section.th { justify-content: center; }
 </div>
 <div class="ov-h ov-panel" style="height:231px">
 <svg aria-label="Brackets group the building blocks and what governs them." width="1664" height="231" viewBox="0 0 1664 231" style="position:absolute; left:0; top:0"><defs><marker id="ovBN" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#0A2A43"/></marker><marker id="ovBB" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#1E7FB8"/></marker></defs><path d="M340 59 V51 H1092 V59" fill="none" stroke="#8FD0F0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M1128 59 V51 H1640 V59" fill="none" stroke="#8FD0F0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-<div class="ov-pl" style="position:absolute; left:24px; top:0px; width:360px; height:231px"><p class="ov-lt2">xVector platform</p><p class="ov-ls2">Runtime layer, in your environment</p></div>
+<div class="ov-pl" style="position:absolute; left:24px; top:0px; width:360px; height:231px"><p class="ov-lt2">xVector platform</p><p class="ov-ls2">Runtime layer,<br>in your environment</p></div>
 <p class="ov-gl" style="position:absolute; left:340px; top:18px">Building blocks</p>
 <p class="ov-gl" style="position:absolute; left:1128px; top:18px">Governs it</p>
 <p class="ov-ch" style="position:absolute; left:340px; top:65px; width:244px; height:42px">Data sources</p>
@@ -491,8 +492,8 @@ section.th { justify-content: center; }
 
 </section>
 </div></div>
-<div class="wrap" data-i="2" aria-roledescription="slide" aria-label="3 of 19: A platform walk-through in five themes."><div class="box">
-<section id="agenda" data-transition="fade">
+<div class="xv-wrap" data-i="2" aria-roledescription="slide" aria-label="3 of 19: A platform walk-through in five themes."><div class="xv-box">
+<section id="slide-3" data-transition="fade">
 <p class="k">Agenda</p>
 <h2 class="h">A platform walk-through in five themes.</h2>
 <div class="fill ag-fill"><div class="ag-st">
@@ -506,8 +507,8 @@ section.th { justify-content: center; }
 
 </section>
 </div></div>
-<div class="wrap" data-i="3" aria-roledescription="slide" aria-label="4 of 19: Your data, your way, in your environment."><div class="box">
-<section id="yourdata" data-transition="fade">
+<div class="xv-wrap" data-i="3" aria-roledescription="slide" aria-label="4 of 19: Your data, your way, in your environment."><div class="xv-box">
+<section id="slide-4" data-transition="fade">
 <div class="ts"><p class="ts-i on">Your data</p><p class="ts-i">Agent native</p><p class="ts-i">Architecture</p><p class="ts-i">Governance and cost</p><p class="ts-i">Jobs that learn</p></div>
 <h2 class="h">Your data, your way, in your environment.</h2>
 <div class="fill yd-fill"><div class="yd-env">
@@ -522,8 +523,8 @@ section.th { justify-content: center; }
 
 </section>
 </div></div>
-<div class="wrap" data-i="4" aria-roledescription="slide" aria-label="5 of 19: xVector makes your existing systems agent native."><div class="box">
-<section id="agentnative" data-transition="fade">
+<div class="xv-wrap" data-i="4" aria-roledescription="slide" aria-label="5 of 19: xVector makes your existing systems agent native."><div class="xv-box">
+<section id="slide-5" data-transition="fade">
 <div class="ts"><p class="ts-i">Your data</p><p class="ts-i on">Agent native</p><p class="ts-i">Architecture</p><p class="ts-i">Governance and cost</p><p class="ts-i">Jobs that learn</p></div>
 <h2 class="h">xVector makes your existing systems agent native.</h2>
 <p class="sub" data-fit="shrink">Start with us, and refactor your systems on your own schedule.</p>
@@ -535,13 +536,13 @@ section.th { justify-content: center; }
 
 </section>
 </div></div>
-<div class="wrap" data-i="5" aria-roledescription="slide" aria-label="6 of 19: One platform from source systems to agents."><div class="box">
-<section id="underhood" data-transition="fade">
+<div class="xv-wrap" data-i="5" aria-roledescription="slide" aria-label="6 of 19: One platform from source systems to agents."><div class="xv-box">
+<section id="slide-6" data-transition="fade">
 <div class="ts"><p class="ts-i">Your data</p><p class="ts-i">Agent native</p><p class="ts-i on">Architecture</p><p class="ts-i">Governance and cost</p><p class="ts-i">Jobs that learn</p></div>
 <h2 class="h">One platform from source systems to agents.</h2>
 <div class="fill uh-fill"><div class="uh-grid">
 <div></div><p class="uh-h" style="grid-column: span 5">Building blocks</p><p class="uh-h gv" style="grid-column: span 3">Governs it</p>
-<p class="uh-rl">Services</p><div class="bx"><svg class="bx-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3A4 4 0 0 0 13 5.3l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg><p class="bx-t">Connector</p></div><div class="bx"><svg class="bx-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 3.5a5 5 0 0 0-4.3 7.2L3.8 17.1a2.2 2.2 0 0 0 3.1 3.1l6.4-6.4a5 5 0 0 0 7.2-4.3l-3 1.5-2.5-1-1-2.5z"/></svg><p class="bx-t">Data manipulation</p></div><div class="bx"><svg class="bx-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4v16h16"/><path d="M8.5 16v-5"/><path d="M13 16V8"/><path d="M17.5 16v-3"/></svg><p class="bx-t">Visualization</p></div><div class="bx"><svg class="bx-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 18h5"/><path d="M10.5 21h3"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.3 1 2.1h5c0-.8.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg><p class="bx-t">Model management</p></div><div class="bx"><svg class="bx-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19.3 10.5 21.5 10.8 21.5 13.2 19.3 13.5 18.2 16.1 19.6 17.9 17.9 19.6 16.1 18.2 13.5 19.3 13.2 21.5 10.8 21.5 10.5 19.3 7.9 18.2 6.1 19.6 4.4 17.9 5.8 16.1 4.7 13.5 2.5 13.2 2.5 10.8 4.7 10.5 5.8 7.9 4.4 6.1 6.1 4.4 7.9 5.8 10.5 4.7 10.8 2.5 13.2 2.5 13.5 4.7 16.1 5.8 17.9 4.4 19.6 6.1 18.2 7.9Z"/><circle cx="12" cy="12" r="3"/></svg><p class="bx-t">Orchestration</p></div><div class="bx n"><svg class="bx-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg><p class="bx-t">Observability</p></div><div class="bx n" style="grid-column: span 2"><svg class="bx-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 19.5 6v6c0 4.3-3.2 8.1-7.5 9-4.3-.9-7.5-4.7-7.5-9V6z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg><p class="bx-t">Curation: evals, attributes, graph</p></div>
+<p class="uh-rl">Services</p><div class="bx"><svg class="bx-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3A4 4 0 0 0 13 5.3l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg><p class="bx-t">Connector</p></div><div class="bx"><svg class="bx-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 3.5a5 5 0 0 0-4.3 7.2L3.8 17.1a2.2 2.2 0 0 0 3.1 3.1l6.4-6.4a5 5 0 0 0 7.2-4.3l-3 1.5-2.5-1-1-2.5z"/></svg><p class="bx-t">Data manipulation</p></div><div class="bx"><svg class="bx-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4v16h16"/><path d="M8.5 16v-5"/><path d="M13 16V8"/><path d="M17.5 16v-3"/></svg><p class="bx-t">Visualization</p></div><div class="bx"><svg class="bx-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 18h5"/><path d="M10.5 21h3"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.3 1 2.1h5c0-.8.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg><p class="bx-t">Model management</p></div><div class="bx"><svg class="bx-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19.3 10.5 21.5 10.8 21.5 13.2 19.3 13.5 18.2 16.1 19.6 17.9 17.9 19.6 16.1 18.2 13.5 19.3 13.2 21.5 10.8 21.5 10.5 19.3 7.9 18.2 6.1 19.6 4.4 17.9 5.8 16.1 4.7 13.5 2.5 13.2 2.5 10.8 4.7 10.5 5.8 7.9 4.4 6.1 6.1 4.4 7.9 5.8 10.5 4.7 10.8 2.5 13.2 2.5 13.5 4.7 16.1 5.8 17.9 4.4 19.6 6.1 18.2 7.9Z"/><circle cx="12" cy="12" r="3"/></svg><p class="bx-t">Orchestration</p></div><div class="bx n"><svg class="bx-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg><p class="bx-t">Observability</p></div><div class="bx n" style="grid-column: span 2"><svg class="bx-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 19.5 6v6c0 4.3-3.2 8.1-7.5 9-4.3-.9-7.5-4.7-7.5-9V6z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg><p class="bx-t">Curation: evals,<br>attributes, graph</p></div>
 <p class="uh-rl">Stores</p><div class="bx st" style="grid-column: span 3"><svg class="bx-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5.5" rx="8" ry="3"/><path d="M4 5.5v13c0 1.7 3.6 3 8 3s8-1.3 8-3v-13"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg><p class="bx-t">Open table (ACID) storage</p></div><div class="bx st"><svg class="bx-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5.5" rx="8" ry="3"/><path d="M4 5.5v13c0 1.7 3.6 3 8 3s8-1.3 8-3v-13"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg><p class="bx-t">Embeddings</p></div><div class="bx st"><svg class="bx-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5.5" rx="8" ry="3"/><path d="M4 5.5v13c0 1.7 3.6 3 8 3s8-1.3 8-3v-13"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg><p class="bx-t">Knowledge graph</p></div><div class="bx st n"><svg class="bx-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5.5" rx="8" ry="3"/><path d="M4 5.5v13c0 1.7 3.6 3 8 3s8-1.3 8-3v-13"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg><p class="bx-t">Observability</p></div><div class="bx st n"><svg class="bx-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5.5" rx="8" ry="3"/><path d="M4 5.5v13c0 1.7 3.6 3 8 3s8-1.3 8-3v-13"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg><p class="bx-t">Audit log</p></div><div class="bx st n"><svg class="bx-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5.5" rx="8" ry="3"/><path d="M4 5.5v13c0 1.7 3.6 3 8 3s8-1.3 8-3v-13"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg><p class="bx-t">User</p></div>
 <div></div><div class="uh-mg"><svg class="bx-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5.5" rx="8" ry="3"/><path d="M4 5.5v13c0 1.7 3.6 3 8 3s8-1.3 8-3v-13"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg><p class="uh-mt">MetaGraph</p><p class="uh-md">Lineage and dependencies across every dataset, model, agent and report</p></div>
 </div></div>
@@ -549,8 +550,8 @@ section.th { justify-content: center; }
 
 </section>
 </div></div>
-<div class="wrap" data-i="6" aria-roledescription="slide" aria-label="7 of 19: Govern data once. Every agent and app reuses it."><div class="box">
-<section id="dataestate" data-transition="fade">
+<div class="xv-wrap" data-i="6" aria-roledescription="slide" aria-label="7 of 19: Govern data once. Every agent and app reuses it."><div class="xv-box">
+<section id="slide-7" data-transition="fade">
 <div class="ts"><p class="ts-i">Your data</p><p class="ts-i">Agent native</p><p class="ts-i on">Architecture</p><p class="ts-i">Governance and cost</p><p class="ts-i">Jobs that learn</p></div>
 <h2 class="h">Govern data once. Every agent and app reuses it.</h2>
 <div class="fill de-fill"><div class="de-dg">
@@ -570,14 +571,14 @@ section.th { justify-content: center; }
 
 </section>
 </div></div>
-<div class="wrap" data-i="7" aria-roledescription="slide" aria-label="8 of 19: Every app runs on a versioned pipeline."><div class="box">
-<section id="a-dataflow" data-transition="fade">
+<div class="xv-wrap" data-i="7" aria-roledescription="slide" aria-label="8 of 19: Every app runs on a versioned pipeline."><div class="xv-box">
+<section id="slide-8" data-transition="fade">
 <div class="ts"><p class="ts-i">Your data</p><p class="ts-i">Agent native</p><p class="ts-i on">Architecture</p><p class="ts-i">Governance and cost</p><p class="ts-i">Jobs that learn</p></div>
 <h2 class="h">Every app runs on a versioned pipeline.</h2>
 <div class="fill df-fill">
 <div class="df-cols"><p class="lbl">Sources</p><p class="lbl">Datasets</p><p class="lbl">Derived datasets</p><p class="lbl">Outputs</p></div>
 <div class="df">
-<svg aria-label="Source system 1 is copied and a mapped source is mapped into dataset 1. Source system 2 is copied into dataset 2. Dataset 1 is copied into dataset 3, and dataset 2 is joined into dataset 3 and aggregated into dataset 4. Dataset 1 writes back to the destination system. Dataset 3 feeds alerts, a report and a model. Dataset 4 feeds the model, an app and an agent." width="1664" height="280" viewBox="0 0 1664 280" style="position:absolute; left:0; top:0"><defs><marker id="dfA" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#5B6B78"/></marker></defs><g fill="none" stroke="#9FB0BF" stroke-width="2.5" marker-end="url(#dfA)"><path d="M280 64 C348 64, 348 80, 416 80"/><path d="M280 136 C348 136, 348 100, 416 100"/><path d="M280 252 H416"/><path d="M702 80 H838"/><path d="M702 240 C770 240, 770 100, 838 100"/><path d="M702 262 H838"/><path d="M562 60 V20 H1260"/><path d="M1124 76 C1192 76, 1192 68, 1260 68"/><path d="M1124 88 C1192 88, 1192 116, 1260 116"/><path d="M1124 100 C1192 100, 1192 160, 1260 160"/><path d="M1124 240 C1192 240, 1192 168, 1260 168"/><path d="M1124 252 C1192 252, 1192 212, 1260 212"/><path d="M1124 264 C1192 264, 1192 260, 1260 260"/></g></svg>
+<svg aria-label="Source system 1 is copied and a mapped source is mapped into dataset 1. Source system 2 is copied into dataset 2. Dataset 1 is copied into dataset 3, and dataset 2 is joined into dataset 3 and aggregated into dataset 4. Dataset 1 writes back to the destination system. Dataset 3 feeds alerts, a report and a model. Dataset 4 feeds the model, an app and an agent." width="1664" height="280" viewBox="0 0 1664 280" style="position:absolute; left:0; top:0"><defs><marker id="dfA" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#5B6B78"/></marker></defs><g fill="none" stroke="#9FB0BF" stroke-width="2.5" marker-end="url(#dfA)"><path d="M280 64 C348 64, 348 80, 416 80"/><path d="M280 136 C348 136, 348 100, 416 100"/><path d="M280 252 H416"/><path d="M702 80 H838"/><path d="M702 240 C770 240, 770 100, 838 100"/><path d="M702 252 H838"/><path d="M562 60 V20 H1260"/><path d="M1124 76 C1192 76, 1192 68, 1260 68"/><path d="M1124 88 C1192 88, 1192 116, 1260 116"/><path d="M1124 100 C1192 100, 1192 160, 1260 160"/><path d="M1124 240 C1192 240, 1192 168, 1260 168"/><path d="M1124 252 C1192 252, 1192 212, 1260 212"/><path d="M1124 264 C1192 264, 1192 260, 1260 260"/></g></svg>
 <p class="df-b df-s" style="left:0px; top:36px">Source system 1</p>
 <p class="df-b df-s" style="left:0px; top:108px">Mapped source</p>
 <p class="df-b df-s" style="left:0px; top:224px">Source system 2</p>
@@ -596,22 +597,22 @@ section.th { justify-content: center; }
 <p class="df-e" style="left:313px; top:237px; width:70px">Copy</p>
 <p class="df-e" style="left:735px; top:65px; width:70px">Copy</p>
 <p class="df-e" style="left:738px; top:155px; width:64px">Join</p>
-<p class="df-e" style="left:708px; top:247px; width:124px">Aggregate</p>
+<p class="df-e" style="left:708px; top:258px; width:124px">Aggregate</p>
 <p class="df-e" style="left:916px; top:5px; width:136px">Write-back</p>
 </div>
 <div class="g4 df-cards">
 <div class="c cp"><p class="t m">Sync</p><p class="p">On demand, on a schedule, on an event, or by rule when an upstream dataset changes.</p></div>
 <div class="c cp"><p class="t m">Draft and published</p><p class="p">Drafts change freely. Published versions never change.</p></div>
 <div class="c cp"><p class="t m">Versioned workflows</p><p class="p">Branch a workflow to a new version, publish it, then merge it to a new tag.</p></div>
-<div class="c cp"><p class="t m">MetaGraph</p><p class="p">Traces every output back to the sources and versions it came from.</p></div>
+<div class="c cp"><p class="t m">MetaGraph</p><p class="p">Traces every output back to its sources and versions.</p></div>
 </div>
 </div>
 <p class="pn" id="e2-ukqv1z"></p>
 
 </section>
 </div></div>
-<div class="wrap" data-i="8" aria-roledescription="slide" aria-label="9 of 19: Agents inherit the governance you already own."><div class="box">
-<section id="governance" data-transition="fade">
+<div class="xv-wrap" data-i="8" aria-roledescription="slide" aria-label="9 of 19: Agents inherit the governance you already own."><div class="xv-box">
+<section id="slide-9" data-transition="fade">
 <div class="ts"><p class="ts-i">Your data</p><p class="ts-i">Agent native</p><p class="ts-i">Architecture</p><p class="ts-i on">Governance and cost</p><p class="ts-i">Jobs that learn</p></div>
 <h2 class="h">Agents inherit the governance you already own.</h2>
 <div class="fill gv-fill">
@@ -628,8 +629,8 @@ section.th { justify-content: center; }
 
 </section>
 </div></div>
-<div class="wrap" data-i="9" aria-roledescription="slide" aria-label="10 of 19: Business divisions build. IT governs."><div class="box">
-<section id="a-opmodel" data-transition="fade">
+<div class="xv-wrap" data-i="9" aria-roledescription="slide" aria-label="10 of 19: Business divisions build. IT governs."><div class="xv-box">
+<section id="slide-10" data-transition="fade">
 <div class="ts"><p class="ts-i">Your data</p><p class="ts-i">Agent native</p><p class="ts-i">Architecture</p><p class="ts-i on">Governance and cost</p><p class="ts-i">Jobs that learn</p></div>
 <h2 class="h">Business divisions build. IT governs.</h2>
 <div class="fill om-fill">
@@ -648,8 +649,8 @@ section.th { justify-content: center; }
 
 </section>
 </div></div>
-<div class="wrap" data-i="10" aria-roledescription="slide" aria-label="11 of 19: Four engineering choices cut the cost of every run."><div class="box">
-<section id="cost" data-transition="fade">
+<div class="xv-wrap" data-i="10" aria-roledescription="slide" aria-label="11 of 19: Four engineering choices cut the cost of every run."><div class="xv-box">
+<section id="slide-11" data-transition="fade">
 <div class="ts"><p class="ts-i">Your data</p><p class="ts-i">Agent native</p><p class="ts-i">Architecture</p><p class="ts-i on">Governance and cost</p><p class="ts-i">Jobs that learn</p></div>
 <h2 class="h">Four engineering choices cut the cost of every run.</h2>
 <div class="fill">
@@ -667,8 +668,8 @@ section.th { justify-content: center; }
 
 </section>
 </div></div>
-<div class="wrap" data-i="11" aria-roledescription="slide" aria-label="12 of 19: xVector runs every agent as a job that learns."><div class="box">
-<section id="approach" data-transition="fade">
+<div class="xv-wrap" data-i="11" aria-roledescription="slide" aria-label="12 of 19: xVector runs every agent as a job that learns."><div class="xv-box">
+<section id="slide-12" data-transition="fade">
 <div class="ts"><p class="ts-i">Your data</p><p class="ts-i">Agent native</p><p class="ts-i">Architecture</p><p class="ts-i">Governance and cost</p><p class="ts-i on">Jobs that learn</p></div>
 <h2 class="h">xVector runs every agent as a job that learns.</h2>
 <div class="fill ap-fill"><div class="ap-panel">
@@ -683,14 +684,14 @@ section.th { justify-content: center; }
 
 </section>
 </div></div>
-<div class="wrap" data-i="12" aria-roledescription="slide" aria-label="13 of 19: One job, end to end: revenue variance in Finance."><div class="box">
-<section id="a-example" data-transition="fade">
+<div class="xv-wrap" data-i="12" aria-roledescription="slide" aria-label="13 of 19: One job, end to end: revenue variance in Finance."><div class="xv-box">
+<section id="slide-13" data-transition="fade">
 <div class="ts"><p class="ts-i">Your data</p><p class="ts-i">Agent native</p><p class="ts-i">Architecture</p><p class="ts-i">Governance and cost</p><p class="ts-i on">Jobs that learn</p></div>
 <h2 class="h">One job, end to end: revenue variance in Finance.</h2>
 <div class="fill ex-fill"><div class="ex-panel">
 <svg aria-label="Four steps in a row, define, orchestrate, observe and curate, joined by arrows. A loop runs from curate back to define for next month’s run." width="1664" height="490" viewBox="0 0 1664 490" style="position:absolute; left:0; top:0"><defs><marker id="exA" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#9AABBA"/></marker></defs><g fill="none" stroke="#9AABBA" stroke-width="3" stroke-linecap="round" marker-end="url(#exA)"><path d="M386 200 H420"/><path d="M814 200 H848"/><path d="M1242 200 H1276"/><path d="M1474 402 V440 Q1474 456 1458 456 H206 Q190 456 190 440 V410"/></g></svg>
 <div class="ex-card" style="left:0px"><div><p class="ex-k">1. Define</p><p class="ex-t">Analyst sets the job</p><p class="ex-p">Explain revenue variance over 2% by region. Deliver a reviewed table and a summary memo.</p></div></div>
-<div class="ex-card" style="left:428px"><div><p class="ex-k">2. Orchestrate</p><p class="ex-t">Agents do the work</p><p class="ex-p">Pull ledger and CRM data with the analyst’s permissions, run the analysis and draft the memo.</p></div></div>
+<div class="ex-card" style="left:428px"><div><p class="ex-k">2. Orchestrate</p><p class="ex-t">Agents do the work</p><p class="ex-p">Pull ledger and CRM data with the analyst’s permissions, analyze it and draft a memo.</p></div></div>
 <div class="ex-card" style="left:856px"><div><p class="ex-k">3. Observe</p><p class="ex-t">Every figure is traced</p><p class="ex-p">The controller reviews a table where the <span class="ex-n">MetaGraph</span> links each figure to its source query.</p></div></div>
 <div class="ex-card hl" style="left:1284px"><div><p class="ex-k">4. Curate</p><p class="ex-t">Corrections stick</p><p class="ex-p">The controller’s corrections become rules and test cases.</p></div></div>
 <p class="ex-loop">Next month’s run starts from them</p>
@@ -700,8 +701,8 @@ section.th { justify-content: center; }
 
 </section>
 </div></div>
-<div class="wrap" data-i="13" aria-roledescription="slide" aria-label="14 of 19: Agents that learn, on the data and systems you already own."><div class="box">
-<section id="bottomline" class="dk bl" data-transition="fade">
+<div class="xv-wrap" data-i="13" aria-roledescription="slide" aria-label="14 of 19: Agents that learn, on the data and systems you already own."><div class="xv-box">
+<section id="slide-14" class="dk bl" data-transition="fade">
 <p class="k">The bottom line</p>
 <h2 class="bl-h">Agents that learn, on the data and systems you already own.</h2>
 <p class="bl-s">Cheaper experiments let the business try more ideas and reach outcomes faster.</p>
@@ -716,12 +717,11 @@ section.th { justify-content: center; }
 
 </section>
 </div></div>
-<div class="wrap" data-i="14" aria-roledescription="slide" aria-label="15 of 19: Appendix"><div class="box">
-<section id="appendix" class="dk adv" data-transition="fade">
+<div class="xv-wrap" data-i="14" aria-roledescription="slide" aria-label="15 of 19: Appendix"><div class="xv-box">
+<section id="slide-15" class="dk adv" data-transition="fade">
 <div>
 <h2 class="ad-h">Appendix</h2>
 <div class="ad-bar"></div>
-<p class="ad-sub">Backup for questions in the room, and a leave-behind</p>
 </div>
 <div class="ad-grid">
 <div class="ad-col"><p class="ad-ct">The problem</p><p class="ad-list">A2 Why agent projects fail</p></div>
@@ -732,8 +732,8 @@ section.th { justify-content: center; }
 
 </section>
 </div></div>
-<div class="wrap" data-i="15" aria-roledescription="slide" aria-label="16 of 19: Agent projects fail on risk, value and cost."><div class="box">
-<section id="problem" data-transition="fade">
+<div class="xv-wrap" data-i="15" aria-roledescription="slide" aria-label="16 of 19: Agent projects fail on risk, value and cost."><div class="xv-box">
+<section id="slide-16" data-transition="fade">
 <p class="k">The problem</p>
 <h2 class="h">Agent projects fail on risk, value and cost.</h2>
 <div class="fill wf-fill"><div class="wf-grid">
@@ -750,15 +750,15 @@ section.th { justify-content: center; }
 
 </section>
 </div></div>
-<div class="wrap" data-i="16" aria-roledescription="slide" aria-label="17 of 19: A harness is everything between the model and the work."><div class="box">
-<section id="a-components" data-transition="fade">
+<div class="xv-wrap" data-i="16" aria-roledescription="slide" aria-label="17 of 19: A harness is everything between the model and the work."><div class="xv-box">
+<section id="slide-17" data-transition="fade">
 <p class="k">What you are actually buying</p>
-<h2 class="h">A harness is everything between the model and the work.</h2>
+<h2 class="h">A harness is everything between<br>the model and the work.</h2>
 <div class="fill">
 <div class="hc-grid">
 <div class="c hc-c"><p class="t m">Instructions and skills</p><p class="p">What the agent knows how to do, loaded on demand</p></div>
 <div class="c hc-c"><p class="t m">Tools</p><p class="p">The systems, APIs and data it is allowed to call</p></div>
-<div class="c hc-c"><p class="t m">Permissions and sandbox</p><p class="p">Where it runs, and what it can touch</p></div>
+<div class="c hc-c"><p class="t m">Permissions and sandbox</p><p class="p">Where it runs,<br>and what it can touch</p></div>
 <div class="c hc-c"><p class="t m">Context policy</p><p class="p">What information the agent sees, and when</p></div>
 <div class="c hc-c"><p class="t m">State</p><p class="p">What carries over between steps and runs</p></div>
 <div class="c hc-c"><p class="t m">Orchestration</p><p class="p">How steps, agents and people are sequenced</p></div>
@@ -771,8 +771,8 @@ section.th { justify-content: center; }
 
 </section>
 </div></div>
-<div class="wrap" data-i="17" aria-roledescription="slide" aria-label="18 of 19: Options range from code-first SDKs to fully managed platforms."><div class="box">
-<section id="a-landscape" data-transition="fade">
+<div class="xv-wrap" data-i="17" aria-roledescription="slide" aria-label="18 of 19: Options range from code-first SDKs to fully managed platforms."><div class="xv-box">
+<section id="slide-18" data-transition="fade">
 <p class="k">The landscape, December 2026</p>
 <h2 class="h">Options range from code-first SDKs to fully managed platforms.</h2>
 <div class="fill">
@@ -789,13 +789,13 @@ section.th { justify-content: center; }
 
 </section>
 </div></div>
-<div class="wrap" data-i="18" aria-roledescription="slide" aria-label="19 of 19: Seven questions to ask any vendor, including us."><div class="box">
-<section id="questions" data-transition="fade">
+<div class="xv-wrap" data-i="18" aria-roledescription="slide" aria-label="19 of 19: Seven questions to ask any vendor, including us."><div class="xv-box">
+<section id="slide-19" data-transition="fade">
 <p class="k">How to evaluate a harness</p>
 <h2 class="h">Seven questions to ask any vendor, including us.</h2>
 <div class="fill qt-fill">
 <table class="qt qt4">
-<tr><th style="width:11%; color:#5B6B78">Principle</th><th style="width:38%; color:#5B6B78">Ask</th><th style="width:19%; color:#5B6B78">Red flag</th><th style="width:32%; color:#1E7FB8">xVector</th></tr>
+<tr><th style="width:11%; color:#5B6B78; text-align:left">Principle</th><th style="width:38%; color:#5B6B78; text-align:left">Ask</th><th style="width:19%; color:#5B6B78; text-align:left">Red flag</th><th style="width:32%; color:#1E7FB8; text-align:left">xVector</th></tr>
 <tr><td style="font-weight:600">Outcomes</td><td>What does a completed task cost on our workloads?</td><td style="color:#B23B2E">Only per-token pricing</td><td style="color:#3C4E5C">Cost per step, tracked against the outcome</td></tr>
 <tr><td style="font-weight:600">Learning</td><td>How does each run make the next version better?</td><td style="color:#B23B2E">Manual prompt tuning</td><td style="color:#3C4E5C">Corrections become rules and tests</td></tr>
 <tr><td style="font-weight:600">Verifiable</td><td>What artifact does a reviewer actually check?</td><td style="color:#B23B2E">Only a chat transcript</td><td style="color:#3C4E5C">Tables with each figure linked to its query</td></tr>
@@ -810,44 +810,44 @@ section.th { justify-content: center; }
 </section>
 </div></div>
 </main>
-<div class="bar" id="bar">
-  <a class="home" href="../" title="Home"><svg viewBox="0 0 24 24"><path d="M3.5 11 12 4l8.5 7"/><path d="M6 9.5V20h4.5v-5.5h3V20H18V9.5"/></svg>Home</a>
-  <button class="nav" id="prev" title="Previous (&#8592;)" aria-label="Previous slide"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button>
-  <span class="count nav" id="count" aria-live="polite">1 / 19</span>
-  <button class="nav" id="next" title="Next (&#8594;)" aria-label="Next slide"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button>
-  <button id="list" title="Switch view"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="6" rx="1.5"/><rect x="4" y="14" width="16" height="6" rx="1.5"/></svg><span id="listlbl">All slides</span></button>
-  <button class="nav" id="full" title="Full screen (F)" aria-label="Full screen"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+<div class="xv-bar" id="xv-bar">
+  <a class="xv-home" href="../" title="Home"><svg viewBox="0 0 24 24"><path d="M3.5 11 12 4l8.5 7"/><path d="M6 9.5V20h4.5v-5.5h3V20H18V9.5"/></svg>Home</a>
+  <button class="xv-nav" id="xv-prev" title="Previous (&#8592;)" aria-label="Previous slide"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button>
+  <span class="xv-count xv-nav" id="xv-count" aria-live="polite">1 / 19</span>
+  <button class="xv-nav" id="xv-next" title="Next (&#8594;)" aria-label="Next slide"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button>
+  <button id="xv-list" title="Switch view"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="6" rx="1.5"/><rect x="4" y="14" width="16" height="6" rx="1.5"/></svg><span id="xv-listlbl">All slides</span></button>
+  <button class="xv-nav" id="xv-full" title="Full screen (F)" aria-label="Full screen"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
 </div>
 <script>
 (function(){
-  var W=1920,H=1080, wraps=[].slice.call(document.querySelectorAll('.wrap')), N=wraps.length, i=0;
-  var body=document.body, count=document.getElementById('count'), bar=document.getElementById('bar');
-  var listBtn=document.getElementById('list'), listLbl=document.getElementById('listlbl');
+  var W=1920,H=1080, wraps=[].slice.call(document.querySelectorAll('.xv-wrap')), N=wraps.length, i=0;
+  var body=document.body, count=document.getElementById('xv-count'), bar=document.getElementById('xv-bar');
+  var listBtn=document.getElementById('xv-list'), listLbl=document.getElementById('xv-listlbl');
   var userChoseMode=false;
   function phoneUpright(){ return window.innerWidth<820 && window.innerHeight>window.innerWidth; }
   function fit(){
     var s;
-    if(body.classList.contains('list')){ s=Math.min(window.innerWidth-16, 1200)/W; }
+    if(body.classList.contains('xv-list')){ s=Math.min(window.innerWidth-16, 1200)/W; }
     else { s=Math.min(window.innerWidth/W, window.innerHeight/H); }
     document.documentElement.style.setProperty('--s', s);
   }
   function show(n, fromHash){
     i=Math.max(0, Math.min(N-1, n));
-    wraps.forEach(function(w,k){ w.classList.toggle('on', k===i); });
+    wraps.forEach(function(w,k){ w.classList.toggle('xv-on', k===i); });
     count.textContent=(i+1)+' / '+N;
     if(!fromHash){ try{ history.replaceState(null,'','#'+(i+1)); }catch(e){} }
   }
   function setList(on){
-    body.classList.toggle('list', on);
+    body.classList.toggle('xv-list', on);
     listLbl.textContent = on ? 'One slide' : 'All slides';
     fit();
     if(on){ wraps[i].scrollIntoView({block:'start'}); } else { show(i); }
   }
   function next(){ show(i+1); } function prev(){ show(i-1); }
-  document.getElementById('prev').onclick=function(e){ e.stopPropagation(); prev(); };
-  document.getElementById('next').onclick=function(e){ e.stopPropagation(); next(); };
-  listBtn.onclick=function(e){ e.stopPropagation(); userChoseMode=true; setList(!body.classList.contains('list')); };
-  document.getElementById('full').onclick=function(e){
+  document.getElementById('xv-prev').onclick=function(e){ e.stopPropagation(); prev(); };
+  document.getElementById('xv-next').onclick=function(e){ e.stopPropagation(); next(); };
+  listBtn.onclick=function(e){ e.stopPropagation(); userChoseMode=true; setList(!body.classList.contains('xv-list')); };
+  document.getElementById('xv-full').onclick=function(e){
     e.stopPropagation();
     var d=document, el=d.documentElement;
     if(d.fullscreenElement||d.webkitFullscreenElement){ (d.exitFullscreen||d.webkitExitFullscreen).call(d); }
@@ -856,28 +856,29 @@ section.th { justify-content: center; }
   document.addEventListener('keydown', function(e){
     if(e.metaKey||e.ctrlKey||e.altKey) return;
     var k=e.key;
-    if(body.classList.contains('list')){ if(k==='Escape'){ setList(false); } return; }
+    if((k===' '||k==='Enter') && e.target.closest && e.target.closest('a,button,input,textarea,select')) return;
+    if(body.classList.contains('xv-list')){ if(k==='Escape'){ setList(false); } return; }
     if(k==='ArrowRight'||k==='PageDown'||k===' '||k==='Enter'){ e.preventDefault(); next(); }
     else if(k==='ArrowLeft'||k==='PageUp'||k==='Backspace'){ e.preventDefault(); prev(); }
     else if(k==='Home'){ show(0); } else if(k==='End'){ show(N-1); }
-    else if(k==='f'||k==='F'){ document.getElementById('full').click(); }
+    else if(k==='f'||k==='F'){ document.getElementById('xv-full').click(); }
     wake();
   });
-  document.querySelector('.deck').addEventListener('click', function(e){
-    if(body.classList.contains('list')) return;
+  document.querySelector('.xv-deck').addEventListener('click', function(e){
+    if(body.classList.contains('xv-list')) return;
     if(e.target.closest('a')) return;
     if(e.clientX > window.innerWidth*0.35) next(); else prev();
   });
   var x0=null, y0=null;
   document.addEventListener('touchstart', function(e){ if(e.touches.length===1){ x0=e.touches[0].clientX; y0=e.touches[0].clientY; } }, {passive:true});
   document.addEventListener('touchend', function(e){
-    if(x0===null || body.classList.contains('list')) return;
+    if(x0===null || body.classList.contains('xv-list')) return;
     var dx=e.changedTouches[0].clientX-x0, dy=e.changedTouches[0].clientY-y0; x0=null;
     if(Math.abs(dx)>40 && Math.abs(dx)>Math.abs(dy)){ e.preventDefault(); if(dx<0) next(); else prev(); }
   });
-  var t=null; function wake(){ bar.classList.remove('idle'); clearTimeout(t); t=setTimeout(function(){ bar.classList.add('idle'); }, 2500); }
+  var t=null; function wake(){ bar.classList.remove('xv-idle'); clearTimeout(t); t=setTimeout(function(){ bar.classList.add('xv-idle'); }, 2500); }
   document.addEventListener('mousemove', wake); document.addEventListener('touchstart', wake, {passive:true}); window.addEventListener('scroll', wake, {passive:true});
-  window.addEventListener('resize', function(){ if(!userChoseMode){ var want=phoneUpright(); if(want!==body.classList.contains('list')) setList(want); } fit(); });
+  window.addEventListener('resize', function(){ if(!userChoseMode){ var want=phoneUpright(); if(want!==body.classList.contains('xv-list')) setList(want); } fit(); });
   window.addEventListener('hashchange', function(){ var n=parseInt(location.hash.slice(1),10); if(n) show(n-1, true); });
   var start=parseInt(location.hash.slice(1),10); show(start ? start-1 : 0, true);
   if(phoneUpright()) setList(true); else fit();

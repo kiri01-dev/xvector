@@ -15,47 +15,48 @@ html,body{margin:0;padding:0;height:100%;background:#000}
 body{overflow:hidden;-webkit-tap-highlight-color:transparent}
 
 /* every slide is authored at 1920x1080 and scaled by --s */
-.deck{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;counter-reset:page}
-.wrap{position:absolute;width:calc(1920px * var(--s));height:calc(1080px * var(--s));overflow:hidden;
+.xv-deck{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;counter-reset:page}
+.xv-wrap{position:absolute;width:calc(1920px * var(--s));height:calc(1080px * var(--s));overflow:hidden;
       visibility:hidden;opacity:0;box-shadow:0 0 0 1.5px rgba(255,255,255,.12)}
-.wrap.on{visibility:visible;opacity:1}
-.box{position:absolute;left:0;top:0;width:1920px;height:1080px;transform:scale(var(--s));transform-origin:0 0}
-.box>section{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;
+.xv-wrap.xv-on{visibility:visible;opacity:1}
+.xv-box{position:absolute;left:0;top:0;width:1920px;height:1080px;transform:scale(var(--s));transform-origin:0 0}
+.xv-box>section{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;
      box-sizing:border-box!important;overflow:hidden;font-size:32px;font-weight:400}
 
 /* Slides tag defaults: h1-h3 and p have set sizes and no margins */
-:where(.box) h1{font-size:96px;font-weight:600;margin:0}
-:where(.box) h2{font-size:64px;font-weight:600;margin:0}
-:where(.box) h3{font-size:44px;font-weight:600;margin:0}
-:where(.box) p{margin:0}
+:where(.xv-box) h1{font-size:96px;font-weight:600;margin:0}
+:where(.xv-box) h2{font-size:64px;font-weight:600;margin:0}
+:where(.xv-box) h3{font-size:44px;font-weight:600;margin:0}
+:where(.xv-box) p{margin:0}
 
 /* list view: every slide stacked, page scrolls (default on phones held upright) */
-body.list{overflow:auto;background:#0b1118}
-body.list .deck{position:static;display:flex;flex-direction:column;align-items:center;gap:14px;padding:14px 0 84px}
-body.list .wrap{position:relative;visibility:visible;opacity:1;flex:none}
+body.xv-list{overflow:auto;background:#0b1118}
+body.xv-list .xv-deck{position:static;display:flex;flex-direction:column;align-items:center;gap:14px;padding:14px 0 84px}
+body.xv-list .xv-wrap{position:relative;visibility:visible;opacity:1;flex:none}
 
 /* controls */
-.bar{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);display:flex;align-items:center;gap:2px;padding:4px;
+.xv-bar{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);display:flex;align-items:center;gap:2px;padding:4px;
      background:rgba(0,0,0,.78);color:#fff;border-radius:999px;font:13px/1 -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;
      font-variant-numeric:tabular-nums;z-index:10;user-select:none;transition:opacity .25s}
-.bar.idle{opacity:0;pointer-events:none}
-.bar button,.bar a{appearance:none;border:0;background:transparent;color:inherit;font:inherit;height:32px;min-width:32px;padding:0 10px;
+.xv-bar.xv-idle{opacity:0;pointer-events:none}
+.xv-bar:focus-within{opacity:1;pointer-events:auto}
+.xv-bar button,.xv-bar a{appearance:none;border:0;background:transparent;color:inherit;font:inherit;height:32px;min-width:32px;padding:0 10px;
      border-radius:999px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;text-decoration:none;box-sizing:border-box}
-.bar button:hover,.bar a:hover{background:rgba(255,255,255,.14);color:#fff}
-.bar .count{padding:0 8px;min-width:58px;text-align:center;opacity:.9}
-.bar svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-body.list .bar .nav{display:none}
+.xv-bar button:hover,.xv-bar a:hover{background:rgba(255,255,255,.14);color:#fff}
+.xv-bar .xv-count{padding:0 8px;min-width:58px;text-align:center;opacity:.9}
+.xv-bar svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+body.xv-list .xv-bar .xv-nav{display:none}
 
 /* print or save as PDF: one slide per page at full size */
 @page{size:1920px 1080px;margin:0}
 @media print{
   html,body{height:auto;overflow:visible;background:none}
-  .bar{display:none!important}
-  .deck{position:static;display:block}
-  .wrap{position:relative;visibility:visible!important;opacity:1!important;width:1920px!important;height:1080px!important;
+  .xv-bar{display:none!important}
+  .xv-deck{position:static;display:block}
+  .xv-wrap{position:relative;visibility:visible!important;opacity:1!important;width:1920px!important;height:1080px!important;
         box-shadow:none;break-after:page;page-break-after:always;break-inside:avoid}
-  .wrap:last-child{break-after:auto;page-break-after:auto}
-  .box{transform:none!important}
+  .xv-wrap:last-child{break-after:auto;page-break-after:auto}
+  .xv-box{transform:none!important}
 }
 
 /* deck styles, as in the Slides deck */
@@ -163,7 +164,7 @@ section.padfoot { padding: 128px 128px 160px; }
 .foot { position: absolute; left: 128px; bottom: 64px; width: 1664px; display: flex; justify-content: space-between; }
 .foot p { font-size: 24px; line-height: 1.33; color: #5B6B78; margin: 0; }
 
-/* Slide 1, version 2: dark hero */
+
 section.v2 { background: #0A2A43; }
 .v2 .title { color: #F4F7FA; }
 .v2 .sg { position: absolute; width: 240px; }
@@ -194,7 +195,7 @@ section.v2 { background: #0A2A43; }
 .v2 .t5 { animation-delay: .52s; } .v2 .t6 { animation-delay: .64s; } .v2 .t7 { animation-delay: .78s; } .v2 .t8 { animation-delay: .92s; }
 @keyframes v2in { from { opacity: 0; } }
 
-/* Slide 2: proof at one customer */
+
 .p2 .bl { position: absolute; font-size: 24px; line-height: 1.2; font-weight: 600; margin: 0; }
 .p2 .bl.on { color: #FFFFFF; }
 .p2 .bl.off { color: #C9D3DC; }
@@ -238,7 +239,7 @@ section.v2 { background: #0A2A43; }
 .v2 .span.app { color: #FFFFFF; }
 .v2 .span.ent { color: #0A2A43; }
 .v2 .elab { position: absolute; box-sizing: border-box; margin: 0; height: 34px; line-height: 34px; text-align: center; background: #FFFFFF; color: #0A2A43; font-family: 'Inter', Arial, sans-serif; font-size: 21px; font-weight: 600; border-radius: 8px; white-space: nowrap; }
-/* Slide 3: business world model */
+
 .p3 .src { position: absolute; box-sizing: border-box; display: flex; align-items: center; gap: 22px; padding: 0 32px; background: #0E3352; border: 2px solid #1E5F8C; border-radius: 16px; }
 .p3 .src svg { flex: none; }
 .p3 .src .t { font-size: 30px; line-height: 1.2; font-weight: 600; color: #F4F7FA; margin: 0; }
@@ -266,13 +267,13 @@ section.v2 { background: #0A2A43; }
 .p3 .stp3 .r4.pay .n { background: #0A2A43; color: #F2B84B; }
 .p3 .stp3 .r4.pay .s { font-weight: 600; color: #0A2A43; }
 .p3 .stp3 .cn4 { flex: none; width: 2px; height: 90px; margin: 16px 0 16px 37px; background: #5FA8D3; }
-/* Slide 1, light variant: white page, navy chart block */
+
 section.v3 { background: #FFFFFF; }
 .v3 .title { color: #0A2A43; }
 .v3 .sg h3 { color: #1E7FB8; }
 .v3 .sg p { color: #2B3E50; }
 .v3 .hero { position: absolute; box-sizing: border-box; background: #0A2A43; border-radius: 20px; }
-/* Light theme for the world model and proof slides */
+
 section.lt { background: #FFFFFF; }
 .lt .title { color: #0A2A43; }
 .lt .st { color: #1E7FB8; }
@@ -295,7 +296,7 @@ section.lt { background: #FFFFFF; }
 .lt .oh .amt { color: #B7791F; }
 .lt .ot { color: #3C4E5C; }
 
-/* APEX + platform slide */
+
 .ax .ax-lyr { position: absolute; display: flex; flex-direction: column; gap: 4px; }
 .ax .ax-lyr h3 { font-family: 'Newsreader', Georgia, serif; font-size: 30px; font-weight: 600; line-height: 1.15; color: #0A2A43; margin: 0; white-space: nowrap; }
 .ax .ax-lyr p { font-size: 21px; line-height: 1.3; color: #5B6B78; margin: 0; white-space: nowrap; }
@@ -318,7 +319,7 @@ section.lt { background: #FFFFFF; }
 .ax .ax-sys { position: absolute; display: flex; gap: 14px; }
 .ax .ax-sys p { flex: 1 1 0; box-sizing: border-box; height: 56px; line-height: 52px; background: #F4F7FA; border: 2px solid #D5DEE6; border-radius: 8px; font-size: 21px; font-weight: 600; color: #0A2A43; text-align: center; margin: 0; white-space: nowrap; }
 
-/* Transform tracks (proof slide) */
+
 .tk { position: absolute; box-sizing: border-box; display: flex; flex-direction: column; gap: 8px; padding: 16px; background: #0A2A43; border-radius: 16px; }
 .tk .tk-ln { flex: 1 1 0; display: flex; align-items: center; gap: 18px; padding: 8px 18px; background: #0E3352; border-radius: 12px; }
 .tk .tk-ln svg { flex: none; }
@@ -330,7 +331,7 @@ section.lt { background: #FFFFFF; }
 .tk .tk-ds b { font-weight: 600; color: #8FD0F0; }
 .tk-rd { position: absolute; font-size: 21px; line-height: 1.2; color: #3C4E5C; text-align: right; margin: 0; white-space: nowrap; }
 
-/* Stage cards (proof slide): weight builds Land → Expand → Transform */
+
 .sg-c { position: absolute; box-sizing: border-box; display: flex; flex-direction: column; justify-content: space-between; padding: 22px 20px 22px 20px; border-radius: 16px; }
 .sg-land { background: #F4F7FA; border: 2px solid #D5DEE6; }
 .sg-exp { background: #E1F0FA; border: 2px solid #B5D9F0; }
@@ -350,15 +351,15 @@ section.lt { background: #FFFFFF; }
 .tk .tk-bar svg { flex: none; }
 .tk .tk-bar p { font-size: 24px; line-height: 1; font-weight: 600; color: #0A2A43; margin: 0; white-space: nowrap; }
 
-/* Footnote */
-.fn { position: absolute; font-size: 21px; line-height: 1.2; color: #5B6B78; margin: 0; }
+
+.fn { position: absolute; font-size: 24px; line-height: 1.2; color: #5B6B78; margin: 0; }
 
 </style>
 </head>
 <body>
-<main class="deck" aria-roledescription="carousel" aria-label="xVector Labs – Vision">
-<div class="wrap" data-i="0" aria-roledescription="slide" aria-label="1 of 4: Our Vision: From one app to a transformed enterprise"><div class="box">
-<section id="vision3" class="v2 v3" data-transition="fade">
+<main class="xv-deck" aria-roledescription="carousel" aria-label="xVector Labs – Vision">
+<div class="xv-wrap" data-i="0" aria-roledescription="slide" aria-label="1 of 4: Our Vision: From one app to a transformed enterprise"><div class="xv-box">
+<section id="slide-1" class="v2 v3" data-transition="fade">
 <h1 class="title" style="transform:translate(0, -35px)">Our Vision: From one app to a transformed enterprise</h1>
 <div class="host" style="height:728px; margin-top:24px">
 <div class="hero" style="left:0px; top:166px; width:1664px; height:490px"></div>
@@ -391,24 +392,25 @@ section.lt { background: #FFFFFF; }
 
 </section>
 </div></div>
-<div class="wrap" data-i="1" aria-roledescription="slide" aria-label="2 of 4: Our Approach: A business world model that compounds"><div class="box">
-<section id="worldmodel" class="v2 p2 p3 lt" data-transition="fade">
+<div class="xv-wrap" data-i="1" aria-roledescription="slide" aria-label="2 of 4: Our Approach: A business world model that compounds"><div class="xv-box">
+<section id="slide-2" class="v2 p2 p3 lt" data-transition="fade">
 <h1 class="title" style="transform:translate(0, -35px)">Our Approach: A business world model that compounds</h1>
 <div class="host" style="height:728px; margin-top:24px">
-<svg aria-label="One card on the left shows how the model is built: forward-deployed strategists, joined by a short line to xVector APEX + Platform. One arrow runs from the card into the business world model in the centre. An arrow runs from the model to a card on the right listing three numbered steps joined by short lines, and an amber loop arrow returns from the highlighted last step to the first." width="1664" height="728" viewBox="0 0 1664 728" style="position:absolute; left:0; top:0"><defs><marker id="p3y" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#E39B2D" stroke="none"/></marker><marker id="p3a" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#1E7FB8" stroke="none"/></marker></defs><path d="M450 389 H490 V374 L514 400 L490 426 V411 H450 Z" fill="#1E7FB8" stroke="#1E7FB8" stroke-width="2" stroke-linejoin="round"/><path d="M1110 389 H1150 V374 L1174 400 L1150 426 V411 H1110 Z" fill="#1E7FB8" stroke="#1E7FB8" stroke-width="2" stroke-linejoin="round"/><path d="M1620 612 H1652 V188 H1648" fill="none" stroke="#E39B2D" stroke-width="12" stroke-linejoin="miter"/><path d="M1649 164 L1623 188 L1649 212 Z" fill="#E39B2D"/></svg>
+<svg aria-label="One card on the left shows how the model is built: forward-deployed strategists, joined by a short line to xVector APEX + Platform. One arrow runs from the card into the business world model in the centre. An arrow runs from the model to a card on the right listing three numbered steps joined by short lines, and an amber loop arrow returns from the highlighted last step to the first." width="1664" height="728" viewBox="0 0 1664 728" style="position:absolute; left:0; top:0"><defs><marker id="p3y" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#E39B2D" stroke="none"/></marker><marker id="p3a" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#1E7FB8" stroke="none"/></marker></defs><path d="M450 389 H490 V374 L514 400 L490 426 V411 H450 Z" fill="#1E7FB8" stroke="#1E7FB8" stroke-width="2" stroke-linejoin="round"/><path d="M1110 389 H1150 V374 L1174 400 L1150 426 V411 H1110 Z" fill="#1E7FB8" stroke="#1E7FB8" stroke-width="2" stroke-linejoin="round"/></svg>
 <h3 class="st" style="left:0px; top:0px; width:440px">How it’s built</h3>
 <h3 class="st" style="left:520px; top:0px; width:580px">What it captures</h3>
 <h3 class="st" style="left:1180px; top:0px; width:484px">Why it compounds</h3>
 <div class="src3" style="left:0px; top:80px; width:440px; height:640px"><div class="r3"><svg width="56" height="56" viewBox="0 0 34 34" aria-label="Person tile"><rect x="1.5" y="1.5" width="31" height="31" rx="8" fill="#1E7FB8" stroke="#FFFFFF" stroke-width="2.5"/><circle cx="17" cy="12.5" r="4.6" fill="none" stroke="#FFFFFF" stroke-width="2.2"/><path d="M8.5 26.5 C8.5 21 12.2 18.6 17 18.6 C21.8 18.6 25.5 21 25.5 26.5" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round"/></svg><p>Forward‑deployed strategists</p></div><div class="cn3"></div><div class="r3"><svg width="56" height="56" viewBox="0 0 34 34" aria-label="Gear tile"><rect x="1.5" y="1.5" width="31" height="31" rx="8" fill="#1E7FB8" stroke="#FFFFFF" stroke-width="2.5"/><path d="M15.06 9.76 L15.37 6.73 L18.63 6.73 L18.94 9.76 A7.5 7.5 0 0 1 20.75 10.50 L23.11 8.59 L25.41 10.89 L23.50 13.25 A7.5 7.5 0 0 1 24.24 15.06 L27.27 15.37 L27.27 18.63 L24.24 18.94 A7.5 7.5 0 0 1 23.50 20.75 L25.41 23.11 L23.11 25.41 L20.75 23.50 A7.5 7.5 0 0 1 18.94 24.24 L18.63 27.27 L15.37 27.27 L15.06 24.24 A7.5 7.5 0 0 1 13.25 23.50 L10.89 25.41 L8.59 23.11 L10.50 20.75 A7.5 7.5 0 0 1 9.76 18.94 L6.73 18.63 L6.73 15.37 L9.76 15.06 A7.5 7.5 0 0 1 10.50 13.25 L8.59 10.89 L10.89 8.59 L13.25 10.50 A7.5 7.5 0 0 1 15.06 9.76 Z" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linejoin="round"/><circle cx="17" cy="17" r="3.1" fill="none" stroke="#FFFFFF" stroke-width="2.2"/></svg><p>xVector APEX +&nbsp;Platform</p></div></div>
 <div class="wm" style="left:520px; top:80px; width:580px; height:640px"><svg width="64" height="64" viewBox="0 0 56 56" aria-label="World model"><circle cx="28" cy="28" r="20" fill="none" stroke="#FFFFFF" stroke-width="3"/><ellipse cx="28" cy="28" rx="9" ry="20" fill="none" stroke="#FFFFFF" stroke-width="3"/><path d="M8 28 H48 M12 18 H44 M12 38 H44" fill="none" stroke="#FFFFFF" stroke-width="2.5"/></svg><p class="wt">Business world model</p><p class="row">Domain/app requirements, specs</p><p class="row">Business entities and relationships</p><p class="row">Semantic catalog</p><p class="row">Business rules, configurations</p><p class="row">Decisioning logic, skills</p><p class="row">Revision history, decisions</p><p class="row">Experiments and learnings</p></div>
-<div class="stp3" style="left:1180px; top:80px; width:440px; height:640px"><div class="r4"><p class="n">1</p><p class="s">A new app starts from the model</p></div><div class="cn4"></div><div class="r4"><p class="n">2</p><p class="s">Running app adds context, data and learning</p></div><div class="cn4"></div><div class="r4 pay"><p class="n">3</p><p class="s">Next app costs less and delivers more</p></div></div>
+<div class="stp3" style="left:1180px; top:80px; width:484px; height:640px; padding:48px 64px 48px 16px"><div class="r4"><p class="n">1</p><p class="s">A new app starts<br>from the model</p></div><div class="cn4"></div><div class="r4"><p class="n">2</p><p class="s">Running app adds context, data and learning</p></div><div class="cn4"></div><div class="r4 pay"><p class="n">3</p><p class="s">Next app costs less and delivers more</p></div></div>
+<svg width="1664" height="728" viewBox="0 0 1664 728" style="position:absolute; left:0; top:0; pointer-events:none" aria-hidden="true"><path d="M1596 612 H1632 V188 H1624" fill="none" stroke="#E39B2D" stroke-width="12" stroke-linejoin="miter"/><path d="M1625 164 L1599 188 L1625 212 Z" fill="#E39B2D"/></svg>
 </div>
 <p class="fn" style="left:128px; bottom:56px; width:1664px">APEX: Agentic Process Exploration</p>
 
 </section>
 </div></div>
-<div class="wrap" data-i="2" aria-roledescription="slide" aria-label="3 of 4: Our Technology: AI-native platform and process"><div class="box">
-<section id="apex" class="lt ax" data-transition="fade">
+<div class="xv-wrap" data-i="2" aria-roledescription="slide" aria-label="3 of 4: Our Technology: AI-native platform and process"><div class="xv-box">
+<section id="slide-3" class="lt ax" data-transition="fade">
 <h1 class="title" style="transform:translate(0, -36px)">Our Technology: AI-native platform and process</h1>
 <div class="host" style="height:728px; margin-top:24px">
 <svg aria-label="xVector APEX runs as a line of five steps: discovery, strategy and use-case review, requirements, implementation spec and build, ending in a blue box, your app, live. A loop labelled curate ongoing updates runs from the live app back to requirements. The last four steps are bracketed and mapped down to the platform blocks. The live app has a two-way governed link to the platform. The platform, a navy block, reads from and writes back to your systems below it." width="1664" height="728" viewBox="0 0 1664 728" style="position:absolute; left:0; top:0"><defs><marker id="axN" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#0A2A43"/></marker><marker id="axB" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#1E7FB8"/></marker></defs><path d="M258 144 H1356.6" fill="none" stroke="#0A2A43" stroke-width="3" stroke-linecap="round" marker-end="url(#axN)"/><path d="M1517.2 89 V70 Q1517.2 54 1501.5 54 H867.2 Q851.6 54 851.6 70 V125" fill="none" stroke="#1E7FB8" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#axB)"/><path d="M305.4 127 L322.4 144 L305.4 161 L288.4 144 Z" fill="#0A2A43"/><path d="M567.7 127 L584.7 144 L567.7 161 L550.7 144 Z" fill="#0A2A43"/><path d="M851.6 127 L868.6 144 L851.6 161 L834.6 144 Z" fill="#0A2A43"/><path d="M1092.4 127 L1109.4 144 L1092.4 161 L1075.4 144 Z" fill="#0A2A43"/><path d="M1284.2 127 L1301.2 144 L1284.2 161 L1267.2 144 Z" fill="#0A2A43"/><path d="M1184.4 37 L1201.4 54 L1184.4 71 L1167.4 54 Z" fill="#0A2A43"/><path d="M567.7 222 H1284.2 M567.7 206 V222 M851.6 206 V222 M1092.4 206 V222 M1284.2 206 V222" fill="none" stroke="#1E7FB8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M926.0 222 V279" fill="none" stroke="#1E7FB8" stroke-width="2.5" stroke-linecap="round" marker-end="url(#axB)"/><path d="M1517.2 202 V279" fill="none" stroke="#1E7FB8" stroke-width="2.5" stroke-linecap="round" marker-start="url(#axB)" marker-end="url(#axB)"/><path d="M926.0 648 V608" fill="none" stroke="#1E7FB8" stroke-width="2.5" stroke-linecap="round" marker-start="url(#axB)" marker-end="url(#axB)"/><path d="M420.9 658 V648 H1644.4 V658" fill="none" stroke="#1E7FB8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -418,7 +420,7 @@ section.lt { background: #FFFFFF; }
 <div class="ax-live" style="left:1370.4px; top:89px; width:293.6px; height:110px"><svg width="40" height="40" viewBox="0 0 34 34" aria-label="App"><circle cx="17" cy="17" r="17" fill="#FFFFFF"/><path d="M24.2 13.2 A8.5 8.5 0 1 1 18.3 8.5" fill="none" stroke="#1E7FB8" stroke-width="3" stroke-linecap="round"/><path d="M18.3 4.5 L23.8 8.5 L18.3 12.5 Z" fill="#1E7FB8"/></svg><p>Customer App</p></div>
 <p class="ax-cap" style="left:939.7px; top:239px">Mapped to platform blocks</p>
 <p class="ax-cap" style="left:1530.9px; top:239px">Governed</p>
-<div class="ax-pf" style="left:0px; top:282px; width:1664px; height:320px"><svg aria-label="Brackets grouping the platform blocks" width="1664" height="320" viewBox="0 0 1664 320" style="position:absolute; left:0; top:0"><path d="M420.9 66 V58 H1130.5 V66 M1174.6 66 V58 H1644.4 V66 M420.9 254 V246 H1644.4 V254" fill="none" stroke="#8FD0F0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><div class="ax-lyr" style="left:29px; top:126px"><h3>xVector platform</h3><p>Runtime, in customer environment</p></div><div class="ax-grp" style="left:420.9px; top:22px"><p class="ax-gl">Building blocks</p><div class="ax-bb"><p class="ax-ch">Data sources</p><p class="ax-ch">Datasets</p><p class="ax-ch">Models</p><p class="ax-ch">AI agents</p><p class="ax-ch">Reports</p><p class="ax-ch">Output destinations</p></div></div><div class="ax-grp" style="left:1174.6px; top:22px"><p class="ax-gl">Governs it</p><div class="ax-gv"><p class="ax-ch" style="grid-row:span 2; height:116px; line-height:116px">Metagraph</p><p class="ax-ch">Observability</p><p class="ax-ch">Versioning</p><p class="ax-ch">Orchestration</p><p class="ax-ch">Governance</p></div></div><div class="ax-grp" style="left:420.9px; top:210px"><p class="ax-gl">Runs every app</p><div class="ax-run"><p class="ax-ch">Drivers</p><p class="ax-ch">Storage</p><p class="ax-ch">Scalable compute</p></div></div></div>
+<div class="ax-pf" style="left:0px; top:282px; width:1664px; height:320px"><svg aria-label="Brackets grouping the platform blocks" width="1664" height="320" viewBox="0 0 1664 320" style="position:absolute; left:0; top:0"><path d="M420.9 66 V58 H1130.5 V66 M1174.6 66 V58 H1644.4 V66 M420.9 254 V246 H1644.4 V254" fill="none" stroke="#8FD0F0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><div class="ax-lyr" style="left:29px; top:126px"><h3>xVector platform</h3><p>Runtime, in customer environment</p></div><div class="ax-grp" style="left:420.9px; top:22px"><p class="ax-gl">Building blocks</p><div class="ax-bb"><p class="ax-ch">Data sources</p><p class="ax-ch">Datasets</p><p class="ax-ch">Models</p><p class="ax-ch">AI agents</p><p class="ax-ch">Reports</p><p class="ax-ch">Output destinations</p></div></div><div class="ax-grp" style="left:1174.6px; top:22px"><p class="ax-gl">Governs it</p><div class="ax-gv"><p class="ax-ch" style="grid-row:span 2; height:116px; line-height:116px">MetaGraph</p><p class="ax-ch">Observability</p><p class="ax-ch">Versioning</p><p class="ax-ch">Orchestration</p><p class="ax-ch">Governance</p></div></div><div class="ax-grp" style="left:420.9px; top:210px"><p class="ax-gl">Runs every app</p><div class="ax-run"><p class="ax-ch">Drivers</p><p class="ax-ch">Storage</p><p class="ax-ch">Scalable compute</p></div></div></div>
 <p class="ax-cap" style="left:939.7px; top:614px">Read and write-back</p>
 <div class="ax-lyr" style="left:29px; top:677px"><h3>Customer systems</h3></div>
 <div class="ax-sys" style="left:420.9px; top:666px; width:1223.5px"><p>ERP</p><p>CRM</p><p>Data warehouse</p><p>EMR/EHR</p><p>Planning</p><p>Flat files</p></div>
@@ -427,8 +429,8 @@ section.lt { background: #FFFFFF; }
 
 </section>
 </div></div>
-<div class="wrap" data-i="3" aria-roledescription="slide" aria-label="4 of 4: Update: Transformation of a Healthcare RCM customer"><div class="box">
-<section id="synergen" class="v2 p2 lt" data-transition="fade">
+<div class="xv-wrap" data-i="3" aria-roledescription="slide" aria-label="4 of 4: Update: Transformation of a Healthcare RCM customer"><div class="xv-box">
+<section id="slide-4" class="v2 p2 lt" data-transition="fade">
 <h1 style="flex:0 0 auto; font-family:Newsreader, Georgia, serif; font-size:64px; font-weight:600; line-height:1.1; transform:translate(0, -38px); margin:0" class="title">Update: Transformation of a Healthcare RCM customer</h1>
 <div class="host" style="height:728px; margin-top:24px">
 <svg aria-label="Progress bar: solid under Land and Expand, built and demoed and deploying now; dashed under Transform, identified and in discussion; an amber marker shows today between them. Below it, each stage lists its apps with version numbers: Land has Revenue Insights 1.0; Expand has Revenue Insights 2.0 and three new apps at 1.0; Transform, the merged final stage, shows three planned moves toward enterprise value (interconnected apps, HR workflow changes and AI-native architecture) beside RCM 2.0 drawn as a loop: opportunity assessment, denial risk and revenue insights feeding one another around a cycle. A line separates this from the outcome cards beneath: one each for Land and Expand, two for Transform." width="1664" height="728" viewBox="0 0 1664 728" style="position:absolute;left:0;top:0;transform:translate(0, -15px)">
@@ -441,13 +443,13 @@ section.lt { background: #FFFFFF; }
 
 </svg>
 <p class="bl on" style="left:24px;top:48px;width:780px;transform:translate(0, -15px)">Deploying now</p>
-<p class="bl off" style="left:880px;top:48px;width:760px;transform:translate(-2px, -14px)">Opportunities under review with customer</p>
+<p class="bl off" style="left:880px;top:48px;width:760px;transform:translate(-2px, -14px)">Opportunities under review with the customer</p>
 <h3 class="st" style="left:0px;top:146px;width:404px;transform:translate(0, -15px)">Land</h3>
 <h3 class="st" style="left:428px;top:146px;width:404px;transform:translate(0, -15px)">Expand</h3>
 <h3 class="st" style="left:856px;top:146px;width:784px;transform:translate(0, -15px)">Transform</h3>
-<div class="sg-c sg-land" style="left:0px;top:206px;width:404px;height:520px;transform:translate(0, -15px)"><div class="sg-apps"><div class="arow"><svg width="40" height="40" viewBox="0 0 34 34" aria-label="App tile"><rect x="1.5" y="1.5" width="31" height="31" rx="8" fill="#1E7FB8" stroke="#0A2A43" stroke-width="2.5"/><path d="M24.2 13.2 A8.5 8.5 0 1 1 18.3 8.5" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/><path d="M18.3 4.5 L23.8 8.5 L18.3 12.5 Z" fill="#FFFFFF"/></svg><p class="anm">Revenue Insights <span class="vn">1.0</span></p></div><div class="sg-arw"><svg width="40" height="26" viewBox="0 0 40 26" aria-label="Replaced"><path d="M20 24 V6 M13 12 L20 5 L27 12" fill="none" stroke="#9FB0BF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="sg-old"><svg width="40" height="40" viewBox="0 0 34 34" aria-label="Legacy dashboard"><rect x="1.5" y="1.5" width="31" height="31" rx="8" fill="#FFFFFF" stroke="#9FB0BF" stroke-width="2"/><path d="M9 24 V18 M14 24 V12 M19 24 V15 M24 24 V9" fill="none" stroke="#9FB0BF" stroke-width="2.6" stroke-linecap="round"/></svg><p>QlikView dashboards</p></div></div><div class="sg-out"><p class="sg-oh">Migration from Legacy BI</p><p class="sg-ot">Replaced QlikView dashboards with more capabilities at lower cost.</p></div></div>
-<div class="sg-c sg-exp" style="left:428px;top:206px;width:404px;height:520px;transform:translate(0, -15px)"><div class="sg-apps"><div class="arow"><svg width="40" height="40" viewBox="0 0 34 34" aria-label="App tile"><rect x="1.5" y="1.5" width="31" height="31" rx="8" fill="#1E7FB8" stroke="#0A2A43" stroke-width="2.5"/><path d="M24.2 13.2 A8.5 8.5 0 1 1 18.3 8.5" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/><path d="M18.3 4.5 L23.8 8.5 L18.3 12.5 Z" fill="#FFFFFF"/></svg><p class="anm">Revenue Insights <span class="vn">2.0</span></p></div><div class="arow"><svg width="40" height="40" viewBox="0 0 34 34" aria-label="App tile"><rect x="1.5" y="1.5" width="31" height="31" rx="8" fill="#1E7FB8" stroke="#0A2A43" stroke-width="2.5"/><path d="M24.2 13.2 A8.5 8.5 0 1 1 18.3 8.5" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/><path d="M18.3 4.5 L23.8 8.5 L18.3 12.5 Z" fill="#FFFFFF"/></svg><p class="anm">Opportunity Assessment <span class="vn">1.0</span></p></div><div class="arow"><svg width="40" height="40" viewBox="0 0 34 34" aria-label="App tile"><rect x="1.5" y="1.5" width="31" height="31" rx="8" fill="#1E7FB8" stroke="#0A2A43" stroke-width="2.5"/><path d="M24.2 13.2 A8.5 8.5 0 1 1 18.3 8.5" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/><path d="M18.3 4.5 L23.8 8.5 L18.3 12.5 Z" fill="#FFFFFF"/></svg><p class="anm">Claims Denial <span class="vn">1.0</span></p></div><div class="arow"><svg width="40" height="40" viewBox="0 0 34 34" aria-label="App tile"><rect x="1.5" y="1.5" width="31" height="31" rx="8" fill="#1E7FB8" stroke="#0A2A43" stroke-width="2.5"/><path d="M24.2 13.2 A8.5 8.5 0 1 1 18.3 8.5" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/><path d="M18.3 4.5 L23.8 8.5 L18.3 12.5 Z" fill="#FFFFFF"/></svg><p class="anm">HR Productivity <span class="vn">1.0</span></p></div></div><div class="sg-out"><p class="sg-oh">AI upgrade, 3 new apps</p><p class="sg-ot">Added AI Agents and a Semantic Catalog. New apps extend into business development and HR functions.</p></div></div>
-<div class="tk" style="left:856px;top:206px;width:808px;height:520px;transform:translate(0, -15px)"><div class="tk-ln"><svg width="48" height="48" viewBox="0 0 34 34" aria-label="Linked apps"><rect x="0" y="0" width="34" height="34" rx="8" fill="#F2B84B"/><rect x="6" y="6" width="8" height="8" rx="2" fill="none" stroke="#0A2A43" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><rect x="20" y="6" width="8" height="8" rx="2" fill="none" stroke="#0A2A43" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><rect x="13" y="20" width="8" height="8" rx="2" fill="none" stroke="#0A2A43" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M14 10 H20 M11 14 L15 20 M23 14 L19 20" fill="none" stroke="#0A2A43" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><div class="tk-tx"><div class="tk-hd"><p class="tk-nm">Interconnected apps</p></div><p class="tk-ds">Link <b>Opportunity Assessment</b>, <b>Claims Denial</b> and <b>Revenue Insights</b> with shared data and insights and customized views.</p></div></div><div class="tk-ln"><svg width="48" height="48" viewBox="0 0 34 34" aria-label="AI sparkle"><rect x="0" y="0" width="34" height="34" rx="8" fill="#F2B84B"/><path d="M14.5 8 Q15.6 17.4 25 18.5 Q15.6 19.6 14.5 29 Q13.4 19.6 4 18.5 Q13.4 17.4 14.5 8 Z" fill="none" stroke="#0A2A43" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M25 4.5 Q25.5 8.5 29.5 9 Q25.5 9.5 25 13.5 Q24.5 9.5 20.5 9 Q24.5 8.5 25 4.5 Z" fill="none" stroke="#0A2A43" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><div class="tk-tx"><div class="tk-hd"><p class="tk-nm">AI-native architecture replacing legacy BI infrastructure</p></div><p class="tk-ds">Every app to be agentic with human-in-the-middle to go from passive “reporting” to active decisioning.</p></div></div><div class="tk-ln"><svg width="48" height="48" viewBox="0 0 34 34" aria-label="Team lead and staff"><rect x="0" y="0" width="34" height="34" rx="8" fill="#F2B84B"/><circle cx="13" cy="11.5" r="4" fill="none" stroke="#0A2A43" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M5.5 26 C5.5 20.5 8.8 18.5 13 18.5 C17.2 18.5 20.5 20.5 20.5 26" fill="none" stroke="#0A2A43" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="23" cy="13" r="3.2" fill="none" stroke="#0A2A43" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M22.5 18.6 C26 18.6 28.5 20.4 28.5 25" fill="none" stroke="#0A2A43" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><div class="tk-tx"><div class="tk-hd"><p class="tk-nm">Improving operational staff productivity</p></div><p class="tk-ds"><b>HR Productivity</b> app is highlighting workflow opportunities to unlock much better labor to task allocation</p></div></div><div class="tk-ln"><svg width="48" height="48" viewBox="0 0 34 34" aria-label="Rising trend"><rect x="0" y="0" width="34" height="34" rx="8" fill="#F2B84B"/><path d="M6 25 L13 18 L18 22 L27 11 M21 11 H27 V17" fill="none" stroke="#0A2A43" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><div class="tk-tx"><div class="tk-hd"><p class="tk-nm">Business development engine</p></div><p class="tk-ds">Faster <b>Opportunity Assessments</b> mean more proposals, sooner, with better odds. Synthetic data makes custom-app demos fast.</p></div></div><div class="tk-bar"><svg width="32" height="32" viewBox="0 0 34 34" aria-hidden="true"><path d="M20.40 8.13 A9.5 9.5 0 0 1 26.49 16.50 M22.98 24.38 A9.5 9.5 0 0 1 12.69 25.46 M7.62 18.49 A9.5 9.5 0 0 1 11.83 9.03" fill="none" stroke="#0A2A43" stroke-width="2.2" stroke-linecap="round"/><path d="M26.62 19.10 L28.27 16.11 L24.67 16.30 Z M10.37 24.28 L12.14 27.20 L13.77 24.00 Z M14.01 7.62 L10.59 7.69 L12.55 10.71 Z" fill="#0A2A43"/><circle cx="17.00" cy="7.50" r="2.7" fill="#0A2A43"/><circle cx="25.23" cy="21.75" r="2.7" fill="#0A2A43"/><circle cx="8.77" cy="21.75" r="2.7" fill="#0A2A43"/></svg><p>Every track lifts revenue and margin</p></div></div>
+<div class="sg-c sg-land" style="left:0px;top:206px;width:404px;height:520px;transform:translate(0, -15px)"><div class="sg-apps"><div class="arow"><svg width="40" height="40" viewBox="0 0 34 34" aria-label="App tile"><rect x="1.5" y="1.5" width="31" height="31" rx="8" fill="#1E7FB8" stroke="#0A2A43" stroke-width="2.5"/><path d="M24.2 13.2 A8.5 8.5 0 1 1 18.3 8.5" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/><path d="M18.3 4.5 L23.8 8.5 L18.3 12.5 Z" fill="#FFFFFF"/></svg><p class="anm">Revenue Insights <span class="vn">1.0</span></p></div><div class="sg-arw"><svg width="40" height="26" viewBox="0 0 40 26" aria-label="Replaced"><path d="M20 24 V6 M13 12 L20 5 L27 12" fill="none" stroke="#9FB0BF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="sg-old"><svg width="40" height="40" viewBox="0 0 34 34" aria-label="Legacy dashboard"><rect x="1.5" y="1.5" width="31" height="31" rx="8" fill="#FFFFFF" stroke="#9FB0BF" stroke-width="2"/><path d="M9 24 V18 M14 24 V12 M19 24 V15 M24 24 V9" fill="none" stroke="#9FB0BF" stroke-width="2.6" stroke-linecap="round"/></svg><p>QlikView dashboards</p></div></div><div class="sg-out"><p class="sg-oh">Migration from legacy BI</p><p class="sg-ot">Replaced QlikView dashboards with more capabilities at lower cost.</p></div></div>
+<div class="sg-c sg-exp" style="left:428px;top:206px;width:404px;height:520px;transform:translate(0, -15px)"><div class="sg-apps"><div class="arow"><svg width="40" height="40" viewBox="0 0 34 34" aria-label="App tile"><rect x="1.5" y="1.5" width="31" height="31" rx="8" fill="#1E7FB8" stroke="#0A2A43" stroke-width="2.5"/><path d="M24.2 13.2 A8.5 8.5 0 1 1 18.3 8.5" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/><path d="M18.3 4.5 L23.8 8.5 L18.3 12.5 Z" fill="#FFFFFF"/></svg><p class="anm">Revenue Insights <span class="vn">2.0</span></p></div><div class="arow"><svg width="40" height="40" viewBox="0 0 34 34" aria-label="App tile"><rect x="1.5" y="1.5" width="31" height="31" rx="8" fill="#1E7FB8" stroke="#0A2A43" stroke-width="2.5"/><path d="M24.2 13.2 A8.5 8.5 0 1 1 18.3 8.5" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/><path d="M18.3 4.5 L23.8 8.5 L18.3 12.5 Z" fill="#FFFFFF"/></svg><p class="anm">Opportunity Assessment <span class="vn">1.0</span></p></div><div class="arow"><svg width="40" height="40" viewBox="0 0 34 34" aria-label="App tile"><rect x="1.5" y="1.5" width="31" height="31" rx="8" fill="#1E7FB8" stroke="#0A2A43" stroke-width="2.5"/><path d="M24.2 13.2 A8.5 8.5 0 1 1 18.3 8.5" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/><path d="M18.3 4.5 L23.8 8.5 L18.3 12.5 Z" fill="#FFFFFF"/></svg><p class="anm">Claims Denial <span class="vn">1.0</span></p></div><div class="arow"><svg width="40" height="40" viewBox="0 0 34 34" aria-label="App tile"><rect x="1.5" y="1.5" width="31" height="31" rx="8" fill="#1E7FB8" stroke="#0A2A43" stroke-width="2.5"/><path d="M24.2 13.2 A8.5 8.5 0 1 1 18.3 8.5" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/><path d="M18.3 4.5 L23.8 8.5 L18.3 12.5 Z" fill="#FFFFFF"/></svg><p class="anm">HR Productivity <span class="vn">1.0</span></p></div></div><div class="sg-out"><p class="sg-oh">AI upgrade, 3 new apps</p><p class="sg-ot">Added AI agents and a semantic catalog. New apps extend into business development and HR.</p></div></div>
+<div class="tk" style="left:856px;top:206px;width:808px;height:520px;transform:translate(0, -15px)"><div class="tk-ln"><svg width="48" height="48" viewBox="0 0 34 34" aria-label="Linked apps"><rect x="0" y="0" width="34" height="34" rx="8" fill="#F2B84B"/><rect x="6" y="6" width="8" height="8" rx="2" fill="none" stroke="#0A2A43" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><rect x="20" y="6" width="8" height="8" rx="2" fill="none" stroke="#0A2A43" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><rect x="13" y="20" width="8" height="8" rx="2" fill="none" stroke="#0A2A43" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M14 10 H20 M11 14 L15 20 M23 14 L19 20" fill="none" stroke="#0A2A43" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><div class="tk-tx"><div class="tk-hd"><p class="tk-nm">Interconnected apps</p></div><p class="tk-ds">Link <b>Opportunity Assessment</b>, <b>Claims Denial</b> and <b>Revenue Insights</b> with shared data and insights and customized views.</p></div></div><div class="tk-ln"><svg width="48" height="48" viewBox="0 0 34 34" aria-label="AI sparkle"><rect x="0" y="0" width="34" height="34" rx="8" fill="#F2B84B"/><path d="M14.5 8 Q15.6 17.4 25 18.5 Q15.6 19.6 14.5 29 Q13.4 19.6 4 18.5 Q13.4 17.4 14.5 8 Z" fill="none" stroke="#0A2A43" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M25 4.5 Q25.5 8.5 29.5 9 Q25.5 9.5 25 13.5 Q24.5 9.5 20.5 9 Q24.5 8.5 25 4.5 Z" fill="none" stroke="#0A2A43" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><div class="tk-tx"><div class="tk-hd"><p class="tk-nm">AI-native architecture replacing legacy BI infrastructure</p></div><p class="tk-ds">Every app moves from reporting to actions a person approves.</p></div></div><div class="tk-ln"><svg width="48" height="48" viewBox="0 0 34 34" aria-label="Team lead and staff"><rect x="0" y="0" width="34" height="34" rx="8" fill="#F2B84B"/><circle cx="13" cy="11.5" r="4" fill="none" stroke="#0A2A43" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M5.5 26 C5.5 20.5 8.8 18.5 13 18.5 C17.2 18.5 20.5 20.5 20.5 26" fill="none" stroke="#0A2A43" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="23" cy="13" r="3.2" fill="none" stroke="#0A2A43" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M22.5 18.6 C26 18.6 28.5 20.4 28.5 25" fill="none" stroke="#0A2A43" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><div class="tk-tx"><div class="tk-hd"><p class="tk-nm">Improving operational staff productivity</p></div><p class="tk-ds">The <b>HR Productivity</b> app shows how to match staff to tasks.</p></div></div><div class="tk-ln"><svg width="48" height="48" viewBox="0 0 34 34" aria-label="Rising trend"><rect x="0" y="0" width="34" height="34" rx="8" fill="#F2B84B"/><path d="M6 25 L13 18 L18 22 L27 11 M21 11 H27 V17" fill="none" stroke="#0A2A43" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><div class="tk-tx"><div class="tk-hd"><p class="tk-nm">Business development engine</p></div><p class="tk-ds">Faster <b>Opportunity Assessments</b> mean more proposals, sooner, with better odds. Synthetic data makes custom-app demos fast.</p></div></div><div class="tk-bar"><svg width="32" height="32" viewBox="0 0 34 34" aria-hidden="true"><path d="M20.40 8.13 A9.5 9.5 0 0 1 26.49 16.50 M22.98 24.38 A9.5 9.5 0 0 1 12.69 25.46 M7.62 18.49 A9.5 9.5 0 0 1 11.83 9.03" fill="none" stroke="#0A2A43" stroke-width="2.2" stroke-linecap="round"/><path d="M26.62 19.10 L28.27 16.11 L24.67 16.30 Z M10.37 24.28 L12.14 27.20 L13.77 24.00 Z M14.01 7.62 L10.59 7.69 L12.55 10.71 Z" fill="#0A2A43"/><circle cx="17.00" cy="7.50" r="2.7" fill="#0A2A43"/><circle cx="25.23" cy="21.75" r="2.7" fill="#0A2A43"/><circle cx="8.77" cy="21.75" r="2.7" fill="#0A2A43"/></svg><p>Every track lifts revenue and margin</p></div></div>
 
 <svg width="32" height="32" viewBox="0 0 32 32" aria-label="Next stage" style="position:absolute;left:400px;top:450px;transform:translate(0, -15px)"><circle cx="16" cy="16" r="15" fill="#FFFFFF" stroke="#B5D9F0" stroke-width="2"/><path d="M13.5 10 L19.5 16 L13.5 22" fill="none" stroke="#1E7FB8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><svg width="32" height="32" viewBox="0 0 32 32" aria-label="Next stage" style="position:absolute;left:828px;top:450px;transform:translate(0, -15px)"><circle cx="16" cy="16" r="15" fill="#FFFFFF" stroke="#B5D9F0" stroke-width="2"/><path d="M13.5 10 L19.5 16 L13.5 22" fill="none" stroke="#1E7FB8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
 </div>
@@ -456,44 +458,44 @@ section.lt { background: #FFFFFF; }
 </section>
 </div></div>
 </main>
-<div class="bar" id="bar">
-  <a class="home" href="../" title="Home"><svg viewBox="0 0 24 24"><path d="M3.5 11 12 4l8.5 7"/><path d="M6 9.5V20h4.5v-5.5h3V20H18V9.5"/></svg>Home</a>
-  <button class="nav" id="prev" title="Previous (&#8592;)" aria-label="Previous slide"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button>
-  <span class="count nav" id="count" aria-live="polite">1 / 4</span>
-  <button class="nav" id="next" title="Next (&#8594;)" aria-label="Next slide"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button>
-  <button id="list" title="Switch view"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="6" rx="1.5"/><rect x="4" y="14" width="16" height="6" rx="1.5"/></svg><span id="listlbl">All slides</span></button>
-  <button class="nav" id="full" title="Full screen (F)" aria-label="Full screen"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+<div class="xv-bar" id="xv-bar">
+  <a class="xv-home" href="../" title="Home"><svg viewBox="0 0 24 24"><path d="M3.5 11 12 4l8.5 7"/><path d="M6 9.5V20h4.5v-5.5h3V20H18V9.5"/></svg>Home</a>
+  <button class="xv-nav" id="xv-prev" title="Previous (&#8592;)" aria-label="Previous slide"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button>
+  <span class="xv-count xv-nav" id="xv-count" aria-live="polite">1 / 4</span>
+  <button class="xv-nav" id="xv-next" title="Next (&#8594;)" aria-label="Next slide"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button>
+  <button id="xv-list" title="Switch view"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="6" rx="1.5"/><rect x="4" y="14" width="16" height="6" rx="1.5"/></svg><span id="xv-listlbl">All slides</span></button>
+  <button class="xv-nav" id="xv-full" title="Full screen (F)" aria-label="Full screen"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
 </div>
 <script>
 (function(){
-  var W=1920,H=1080, wraps=[].slice.call(document.querySelectorAll('.wrap')), N=wraps.length, i=0;
-  var body=document.body, count=document.getElementById('count'), bar=document.getElementById('bar');
-  var listBtn=document.getElementById('list'), listLbl=document.getElementById('listlbl');
+  var W=1920,H=1080, wraps=[].slice.call(document.querySelectorAll('.xv-wrap')), N=wraps.length, i=0;
+  var body=document.body, count=document.getElementById('xv-count'), bar=document.getElementById('xv-bar');
+  var listBtn=document.getElementById('xv-list'), listLbl=document.getElementById('xv-listlbl');
   var userChoseMode=false;
   function phoneUpright(){ return window.innerWidth<820 && window.innerHeight>window.innerWidth; }
   function fit(){
     var s;
-    if(body.classList.contains('list')){ s=Math.min(window.innerWidth-16, 1200)/W; }
+    if(body.classList.contains('xv-list')){ s=Math.min(window.innerWidth-16, 1200)/W; }
     else { s=Math.min(window.innerWidth/W, window.innerHeight/H); }
     document.documentElement.style.setProperty('--s', s);
   }
   function show(n, fromHash){
     i=Math.max(0, Math.min(N-1, n));
-    wraps.forEach(function(w,k){ w.classList.toggle('on', k===i); });
+    wraps.forEach(function(w,k){ w.classList.toggle('xv-on', k===i); });
     count.textContent=(i+1)+' / '+N;
     if(!fromHash){ try{ history.replaceState(null,'','#'+(i+1)); }catch(e){} }
   }
   function setList(on){
-    body.classList.toggle('list', on);
+    body.classList.toggle('xv-list', on);
     listLbl.textContent = on ? 'One slide' : 'All slides';
     fit();
     if(on){ wraps[i].scrollIntoView({block:'start'}); } else { show(i); }
   }
   function next(){ show(i+1); } function prev(){ show(i-1); }
-  document.getElementById('prev').onclick=function(e){ e.stopPropagation(); prev(); };
-  document.getElementById('next').onclick=function(e){ e.stopPropagation(); next(); };
-  listBtn.onclick=function(e){ e.stopPropagation(); userChoseMode=true; setList(!body.classList.contains('list')); };
-  document.getElementById('full').onclick=function(e){
+  document.getElementById('xv-prev').onclick=function(e){ e.stopPropagation(); prev(); };
+  document.getElementById('xv-next').onclick=function(e){ e.stopPropagation(); next(); };
+  listBtn.onclick=function(e){ e.stopPropagation(); userChoseMode=true; setList(!body.classList.contains('xv-list')); };
+  document.getElementById('xv-full').onclick=function(e){
     e.stopPropagation();
     var d=document, el=d.documentElement;
     if(d.fullscreenElement||d.webkitFullscreenElement){ (d.exitFullscreen||d.webkitExitFullscreen).call(d); }
@@ -502,28 +504,29 @@ section.lt { background: #FFFFFF; }
   document.addEventListener('keydown', function(e){
     if(e.metaKey||e.ctrlKey||e.altKey) return;
     var k=e.key;
-    if(body.classList.contains('list')){ if(k==='Escape'){ setList(false); } return; }
+    if((k===' '||k==='Enter') && e.target.closest && e.target.closest('a,button,input,textarea,select')) return;
+    if(body.classList.contains('xv-list')){ if(k==='Escape'){ setList(false); } return; }
     if(k==='ArrowRight'||k==='PageDown'||k===' '||k==='Enter'){ e.preventDefault(); next(); }
     else if(k==='ArrowLeft'||k==='PageUp'||k==='Backspace'){ e.preventDefault(); prev(); }
     else if(k==='Home'){ show(0); } else if(k==='End'){ show(N-1); }
-    else if(k==='f'||k==='F'){ document.getElementById('full').click(); }
+    else if(k==='f'||k==='F'){ document.getElementById('xv-full').click(); }
     wake();
   });
-  document.querySelector('.deck').addEventListener('click', function(e){
-    if(body.classList.contains('list')) return;
+  document.querySelector('.xv-deck').addEventListener('click', function(e){
+    if(body.classList.contains('xv-list')) return;
     if(e.target.closest('a')) return;
     if(e.clientX > window.innerWidth*0.35) next(); else prev();
   });
   var x0=null, y0=null;
   document.addEventListener('touchstart', function(e){ if(e.touches.length===1){ x0=e.touches[0].clientX; y0=e.touches[0].clientY; } }, {passive:true});
   document.addEventListener('touchend', function(e){
-    if(x0===null || body.classList.contains('list')) return;
+    if(x0===null || body.classList.contains('xv-list')) return;
     var dx=e.changedTouches[0].clientX-x0, dy=e.changedTouches[0].clientY-y0; x0=null;
     if(Math.abs(dx)>40 && Math.abs(dx)>Math.abs(dy)){ e.preventDefault(); if(dx<0) next(); else prev(); }
   });
-  var t=null; function wake(){ bar.classList.remove('idle'); clearTimeout(t); t=setTimeout(function(){ bar.classList.add('idle'); }, 2500); }
+  var t=null; function wake(){ bar.classList.remove('xv-idle'); clearTimeout(t); t=setTimeout(function(){ bar.classList.add('xv-idle'); }, 2500); }
   document.addEventListener('mousemove', wake); document.addEventListener('touchstart', wake, {passive:true}); window.addEventListener('scroll', wake, {passive:true});
-  window.addEventListener('resize', function(){ if(!userChoseMode){ var want=phoneUpright(); if(want!==body.classList.contains('list')) setList(want); } fit(); });
+  window.addEventListener('resize', function(){ if(!userChoseMode){ var want=phoneUpright(); if(want!==body.classList.contains('xv-list')) setList(want); } fit(); });
   window.addEventListener('hashchange', function(){ var n=parseInt(location.hash.slice(1),10); if(n) show(n-1, true); });
   var start=parseInt(location.hash.slice(1),10); show(start ? start-1 : 0, true);
   if(phoneUpright()) setList(true); else fit();
