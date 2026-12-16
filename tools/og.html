@@ -12,16 +12,17 @@ html,body{margin:0;width:1200px;height:630px;overflow:hidden;background:var(--na
 h1{position:absolute;left:64px;top:134px;margin:0;font-size:58px;line-height:1.05;font-weight:600;letter-spacing:-0.035em}
 .hl{color:#8FD0F0}
 .curve{position:absolute;right:64px;top:56px;width:340px;height:auto;overflow:visible}
-.doors{position:absolute;left:64px;right:64px;top:342px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
-.door{height:240px;background:#fff;color:var(--navy);border-radius:16px;padding:7px;box-shadow:0 10px 26px rgba(0,0,0,.28)}
+.band{position:absolute;left:0;right:0;top:306px;bottom:0;background:#EEF3F7}
+.doors{position:absolute;left:64px;right:64px;top:336px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.door{height:240px;background:#fff;color:var(--navy);border-radius:16px;padding:7px;box-shadow:0 0 0 1px #DCE3EA,0 8px 22px rgba(10,42,67,.08)}
 .shot{position:relative;aspect-ratio:16/9;border-radius:9px;overflow:hidden}
 .shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.shot::after{content:"";position:absolute;inset:0;border-radius:9px;box-shadow:inset 0 0 0 1px rgba(10,42,67,.14)}
 .name{margin:12px 0 0 7px;font-size:23px;line-height:1.1;font-weight:500;letter-spacing:-0.02em}
 </style></head><body>
 <div class="brand"><span class="logo">xV</span><span class="bname">xVector Labs</span></div>
 <h1>The agentic enterprise,<br>built <span class="hl">one app at a time</span></h1>
-<svg class="curve" viewBox="0 0 520 380" aria-hidden="true"><path d="M0.0 330.0 C 180.0 316.0, 300.0 274.0, 380.0 200.0 S 470.0 70.0, 498.0 26.0 L498.0 352 L0.0 352 Z" fill="#1E7FB8" fill-opacity="0.22"/><path d="M0.0 330.0 C 180.0 316.0, 300.0 274.0, 380.0 200.0 S 470.0 70.0, 498.0 26.0" fill="none" stroke="#8FD0F0" stroke-width="6" stroke-linecap="round"/><circle cx="105.6" cy="317.4" r="12" fill="#0A2A43" stroke="#8FD0F0" stroke-width="5"/><circle cx="206.4" cy="294.3" r="12" fill="#0A2A43" stroke="#8FD0F0" stroke-width="5"/><circle cx="299.8" cy="256.4" r="12" fill="#0A2A43" stroke="#8FD0F0" stroke-width="5"/><circle cx="383.6" cy="196.7" r="15" fill="#F2B84B"/><circle cx="448.6" cy="118.5" r="16" fill="#F2B84B"/><circle cx="498.0" cy="26.0" r="18" fill="#F2B84B"/></svg>
+<svg class="curve" viewBox="0 0 520 380" aria-hidden="true"><path d="M0.0 330.0 C 180.0 316.0, 300.0 274.0, 380.0 200.0 S 470.0 70.0, 498.0 26.0 L498.0 382.4 L0.0 382.4 Z" fill="#1E7FB8" fill-opacity="0.22"/><path d="M0.0 330.0 C 180.0 316.0, 300.0 274.0, 380.0 200.0 S 470.0 70.0, 498.0 26.0" fill="none" stroke="#8FD0F0" stroke-width="6" stroke-linecap="round"/><circle cx="105.6" cy="317.4" r="12" fill="#0A2A43" stroke="#8FD0F0" stroke-width="5"/><circle cx="206.4" cy="294.3" r="12" fill="#0A2A43" stroke="#8FD0F0" stroke-width="5"/><circle cx="299.8" cy="256.4" r="12" fill="#0A2A43" stroke="#8FD0F0" stroke-width="5"/><circle cx="383.6" cy="196.7" r="15" fill="#F2B84B"/><circle cx="448.6" cy="118.5" r="16" fill="#F2B84B"/><circle cx="498.0" cy="26.0" r="18" fill="#F2B84B"/></svg>
+<div class="band"></div>
 <div class="doors">
   <div class="door"><div class="shot"><img src="../assets/thumbs/introduction-1.webp"></div><p class="name">Introduction</p></div>
   <div class="door"><div class="shot"><img src="../assets/thumbs/technology-1.webp"></div><p class="name">Technology</p></div>

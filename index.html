@@ -9,20 +9,21 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="xVector Labs">
 <meta property="og:description" content="The agentic enterprise, built one app at a time.">
-<meta property="og:image" content="https://kiri01-dev.github.io/xvector/assets/og.jpg?v=e54a001f8f">
+<meta property="og:image" content="https://kiri01-dev.github.io/xvector/assets/og.jpg?v=06dae3dc82">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%230A2A43'/%3E%3Ctext x='32' y='41' text-anchor='middle' font-family='Arial' font-weight='700' font-size='26' fill='%23fff'%3ExV%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400..700&display=swap">
 <style>
-:root{--navy:#0A2A43;--blue:#1E7FB8;--sky:#8FD0F0;--ink-2:#3C4E5C;--ink-3:#5B6B78;--mist:#C9D3DC;--line:#DCE3EA;--amber:#F2B84B}
+:root{--navy:#0A2A43;--blue:#1E7FB8;--sky:#8FD0F0;--ink-2:#3C4E5C;--ink-3:#5B6B78;--mist:#C9D3DC;--line:#DCE3EA;--amber:#F2B84B;--band:#EEF3F7}
 *{box-sizing:border-box}
 html{background:var(--navy)}
 body{margin:0;min-height:100vh;background:var(--navy);color:#fff;font-family:'Instrument Sans',-apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif;
      -webkit-font-smoothing:antialiased;display:flex;flex-direction:column}
 a{color:inherit}
 .page{width:100%;max-width:1240px;margin:0 auto;padding:0 40px}
+main{flex:1;display:flex;flex-direction:column}
 
 /* header */
 .top{display:flex;align-items:center;justify-content:space-between;padding-top:36px}
@@ -34,7 +35,7 @@ a{color:inherit}
 .site:hover{color:#fff}
 
 /* hero */
-.hero{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:56px;align-items:center;padding:64px 0 48px}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:56px;align-items:center;padding:64px 0 72px}
 .hero .hl{color:var(--sky)}
 .curve{display:block;width:100%;height:auto;overflow:visible}
 .curve .lb{font-size:22px;font-weight:600}
@@ -46,15 +47,16 @@ a{color:inherit}
 .hero h1{margin:0;font-size:64px;line-height:1.05;font-weight:600;letter-spacing:-0.035em;max-width:880px;text-wrap:balance}
 .hero p{margin:22px 0 0;font-size:22px;line-height:1.4;color:var(--mist);max-width:640px;text-wrap:pretty}
 
-/* the three doors: a white card with the slide framed inside it, so the card edge always shows */
-.doors{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;padding:0 0 88px}
+/* the three doors sit on a light band under the hero. Each is a white card framing the deck's
+   picture: its cover title and drawing on the deck's colour (tools/cover_art.py, card_svg) */
+.band{flex:1;background:var(--band)}
+.doors{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;padding:56px 0 88px}
 .door{display:flex;flex-direction:column;background:#fff;color:var(--navy);border-radius:18px;padding:12px;text-decoration:none;
-      box-shadow:0 12px 32px rgba(0,0,0,.28);transition:box-shadow .15s ease;outline:none;scroll-margin:24px}
-.door:hover{box-shadow:0 0 0 3px var(--sky),0 12px 32px rgba(0,0,0,.28)}
-.door:focus-visible,.door.picked{box-shadow:0 0 0 3px var(--navy),0 0 0 6px var(--sky),0 12px 32px rgba(0,0,0,.28)}
+      box-shadow:0 0 0 1px var(--line),0 10px 28px rgba(10,42,67,.08);transition:box-shadow .15s ease;outline:none;scroll-margin:24px}
+.door:hover{box-shadow:0 0 0 2px var(--blue),0 10px 28px rgba(10,42,67,.08)}
+.door:focus-visible,.door.picked{box-shadow:0 0 0 3px var(--band),0 0 0 6px var(--navy),0 10px 28px rgba(10,42,67,.08)}
 .shot{position:relative;aspect-ratio:16/9;border-radius:10px;overflow:hidden;background:#E9EEF3}
 .shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.shot::after{content:"";position:absolute;inset:0;border-radius:10px;box-shadow:inset 0 0 0 1px rgba(10,42,67,.14);pointer-events:none}
 .badge{position:absolute;right:12px;top:12px;z-index:1;padding:5px 11px;border-radius:999px;background:var(--amber);color:var(--navy);
        font-size:14px;line-height:1;font-weight:600}
 .body{display:flex;flex-direction:column;flex:1;padding:20px 14px 10px}
@@ -66,7 +68,7 @@ a{color:inherit}
 .door:hover .open,.door:focus-visible .open{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:2px}
 
 /* footer */
-.bottom{margin-top:auto;border-top:1px solid rgba(201,211,220,.18)}
+.bottom{margin-top:auto}
 .bottom .page{display:flex;justify-content:space-between;gap:24px;padding-top:22px;padding-bottom:28px;font-size:15px;color:#9FB0BF}
 .bottom a{text-decoration:none}
 .bottom a:hover{color:#fff}
@@ -84,11 +86,11 @@ a{color:inherit}
   .page{padding:0 22px}
   .top{padding-top:24px}
   .site{display:none}
-  .hero{display:block;padding:48px 0 32px}
+  .hero{display:block;padding:48px 0 48px}
   .curve{display:none}
   .hero h1{font-size:40px}
   .hero p{font-size:19px}
-  .doors{grid-template-columns:minmax(0,1fr);gap:22px;padding-bottom:56px;max-width:560px}
+  .doors{grid-template-columns:minmax(0,1fr);gap:22px;padding:40px 0 56px;max-width:560px}
   .bottom .page{flex-direction:column;gap:6px}
 }
 @media (prefers-reduced-motion:reduce){
@@ -104,7 +106,8 @@ a{color:inherit}
   <a class="site" href="https://xvectorlabs.com">xvectorlabs.com</a>
 </header>
 
-<main class="page">
+<main>
+  <div class="page">
   <section class="hero">
     <div>
       <h1>The agentic enterprise, built <span class="hl">one app at a time</span></h1>
@@ -112,24 +115,26 @@ a{color:inherit}
     </div>
     <svg class="curve" viewBox="0 0 520 380" role="img" aria-label="A curve that rises faster with each app, from app loops to enterprise value"><path class="ar" d="M0.0 330.0 C 180.0 316.0, 300.0 274.0, 380.0 200.0 S 470.0 70.0, 498.0 26.0 L498.0 352 L0.0 352 Z" fill="#1E7FB8" fill-opacity="0.22"/><path class="ln" d="M0.0 330.0 C 180.0 316.0, 300.0 274.0, 380.0 200.0 S 470.0 70.0, 498.0 26.0" pathLength="1" fill="none" stroke="#8FD0F0" stroke-width="6" stroke-linecap="round"/><circle class="nd" style="animation-delay:0.35s" cx="105.6" cy="317.4" r="12" fill="#0A2A43" stroke="#8FD0F0" stroke-width="5"/><circle class="nd" style="animation-delay:0.57s" cx="206.4" cy="294.3" r="12" fill="#0A2A43" stroke="#8FD0F0" stroke-width="5"/><circle class="nd" style="animation-delay:0.79s" cx="299.8" cy="256.4" r="12" fill="#0A2A43" stroke="#8FD0F0" stroke-width="5"/><circle class="nd" style="animation-delay:1.01s" cx="383.6" cy="196.7" r="15" fill="#F2B84B"/><circle class="nd" style="animation-delay:1.23s" cx="448.6" cy="118.5" r="16" fill="#F2B84B"/><circle class="nd" style="animation-delay:1.45s" cx="498.0" cy="26.0" r="18" fill="#F2B84B"/><text class="lb" x="203" y="250" text-anchor="middle" fill="#8FD0F0">App loops</text><text class="lb" x="466" y="34" text-anchor="end" fill="#F2B84B">Enterprise value</text></svg>
   </section>
+  </div>
 
+  <div class="band"><div class="page">
   <!-- One card per deck. To publish the final Technology deck, put its export in technology/index.html. -->
   <nav class="doors" aria-label="Contents">
 
     <a class="door" data-deck="introduction" href="introduction/">
       <div class="shot">
-        <img src="assets/thumbs/introduction-1.webp?v=b78c88219b" alt="" width="960" height="540">
+        <img src="assets/thumbs/introduction-1.webp?v=67f923366c" alt="Apps that move your KPIs" width="960" height="540">
       </div>
       <div class="body">
         <h2 class="name">Introduction</h2>
-        <p class="what">How xVector apps move your KPIs, shown in two demos.</p>
+        <p class="what">Two demos, from data to a KPI that moves.</p>
         <div class="foot"><span class="open">View <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
       </div>
     </a>
 
     <a class="door" data-deck="technology" href="technology/">
       <div class="shot">
-        <img src="assets/thumbs/technology-1.webp?v=da3bf7d374" alt="" width="960" height="540">
+        <img src="assets/thumbs/technology-1.webp?v=009caf2127" alt="Inside the xVector harness" width="960" height="540">
       </div>
       <div class="body">
         <h2 class="name">Technology</h2>
@@ -140,16 +145,17 @@ a{color:inherit}
 
     <a class="door" data-deck="vision" href="vision/">
       <div class="shot">
-        <img src="assets/thumbs/vision-1.webp?v=f91457886d" alt="" width="960" height="540">
+        <img src="assets/thumbs/vision-1.webp?v=9e030b7cdd" alt="From one app to an agentic enterprise" width="960" height="540">
       </div>
       <div class="body">
         <h2 class="name">Vision</h2>
-        <p class="what">How value compounds from one app to an agentic enterprise.</p>
+        <p class="what">Why each new app costs less and delivers more.</p>
         <div class="foot"><span class="open">View <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
       </div>
     </a>
 
   </nav>
+  </div></div>
 </main>
 
 <footer class="bottom">
