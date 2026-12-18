@@ -13,10 +13,11 @@ The old address, `kiri01-dev.github.io/xv-sales-decks/`, is a separate repo that
 | Path | What |
 |---|---|
 | `index.html` | Landing page: three cards (Introduction, Technology, Vision) |
-| `introduction/` | Introduction deck, a hand-kept copy of the claude.ai deck "xVector Introduction" (version 1797356170-5f0f, 15 Dec 2026); apply each slide edit to both |
-| `vision/` | Vision deck, exported from the Slides deck "xVector vision: the agentic enterprise, built bottom-up" (version 1797356285-4000, 15 Dec 2026) |
-| `technology/` | Technology deck, exported from the Slides deck "Enabling an agentic enterprise" (version 1797356281-2e96, 15 Dec 2026) |
+| `introduction/` | Introduction deck, a hand-kept copy of the claude.ai deck "xVector Introduction" (version 1797616430-d725, 18 Dec 2026); apply each slide edit to both |
+| `vision/` | Vision deck, exported from the Slides deck "xVector vision: the agentic enterprise, built bottom-up" (version 1797616422-2066, 18 Dec 2026) |
+| `technology/` | Technology deck, exported from the Slides deck "Enabling an agentic enterprise" (version 1797616413-800c, 18 Dec 2026) |
 | `assets/thumbs/` | Card pictures, one per deck (960x540 WebP): the deck's cover title and drawing on the deck's colour |
+| `assets/brand/` | xVector's logo from xvectorlabs.com: the wordmark in blue and in white, and the round X icon. Made by `tools/brand.py` |
 | `assets/og.jpg` | The landing page's link-preview image (1200x630): the hero line and the three card pictures. Made from `tools/og.html` |
 | `assets/og-introduction.jpg`, `og-technology.jpg`, `og-vision.jpg` | Each deck's link-preview image (1200x630): its cover, centred on navy |
 | `archive/introduction-2026-07.html` | Forwards the old July deck link to `introduction/` (the July deck itself is in `0_DECKS/1_Sales Decks/archive/`) |
@@ -29,6 +30,7 @@ The old address, `kiri01-dev.github.io/xv-sales-decks/`, is a separate repo that
 | `tools/make_pdfs.py` | Prints deck pages to PDF in their deck folders, moving the old PDF to `archive/` |
 | `tools/check_pdf.py` | Prints a PDF's page count and sizes and draws its pages to a PNG |
 | `tools/intro_edit.py` | Applies the same edits to both copies of the Introduction (claude.ai file and site page) |
+| `tools/brand.py` | The logo's shapes, copied from xvectorlabs.com; every page, deck and image takes its logo and tab icon from here |
 | `tools/cover_art.py` | Draws the three cover pictures, the landing-page card pictures (`card_svg()`) and the curve |
 | `tools/decks.py` | Shared settings for the scripts: where each deck's page, source and PDF live |
 | `_config.yml` | Tells GitHub Pages not to serve this README or `tools/` |

@@ -22,6 +22,9 @@ import re
 import sys
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from brand import mark_data_uri  # noqa: E402
+
 ID_RE = re.compile(r"^[A-Za-z0-9_-]{1,64}$")
 FONT_HREF_PREFIX = "https://fonts.googleapis.com/css2?"
 
@@ -166,12 +169,8 @@ VIEWER_JS = """
 })();
 """
 
-# The landing page's tab icon: xV on a navy disc
-FAVICON = (
-    "<link rel=\"icon\" href=\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E"
-    "%3Ccircle cx='32' cy='32' r='32' fill='%230A2A43'/%3E%3Ctext x='32' y='41' text-anchor='middle' "
-    "font-family='Arial' font-weight='700' font-size='26' fill='%23fff'%3ExV%3C/text%3E%3C/svg%3E\">"
-)
+# The tab icon: xvectorlabs.com's round X icon (tools/brand.py), as on the landing page
+FAVICON = f'<link rel="icon" href="{mark_data_uri()}">'
 
 BAR_HTML = """<div class="xv-bar" id="xv-bar">
   <a class="xv-home" href="{home}" title="Home"><svg viewBox="0 0 24 24"><path d="M3.5 11 12 4l8.5 7"/><path d="M6 9.5V20h4.5v-5.5h3V20H18V9.5"/></svg>Home</a>
